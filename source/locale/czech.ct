@@ -1,0 +1,504 @@
+## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## language czech
+## codeset 5
+;
+; MagicMenu - Czech catalog translation
+;
+; The text is ISO-8859-2, codeset 5.
+;
+; Machine-assisted and not checked by a native speaker - corrections are
+; welcome: https://github.com/AmiKit/MagicMenu/issues
+;
+MSG_PREFSTITLE_TXT
+Nastavení MagicMenu %ld.%ld
+; MagicMenu %ld Prefs
+;
+MSG_PAGELABEL1_TXT
+Vzhled a chování
+; Look & Feel
+;
+MSG_PAGELABEL2_TXT
+Klávesnice
+; Keyboard
+;
+MSG_SAVE_GAD
+Ulo¾it
+; Save
+;
+MSG_TEST_GAD
+Vyzkou¹et
+; Test
+;
+MSG_USE_GAD
+Pou¾ít
+; Use
+;
+MSG_CANCEL_GAD
+Zru¹it
+; Cancel
+;
+MSG_USAGELABEL1_TXT
+Dr¾et a pustit
+; Hold and release
+;
+MSG_USAGELABEL2_TXT
+Trvalé, otevøe pohybem
+; Sticky, open on move
+;
+MSG_USAGELABEL3_TXT
+Trvalé, otevøe klepnutím
+; Sticky, open on click
+;
+MSG_LOOKLABEL1_TXT
+Standardní
+; Standard
+;
+MSG_LOOKLABEL2_TXT
+Staré 3D
+; Old 3D
+;
+MSG_LOOKLABEL3_TXT
+Vícebarevné 3D
+; Multicolor 3D
+;
+MSG_USAGE_GAD
+Ovládání menu:
+; Menu control:
+;
+MSG_LOOK_GAD
+Vzhled menu:
+; Menu style:
+;
+MSG_PULL_DOWN_GROUP_TXT
+Rozbalovací menu
+; Pull-down menu
+;
+MSG_POP_UP_GROUP_TXT
+Kontextové menu
+; Pop-up menu
+;
+MSG_KEYBOARD_CONTROL_ENABLED_GAD
+Ovládání klávesnicí:
+; Keyboard control enabled:
+;
+MSG_MOVE_MOUSE_GAD
+Pøesunout kurzor na li¹tu menu:
+; Move mouse pointer to menu bar:
+;
+MSG_ACTIVATE_WITH_GAD
+Aktivovat [pravá Amiga]+[pravý Alt]:
+; Activate with [Right Amiga]+[Right Alt]:
+;
+MSG_KEY_SHORTCUT_GAD
+Klávesová zkratka:
+; Keyboard shortcut:
+;
+MSG_MARK_SUBMENUS_GAD
+Znaèka podmenu:
+; Submenu marker:
+;
+MSG_DOUBLE_BORDERS_GAD
+Vpadlý vzhled:
+; Recessed look:
+;
+MSG_NON_BLOCKING_GAD
+Neblokující re¾im:
+; Non-blocking:
+;
+MSG_BRIGHT_EDGES_TXT
+Svìtlé okraje
+; Bright edges
+;
+MSG_DARK_EDGES_TXT
+Tmavé okraje
+; Dark edges
+;
+MSG_BACKGROUND_TXT
+Pozadí
+; Background
+;
+MSG_TEXT_TXT
+Text
+; Text
+;
+MSG_SELECTED_TEXT_TXT
+Vybraný text
+; Selected text
+;
+MSG_SELECTED_BACKGROUND_TXT
+Vybrané pozadí
+; Selected background
+;
+MSG_PROJECT_TITLE_MEN
+Projekt
+; Project
+;
+MSG_OPEN_MEN
+O\0Otevøít...
+; O\0Open...
+;
+MSG_SAVE_AS_MEN
+U\0Ulo¾it jako...
+; A\0Save as...
+;
+MSG_ABOUT_MEN
+?\0O programu...
+; ?\0About...
+;
+MSG_QUIT_MEN
+K\0Konec
+; Q\0Quit
+;
+MSG_EDIT_TITLE_MEN
+Úpravy
+; Edit
+;
+MSG_RESET_TO_DEFAULTS_MEN
+V\0Výchozí nastavení
+; D\0Reset to defaults
+;
+MSG_LAST_SAVED_MEN
+P\0Poslední ulo¾ené
+; L\0Last saved
+;
+MSG_RESTORE_MEN
+N\0Obnovit
+; R\0Restore
+;
+MSG_SETTINGS_TITLE_MEN
+Nastavení
+; Settings
+;
+MSG_ERROR_WRITING_PREFERENCES_TXT
+Chyba pøi zápisu nastavení
+; Error writing preferences
+;
+MSG_ERROR_READING_PREFERENCES_TXT
+Chyba pøi ètení nastavení
+; Error reading preferences
+;
+MSG_SETUP_FAILURE_TXT
+Chyba pøi inicializaci %s
+; Error initializing %s
+;
+MSG_OPEN_PREFERENCES_TXT
+Otevøít nastavení
+; Open preferences
+;
+MSG_SAVE_PREFERENCES_TXT
+Ulo¾it nastavení
+; Save preferences
+;
+MSG_ABOUT_TXT
+MagicMenu %ld.%ld (%s)\n\
+\n\
+Napsali Martin Korndörfer,\n\
+Olaf `Olsen' Barthel,\n\
+Stephan Rupprecht a\n\
+Jens `Damato' Langner.\n\
+Verze 3: Jan Zahurancik / AmiKit\n\
+\n\
+Grafiku vytvoøil Mario Cattaneo.\n\
+Ikony DualPNG vytvoøil Ken E. Lester, Jr.
+; MagicMenu %ld.%ld (%s)\n\nWritten by Martin Korndörfer,\nOlaf `Olsen' Barthel,\nStephan Rupprecht and\nJens `Damato` Langner\n\nArtwork created by Mario Cattaneo\n\nVersion 3 by Jan Zahurancik / AmiKit
+;
+MSG_COULD_NOT_OPEN_TXT
+Nelze otevøít konfiguraèní soubor
+; Could not open configuration file
+;
+MSG_ERROR_IN_CONFIGURATION_FILE_TXT
+Chyba v konfiguraèním souboru
+; Error in configuration file
+;
+MSG_KEYBOARD_HOTKEY_SEQUENCE_INVALID_TXT
+klávesová zkratka pro klávesnici
+; keyboard hotkey sequence
+;
+MSG_POPUP_HOTKEY_SEQUENCE_INVALID_TXT
+klávesová zkratka pro kontextové menu
+; pop-up hotkey sequence
+;
+MSG_CANNOT_UNINSTALL_TXT
+MagicMenu se nemù¾e odinstalovat,\nproto¾e stále èekají nezodpovìzené\nzprávy.
+; MagicMenu cannot uninstall itself\nbecause there are still unreplied\nmessages pending.
+;
+MSG_PRECISION_GAD
+Pøesnost barev:
+; Color matching precision:
+;
+MSG_PRECISION1_TXT
+Pøesnì
+; Exact
+;
+MSG_PRECISION2_TXT
+Obrázek
+; Image
+;
+MSG_PRECISION3_TXT
+Ikona
+; Icon
+;
+MSG_PRECISION4_TXT
+GUI
+; GUI
+;
+MSG_PREFER_SCREEN_COLOURS_GAD
+Upøednostnit barvy obrazovky:
+; Prefer screen colors:
+;
+MSG_DRAW_FRAME_GAD
+Rámeèek výbìru:
+; Selection frame:
+;
+MSG_CAST_DROP_SHADOWS_GAD
+Stíny:
+; Drop shadows:
+;
+MSG_SEPARATOR_STYLE_GAD
+Oddìlovací èáry:
+; Separator bars:
+;
+MSG_SEPARATOR_STYLE1_TXT
+Úzká
+; Lite
+;
+MSG_SEPARATOR_STYLE2_TXT
+©iroká
+; Bold
+;
+MSG_VERIFY_PATCHES_GAD
+Kontrolovat záplaty:
+; Verify patches:
+;
+MSG_FIX_PATCHES_GAD
+Opravovat záplaty:
+; Fix patches:
+;
+MSG_BACKFILL_GAD
+Soubor s obrázkem pozadí:
+; Backdrop image file:
+;
+MSG_CANNOT_LOAD_BACKFILL
+Nelze naèíst obrázek pozadí
+; Can't load backdrop image
+;
+MSG_HELP_USAGE
+Dr¾et a pustit: menu je vidìt jen dokud dr¾íte tlaèítko\nmenu. Trvalé, otevøe pohybem: zùstane otevøené a podmenu se\notevøe, jakmile na jeho polo¾ku najede kurzor. Trvalé,\notevøe klepnutím: toté¾, ale podmenu èeká na klepnutí. V obou\ntrvalých re¾imech se vybírá levým tlaèítkem.
+; Hold and release: the menu is only up while the menu button\nis held. Sticky, open on move: it stays up after you let go,\nand a submenu opens as the pointer moves onto its item.\nSticky, open on click: it stays up too, but a submenu waits\nfor a click. Both sticky modes pick with the left button.
+;
+MSG_HELP_LOOK
+Jak se menu kreslí. Pera ze zálo¾ky Pozadí a barvy pou¾ívá\njen Vícebarevné 3D. Standardní a Staré 3D berou barvy z\nobrazovky.
+; How the menus are drawn. Only Multicolor 3D uses the pens\non the Background & Colors tab. Standard and Old 3D take\ntheir colors from the screen instead.
+;
+MSG_HELP_PUCENTER
+Pokusit se vystøedit rámy menu, polo¾ky a podmenu tìsnì pod\nkurzor my¹i. Pod ním skonèí naposledy pou¾itá polo¾ka, tak¾e\nzopakování volby nevy¾aduje ¾ádný pohyb my¹í.
+; Try to center menu, item and submenu boxes right below the\nmouse pointer. What ends up under it is the entry last used\nin that menu, so repeating a choice needs no mouse movement.
+;
+MSG_HELP_SEPARATOR
+Jen Vícebarevné 3D. Úzká dr¾í èáru uvnitø polo¾ek a kreslí ji\nv odstínech odvozených z pozadí. ©iroká ji vede a¾ k okrajùm\nrámu, pery Svìtlé okraje a Tmavé okraje.
+; Multicolor 3D only. Lite keeps the bar within the menu\nlabels and draws it in shades derived from the background.\nBold runs it to the edges of the box in the 'Bright edges'\nand 'Dark edges' pens.
+;
+MSG_HELP_BACKDROP
+Soubor s obrázkem, který pou¾ívají obì obrázková pozadí.\nOpakuje se, je-li menu vìt¹í, a jeden obrázek slou¾í obìma\ndruhùm menu.
+; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
+;
+MSG_HELP_MARKSUB
+Jak se oznaèuje polo¾ka otvírající podmenu. Text ponechá to,\nco nakreslil sám program, obvykle uvozovku. ©ipka to nahradí\nvlastní ¹ipkou MagicMenu, kreslenou pery Svìtlé okraje, Tmavé\nokraje a Vybrané pozadí.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+;
+MSG_HELP_DBLBORDER
+Ano zpùsobí, ¾e rám menu vypadá vmáèknutì, a obrátí tomu\nodpovídajícím zpùsobem zvýraznìní polo¾ek. Ne jej nechá\nvystouplý jako nestisknuté tlaèítko. Kreslí se pery Svìtlé\nokraje a Tmavé okraje.
+; Yes makes the menu box look pressed in, and reverses the\nitem highlighting to match. No leaves it standing out like a\nbutton that has not been pressed. Drawn with the 'Bright\nedges' and 'Dark edges' pens.
+;
+MSG_HELP_PDOPENDELAY
+Jak dlouho musí kurzor stát, ne¾ se rozbalovací menu\nrozvine. Krajní levá poloha, Vypnuto, jej otevøe ihned.
+; How long the pointer has to hold still before a pull-down\nmenu unfolds. The leftmost position, Off, opens it\nimmediately.
+;
+MSG_HELP_PUOPENDELAY
+Jak dlouho musí kurzor stát, ne¾ se kontextové menu rozvine.\nKrajní levá poloha, Vypnuto, jej otevøe ihned. Poèítá se zde\njen svislý pohyb, proto¾e kontextové menu je svislý seznam.
+; How long the pointer has to hold still before a pop-up menu\nunfolds. The leftmost position, Off, opens it immediately.\nOnly vertical travel counts here, because a pop-up strip is\na vertical list.
+;
+MSG_HELP_DRAWFRAMES
+Obklopit polo¾ku pod kurzorem vpadlým 3D rámeèkem navíc k\njejímu obarvení, co¾ èiní výbìr zøetelnìj¹ím. Kreslí se pery\nSvìtlé okraje a Tmavé okraje.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+;
+MSG_HELP_CASTSHADOWS
+Kreslit pod menu stín. Jen ve 3D vzhledech. Na obrazovce s\npaletou se vyplní perem Stín. Na obrazovce truecolor ztmaví\nskuteèné body a ¾ádné pero se nepou¾ije.
+; Draw a drop shadow under the menus. 3D looks only. On a\npalette screen it is filled with the 'Shadow' pen. On a\ntruecolor screen it darkens the real pixels instead and no\npen is used.
+;
+MSG_HELP_KCENABLED
+Hlavní vypínaè ovládání menu klávesnicí.
+; Master switch for controlling the menus with the keyboard.
+;
+MSG_HELP_KCGOTOP
+V re¾imu klávesnice pøesunout kurzor my¹i na pravý konec\ntitulkové li¹ty obrazovky.
+; In keyboard mode, move the mouse pointer to the right\nend of the screen title bar.
+;
+MSG_HELP_KCRALTRCOMMAND
+Vstoupit do re¾imu klávesnice pomocí [pravá Amiga]+[pravý\nAlt], obvyklou zkratkou menu v Intuition.
+; Enter keyboard mode with [Right Amiga]+[Right Alt],\nthe standard Intuition menu shortcut.
+;
+MSG_HELP_KCKEYSTR
+Popis klávesy Commodities, který vstoupí do re¾imu\nklávesnice, napøíklad 'rcommand space'.
+; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
+;
+MSG_HELP_WHICHPEN
+Vybírá, která barva menu se upravuje. Tato pera pou¾ívá jen\nvzhled Vícebarevné 3D. Text a Vybraný text barví polo¾ky,\nPozadí a Vybrané pozadí to za nimi, a obì pera okrajù ka¾dý\n3D okraj, ka¾dý rámeèek, ¹irokou èáru a ¹ipku.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+;
+MSG_HELP_COLORADJUST
+Upravuje vybranou barvu menu.
+; Adjusts the selected menu color.
+;
+MSG_HELP_SAMPLE
+Náhled vzhledu Vícebarevné 3D se souèasnými barvami.
+; Preview of the Multicolor 3D menu look with the current colors.
+;
+MSG_HELP_PRECISION
+Jak velká odchylka barvy se toleruje pøi obsazování per\nobrazovky. Pøesnì nedovolí ¾ádnou, GUI nejvìt¹í. Jen pro\nobrazovky s paletou, proto¾e obrazovka truecolor podá ka¾dou\nbarvu pøesnì.
+; How much color error is tolerated when allocating screen\npens. Exact allows none, GUI the most. Palette screens\nonly, because a truecolor screen reproduces every color\nexactly.
+;
+MSG_HELP_PREFERSCREEN
+Nev¹ímat si v¹ech per vý¹e a vzít barvy menu z vlastních per\nrozhraní obrazovky.
+; Ignore all the pens above and take the menu colors from the\nscreen's own user-interface pens instead.
+;
+MSG_HELP_SAVE
+Ulo¾it nastavení natrvalo (ENVARC:) a pou¾ít je.
+; Save the settings permanently (ENVARC:) and apply them.
+;
+MSG_HELP_USE
+Pou¾ít nastavení do restartu (jen ENV:).
+; Apply the settings until reboot (ENV: only).
+;
+MSG_HELP_TEST
+Poslat nastavení bì¾ícímu MagicMenu bez ulo¾ení.
+; Send the settings to the running MagicMenu without storing them.
+;
+MSG_HELP_CANCEL
+Opustit editor a zahodit zmìny;\nvyzkou¹ené nastavení se odvolá.
+; Leave the editor and discard the changes;\na tested configuration is withdrawn.
+;
+MSG_SHADOW_TXT
+Stín
+; Shadow
+;
+MSG_SHADOW_DISTANCE_GAD
+Vzdálenost stínu:
+; Shadow distance:
+;
+MSG_SHADOW_INTENSITY_GAD
+Síla stínu:
+; Shadow intensity:
+;
+MSG_HELP_SHADOWDISTANCE
+Jak daleko stín sahá, v bodech. Platí na ka¾dém druhu\nobrazovky. Jeho barvou je pero Stín na obrazovkách s paletou,\nnebo posuvník síly ní¾e na obrazovkách truecolor.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+;
+MSG_HELP_SHADOWINTENSITY
+Jak moc stín ztmaví to, co je pod ním. Platí jen na\nobrazovkách truecolor; na obrazovce s paletou se stín kreslí\nperem Stín. Které z toho platí, závisí na obrazovce, kde se\nmenu otvírají, tak¾e obì nastavení zde zùstávají dostupná.
+; How much the shadow darkens what is under it. Applies on\ntruecolor screens only; on a palette screen the shadow is\ndrawn with the 'Shadow' pen instead. Which one you get\ndepends on the screen the menus open on, so both settings\nstay editable here.
+;
+MSG_HELP_SHADOWPEN
+Barva stínu na obrazovkách s paletou.\nNa obrazovkách truecolor stín ztmaví skuteèné body a tato\nbarva se nepou¾ije.
+; Color of the drop shadow on palette screens.\nOn truecolor screens the shadow darkens the real\npixels instead and this color is not used.
+;
+MSG_DELAY_GAD
+Zpo¾dìní otevøení:
+; Opening delay:
+;
+MSG_DELAY_OFF_TXT
+Vypnuto
+; Off
+;
+MSG_HELP_PDENABLE
+Nechat tlaèítko menu otevírat rozbalovací menu na titulkové\nli¹tì obrazovky. Jsou-li zapnuta i kontextová menu, rozhoduje\npoloha kurzoru: titulková li¹ta znamená rozbalovací, jinde\nkontextové. Jeden druh menu zùstává v¾dy zapnutý.
+; Let the menu button open a pull-down menu at the\nscreen title bar. With pop-up menus also enabled, the\npointer position picks: title bar means pull-down, anywhere\nelse pop-up. One menu type always stays on.
+;
+MSG_HELP_PUENABLE
+Nechat tlaèítko menu otevírat kontextové menu u kurzoru my¹i.\nJsou-li zapnuta i rozbalovací menu, rozhoduje poloha kurzoru:\ntitulková li¹ta znamená rozbalovací, jinde kontextové. Jeden\ndruh menu zùstává v¾dy zapnutý.
+; Let the menu button open a pop-up menu at the mouse\npointer. With pull-down menus also enabled, the pointer\nposition picks: title bar means pull-down, anywhere else\npop-up. One menu type always stays on.
+;
+MSG_CENTER_GAD
+Støedit podmenu:
+; Center submenus:
+;
+MSG_NO_TXT
+Ne
+; No
+;
+MSG_YES_TXT
+Ano
+; Yes
+;
+MSG_HELP_PDCENTER
+Støedit rámy podmenu na polo¾ku, která je otevøela, nebo na\nnaposledy pou¾itou polo¾ku. Samotný rám menu visí v¾dy z\nli¹ty menu.
+; Center submenu boxes on the item that opened them, or on\nthe entry last used in them. The menu box itself always\nhangs from the menu bar.
+;
+MSG_PAGELABEL4_TXT
+Pozadí
+; Backdrop
+;
+MSG_MARKER_TEXT_TXT
+Text
+; Text
+;
+MSG_MARKER_REAL_TXT
+©ipka
+; Arrow
+;
+MSG_BACKGROUND_GAD
+Pozadí menu:
+; Menu background:
+;
+MSG_BG_COLOUR_TXT
+Jednolitá barva
+; Solid Color
+;
+MSG_BG_SEE_TXT
+Prùsvitné
+; Transparent
+;
+MSG_BG_IMAGE_TXT
+Obrázek
+; Image
+;
+MSG_BG_SEEIMAGE_TXT
+Prùsvitný obrázek
+; Transparent Image
+;
+MSG_SELCOLOUR_GAD
+Barva výbìru:
+; Color for selection:
+;
+MSG_HELP_BACKGROUND
+Èím je menu vyplnìno. Jednolitá barva je neprùhledná.\nPrùsvitné ukazuje rozostøenou obrazovku za ním. Obrázek\nopakuje soubor pozadí pøes menu a Prùsvitný obrázek obojí\nmísí. Výplò i nádech pou¾ívají pero Pozadí. Vy¾aduje\nVícebarevné 3D; prùsvitnost navíc obrazovku high nebo\ntruecolor.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+;
+MSG_HELP_SELCOLOUR
+Jak se oznaèuje polo¾ka pod kurzorem na prùsvitném pozadí.\nZvýraznìné zesvìtlí to, co prosvítá. Druhá mo¾nost to smísí\nnapùl s perem Vybrané pozadí, které výbìr vyplòuje i tehdy,\nkdy¾ menu není prùsvitné.
+; How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.
+;
+MSG_PAGELABEL5_TXT
+Pozadí a barvy
+; Background & Colors
+;
+MSG_PREVIEW_TXT
+Náhled
+; Preview
+;
+MSG_SEL_HIGHLIGHTED_TXT
+Zvýraznìné
+; Highlighted
+;
+MSG_SEL_FILLPEN_TXT
+Pero 'Vybrané pozadí'
+; 'Selected background' pen
+;
+MSG_PEN_FOR_GAD
+Pero pro:
+; Pen for:
+;
+MSG_HINT_TXT
+TIP: Nápovìdu získáte podr¾ením kurzoru nad kterýmkoli prvkem.
+; HINT: For help, hover the mouse pointer over any gadget on any tab.
+;

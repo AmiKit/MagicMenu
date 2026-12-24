@@ -1,0 +1,4 @@
+build/
+release/
+src/locale/magicmenu.h
+*.o

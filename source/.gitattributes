@@ -1,0 +1,21 @@
+# MagicMenu is an AmigaOS project. Everything textual is stored in the
+# repository and checked out into the working tree with LF, regardless of the
+# platform's core.autocrlf setting -- CRLF in the sources or in the catalog
+# description/translation files upsets the Amiga toolchain.
+* text=auto eol=lf
+
+# Amiga binary data that must never see any EOL conversion:
+#   graphics/designs/*.ilbm  ILBM design mockups
+#   graphics/images/*        raw image data compiled in by Image2C
+#   graphics/tools/Image2C   a compiled 68k executable
+#   *.info                   Workbench icons, both sets
+#   *.png                    the preferences banner
+*.ilbm                  binary
+*.info                  binary
+*.png                   binary
+graphics/images/*       binary
+graphics/tools/Image2C  binary
+
+# ... except this one, which lives in graphics/images/ but is a script.
+# "diff" undoes the "-diff" that the binary macro above applied to it.
+graphics/images/makecode text eol=lf diff

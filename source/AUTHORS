@@ -1,0 +1,109 @@
+/***************************************************************************
+
+ MagicMenu - The Intuition Menus Enhancer
+ Copyright (C) 1993-1997 by Martin Korndörfer
+ Copyright (C) 1997-2001 by Olaf 'Olsen' Barthel
+ Copyright (C) 2001-2009 by Stephan Rupprecht, Jens Langner
+ Copyright (C) 2009-2010 by MagicMenu Open Source Team
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+ MagicMenu project:  http://sourceforge.net/projects/magicmenu/
+
+ $Id$
+
+***************************************************************************/
+
+MagicMenu is an Open Source development effort. The program has passed
+through these hands, in this order:
+
+Martin Korndörfer                       original author, 1993-1997
+                                        wrote MagicMenu up to 2.3
+
+Olaf `Olsen' Barthel                    1997-2001, versions 2.3 to 2.31
+<obarthel@users.sourceforge.net>        the original preferences editor and
+                                        manual are his
+
+Stephan Rupprecht                       2001-2009, versions 2.32 to 2.35
+Jens Langner
+<Jens.Langner@light-speed.de>
+
+MagicMenu Open Source Team              2009-2010, the GPL release
+
+Version 3 - the MUI preferences editor, the per-menu-type settings, the
+configurable drop shadows and a long list of fixes:
+
+Jan Zahurancik / AmiKit    https://www.amikit.amiga.sk
+
+Artwork:
+
+Mario 'padrino' Cattaneo   the multicolor 3D menu artwork and design
+Ken E. Lester, Jr.         the DualPNG icons shipped with version 3
+
+Translations. The collaboration was arranged by Ole Friis of the Amiga
+Translators Organization; the names below are the ones recorded in the
+manual and in the catalog files themselves.
+
+Czech:      the version 3 catalog is new and machine-assisted; the 1996
+            translation by Vit Sindlar <xsindl00@fik.dcse.fee.vutbr.cz>
+            that it replaces could not be carried over, because its
+            encoding could not be reconstructed
+Danish:     Flemming Steffensen <fsteff@dannug.dk>
+            proofread by Ole Friis <ole_f@post3.tele.dk>
+Dutch:      Leon Woestenberg
+Finnish:    Marko Honkanen <marko.honkanen@mail.suomi.net>
+            proofread by Ville Pispa <brainvpp@compost.fipnet.fi>
+French:     Jérôme Chesnot <jchesnot@pratique.fr>
+            proofread by Vincent Oneto <voneto@instn.saclay.cea.fr>
+German:     the original program text was German
+Greek:      Pantelis Kopelias <leestar@acropolis.net>
+            proofread by Manos Konstantiniadis <konem@acropolis.net>
+Italian:    Francesco Mancuso <mcfrank@mediatel.it>
+            proofread by Vincenzo Gervasi <gervasi@di.unipi.it>
+            maintained by Arturo Franzin <arturfra@libero.it>
+Polish:     Konrad Dubiel <konrad@inet.com.pl>
+            proofread by Marcin Orlowski <carlos@inet.com.pl>
+            maintained by Mariusz Danilewicz <mandi@interia.pl>
+Portuguese: Rodrigo Agostinho
+Spanish:    Juan Antonio Ramirez <goliath@nether.net>
+            proofread by Arturo Roa <aroa@redestb.es>
+Swedish:    Thomas Andersson <steiner@kd.qd.se>
+            proofread by Magnus Holmgren <cmh@lls.se>
+
+Four more catalogs are new in version 3 and are credited to nobody, because
+nobody named here wrote them:
+
+Hungarian:  - (machine-assisted, version 3)
+Norwegian:  - (machine-assisted, version 3)
+Slovak:     - (machine-assisted, version 3)
+Turkish:    - (machine-assisted, version 3)
+
+All sixteen catalogs are complete, but that completeness did not
+come from the translators above. The four new files, the new Czech one, and
+the strings version 3 added to the eleven older catalogs are machine-assisted and
+have never been read by a native speaker; each file says so where those
+strings begin. The installer speaks the same sixteen languages; those
+texts are machine-assisted as well. Corrections - from the people above
+or from anyone else - are very welcome at
+https://github.com/AmiKit/MagicMenu/issues
+
+MagicMenu was hosted on SourceForge while Jens Langner and Stephan
+Rupprecht maintained it, and the sources later moved to
+
+    https://github.com/jens-maus/magicmenu
+
+That repository holds the development history up to 2.35 (1993-2010),
+including the original release archives. This one begins at version 3 and does
+not repeat it.

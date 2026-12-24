@@ -1,9 +1,0 @@
-build/
-release/
-src/locale/magicmenu.h
-*.o
-# vbcc preprocessor output, but NOT the tracked revision includes: they are
-# in the index already, so the pattern never bit - a newly added one would
-# have been dropped silently.
-*.i
-!src/*_rev.i

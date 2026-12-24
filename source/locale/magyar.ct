@@ -1,0 +1,505 @@
+## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## language magyar
+## codeset 5
+;
+; MagicMenu - Hungarian catalog translation
+;
+; The text is ISO-8859-2. locale.library ignores the codeset number.
+;
+; Machine-assisted and not checked by a native speaker - corrections are
+; welcome:
+; https://github.com/AmiKit/MagicMenu/issues
+;
+MSG_PREFSTITLE_TXT
+MagicMenu %ld.%ld beállítások
+; MagicMenu %ld Prefs
+;
+MSG_PAGELABEL1_TXT
+Megjelenés
+; Look & Feel
+;
+MSG_PAGELABEL2_TXT
+Billentyûzet
+; Keyboard
+;
+MSG_SAVE_GAD
+Mentés
+; Save
+;
+MSG_TEST_GAD
+Próba
+; Test
+;
+MSG_USE_GAD
+Alkalmaz
+; Use
+;
+MSG_CANCEL_GAD
+Mégse
+; Cancel
+;
+MSG_USAGELABEL1_TXT
+Nyomva tartás
+; Hold and release
+;
+MSG_USAGELABEL2_TXT
+Rögzített, mozgásra nyílik
+; Sticky, open on move
+;
+MSG_USAGELABEL3_TXT
+Rögzített, kattintásra nyílik
+; Sticky, open on click
+;
+MSG_LOOKLABEL1_TXT
+Szokásos
+; Standard
+;
+MSG_LOOKLABEL2_TXT
+Régi 3D
+; Old 3D
+;
+MSG_LOOKLABEL3_TXT
+Többszínû 3D
+; Multicolor 3D
+;
+MSG_USAGE_GAD
+Menü kezelése:
+; Menu control:
+;
+MSG_LOOK_GAD
+Menü stílusa:
+; Menu style:
+;
+MSG_PULL_DOWN_GROUP_TXT
+Lehúzható menü
+; Pull-down menu
+;
+MSG_POP_UP_GROUP_TXT
+Felugró menü
+; Pop-up menu
+;
+MSG_KEYBOARD_CONTROL_ENABLED_GAD
+Billentyûzetes vezérlés:
+; Keyboard control enabled:
+;
+MSG_MOVE_MOUSE_GAD
+Egérmutató a menüsorra:
+; Move mouse pointer to menu bar:
+;
+MSG_ACTIVATE_WITH_GAD
+Bekapcsolás [jobb Amiga]+[jobb Alt]:
+; Activate with [Right Amiga]+[Right Alt]:
+;
+MSG_KEY_SHORTCUT_GAD
+Billentyûparancs:
+; Keyboard shortcut:
+;
+MSG_MARK_SUBMENUS_GAD
+Almenü jelölése:
+; Submenu marker:
+;
+MSG_DOUBLE_BORDERS_GAD
+Besüllyesztett megjelenés:
+; Recessed look:
+;
+MSG_NON_BLOCKING_GAD
+Nem blokkoló mód:
+; Non-blocking:
+;
+MSG_BRIGHT_EDGES_TXT
+Világos élek
+; Bright edges
+;
+MSG_DARK_EDGES_TXT
+Sötét élek
+; Dark edges
+;
+MSG_BACKGROUND_TXT
+Háttér
+; Background
+;
+MSG_TEXT_TXT
+Szöveg
+; Text
+;
+MSG_SELECTED_TEXT_TXT
+Kijelölt szöveg
+; Selected text
+;
+MSG_SELECTED_BACKGROUND_TXT
+Kijelölt háttér
+; Selected background
+;
+MSG_PROJECT_TITLE_MEN
+Projekt
+; Project
+;
+MSG_OPEN_MEN
+M\0Megnyitás...
+; O\0Open...
+;
+MSG_SAVE_AS_MEN
+K\0Mentés másként...
+; A\0Save as...
+;
+MSG_ABOUT_MEN
+?\0Névjegy...
+; ?\0About...
+;
+MSG_QUIT_MEN
+L\0Kilépés
+; Q\0Quit
+;
+MSG_EDIT_TITLE_MEN
+Szerkesztés
+; Edit
+;
+MSG_RESET_TO_DEFAULTS_MEN
+A\0Alapértelmezések
+; D\0Reset to defaults
+;
+MSG_LAST_SAVED_MEN
+U\0Utoljára mentett
+; L\0Last saved
+;
+MSG_RESTORE_MEN
+V\0Visszaállítás
+; R\0Restore
+;
+MSG_SETTINGS_TITLE_MEN
+Beállítások
+; Settings
+;
+MSG_ERROR_WRITING_PREFERENCES_TXT
+Hiba a beállítások írásakor
+; Error writing preferences
+;
+MSG_ERROR_READING_PREFERENCES_TXT
+Hiba a beállítások olvasásakor
+; Error reading preferences
+;
+MSG_SETUP_FAILURE_TXT
+Hiba a(z) %s indításakor
+; Error initializing %s
+;
+MSG_OPEN_PREFERENCES_TXT
+Beállítások megnyitása
+; Open preferences
+;
+MSG_SAVE_PREFERENCES_TXT
+Beállítások mentése
+; Save preferences
+;
+MSG_ABOUT_TXT
+MagicMenu %ld.%ld (%s)\n\
+\n\
+Írta Martin Korndörfer,\n\
+Olaf `Olsen' Barthel,\n\
+Stephan Rupprecht és\n\
+Jens `Damato' Langner.\n\
+3. változat: Jan Zahurancik / AmiKit\n\
+\n\
+A grafikát Mario Cattaneo készítette.\n\
+A DualPNG ikonokat Ken E. Lester, Jr. készítette.
+; MagicMenu %ld.%ld (%s)\n\nWritten by Martin Korndörfer,\nOlaf `Olsen' Barthel,\nStephan Rupprecht and\nJens `Damato` Langner\n\nArtwork created by Mario Cattaneo\n\nVersion 3 by Jan Zahurancik / AmiKit
+;
+MSG_COULD_NOT_OPEN_TXT
+A konfigurációs fájl nem nyitható meg
+; Could not open configuration file
+;
+MSG_ERROR_IN_CONFIGURATION_FILE_TXT
+Hiba a konfigurációs fájlban
+; Error in configuration file
+;
+MSG_KEYBOARD_HOTKEY_SEQUENCE_INVALID_TXT
+billentyûzet gyorsbillentyû
+; keyboard hotkey sequence
+;
+MSG_POPUP_HOTKEY_SEQUENCE_INVALID_TXT
+felugró menü gyorsbillentyû
+; pop-up hotkey sequence
+;
+MSG_CANNOT_UNINSTALL_TXT
+A MagicMenu nem tudja eltávolítani magát,\nmert még megválaszolatlan üzenetek\nvárakoznak.
+; MagicMenu cannot uninstall itself\nbecause there are still unreplied\nmessages pending.
+;
+MSG_PRECISION_GAD
+Színegyeztetés pontossága:
+; Color matching precision:
+;
+MSG_PRECISION1_TXT
+Pontos
+; Exact
+;
+MSG_PRECISION2_TXT
+Kép
+; Image
+;
+MSG_PRECISION3_TXT
+Ikon
+; Icon
+;
+MSG_PRECISION4_TXT
+GUI
+; GUI
+;
+MSG_PREFER_SCREEN_COLOURS_GAD
+Képernyõ színei elõnyben:
+; Prefer screen colors:
+;
+MSG_DRAW_FRAME_GAD
+Kijelölés kerete:
+; Selection frame:
+;
+MSG_CAST_DROP_SHADOWS_GAD
+Árnyékok:
+; Drop shadows:
+;
+MSG_SEPARATOR_STYLE_GAD
+Elválasztó vonalak:
+; Separator bars:
+;
+MSG_SEPARATOR_STYLE1_TXT
+Keskeny
+; Lite
+;
+MSG_SEPARATOR_STYLE2_TXT
+Széles
+; Bold
+;
+MSG_VERIFY_PATCHES_GAD
+Foltok ellenõrzése:
+; Verify patches:
+;
+MSG_FIX_PATCHES_GAD
+Foltok javítása:
+; Fix patches:
+;
+MSG_BACKFILL_GAD
+Háttérkép fájlja:
+; Backdrop image file:
+;
+MSG_CANNOT_LOAD_BACKFILL
+A háttérkép nem tölthetõ be
+; Can't load backdrop image
+;
+MSG_HELP_USAGE
+Nyomva tartás: a menü csak addig marad fenn, amíg a\nmenügombot nyomva tartja. Rögzített, mozgásra nyílik: fenn\nmarad, és az almenü kinyílik, amint a mutató a sorára ér.\nRögzített, kattintásra nyílik: ugyanaz, de az almenü\nkattintásra vár. Mindkét rögzített módban a bal gomb választ.
+; Hold and release: the menu is only up while the menu button\nis held. Sticky, open on move: it stays up after you let go,\nand a submenu opens as the pointer moves onto its item.\nSticky, open on click: it stays up too, but a submenu waits\nfor a click. Both sticky modes pick with the left button.
+;
+MSG_HELP_LOOK
+Hogyan rajzolódnak a menük. A Háttér és színek lap tollait\ncsak a Többszínû 3D használja. A Szokásos és a Régi 3D a\nképernyõtõl veszi a színeit.
+; How the menus are drawn. Only Multicolor 3D uses the pens\non the Background & Colors tab. Standard and Old 3D take\ntheir colors from the screen instead.
+;
+MSG_HELP_PUCENTER
+Igyekszik a menü, a sor és az almenü kereteit közvetlenül az\negérmutató alá igazítani. Alatta a legutóbb használt sor\nlesz, így egy választás megismétléséhez nem kell egeret\nmozgatni.
+; Try to center menu, item and submenu boxes right below the\nmouse pointer. What ends up under it is the entry last used\nin that menu, so repeating a choice needs no mouse movement.
+;
+MSG_HELP_SEPARATOR
+Csak Többszínû 3D. A Keskeny a soron belül tartja a vonalat,\nés a háttérbõl származó árnyalatokkal rajzolja. A Széles a\nkeret széléig viszi, a Világos élek és Sötét élek tollakkal.
+; Multicolor 3D only. Lite keeps the bar within the menu\nlabels and draws it in shades derived from the background.\nBold runs it to the edges of the box in the 'Bright edges'\nand 'Dark edges' pens.
+;
+MSG_HELP_BACKDROP
+A két képes háttér által használt képfájl. Ismétlõdik, ha a\nmenü nagyobb nála, és egy kép mindkét menütípust kiszolgálja.
+; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
+;
+MSG_HELP_MARKSUB
+Hogyan jelöljük az almenüt nyitó sort. A Szöveg meghagyja,\namit a program maga rajzolt, rendszerint egy idézõjelet. A\nNyíl a MagicMenu saját nyilára cseréli, amelyet a Világos\nélek, Sötét élek és Kijelölt háttér tollak rajzolnak.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+;
+MSG_HELP_DBLBORDER
+Az Igen besüllyesztettnek mutatja a menükeretet, és ennek\nmegfelelõen megfordítja a sorok kiemelését. A Nem kiállni\nhagyja, mint egy be nem nyomott gombot. A Világos élek és\nSötét élek tollakkal rajzolódik.
+; Yes makes the menu box look pressed in, and reverses the\nitem highlighting to match. No leaves it standing out like a\nbutton that has not been pressed. Drawn with the 'Bright\nedges' and 'Dark edges' pens.
+;
+MSG_HELP_PDOPENDELAY
+Mennyi ideig kell a mutatónak megállnia, mielõtt a lehúzható\nmenü kinyílik. A bal szélsõ állás, Ki, azonnal kinyitja.
+; How long the pointer has to hold still before a pull-down\nmenu unfolds. The leftmost position, Off, opens it\nimmediately.
+;
+MSG_HELP_PUOPENDELAY
+Mennyi ideig kell a mutatónak megállnia, mielõtt a felugró\nmenü kinyílik. A bal szélsõ állás, Ki, azonnal kinyitja. Itt\ncsak a függõleges mozgás számít, mert a felugró menü\nfüggõleges lista.
+; How long the pointer has to hold still before a pop-up menu\nunfolds. The leftmost position, Off, opens it immediately.\nOnly vertical travel counts here, because a pop-up strip is\na vertical list.
+;
+MSG_HELP_DRAWFRAMES
+A mutató alatti sort a színezésen túl besüllyesztett 3D\nkerettel is körülveszi, amitõl a kijelölés jobban látszik. A\nVilágos élek és Sötét élek tollakkal rajzolódik.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+;
+MSG_HELP_CASTSHADOWS
+Árnyékot rajzol a menük alá. Csak a 3D megjelenésekben.\nPalettás képernyõn az Árnyék toll tölti ki. Truecolor\nképernyõn a valódi képpontokat sötétíti, és nem használ\ntollat.
+; Draw a drop shadow under the menus. 3D looks only. On a\npalette screen it is filled with the 'Shadow' pen. On a\ntruecolor screen it darkens the real pixels instead and no\npen is used.
+;
+MSG_HELP_KCENABLED
+Fõkapcsoló a menük billentyûzetes vezérléséhez.
+; Master switch for controlling the menus with the keyboard.
+;
+MSG_HELP_KCGOTOP
+Billentyûzetes módban az egérmutatót a képernyõ címsorának\njobb szélére viszi.
+; In keyboard mode, move the mouse pointer to the right\nend of the screen title bar.
+;
+MSG_HELP_KCRALTRCOMMAND
+Belépés billentyûzetes módba a [jobb Amiga]+[jobb Alt]\nbillentyûkkel, az Intuition szokásos menüparancsával.
+; Enter keyboard mode with [Right Amiga]+[Right Alt],\nthe standard Intuition menu shortcut.
+;
+MSG_HELP_KCKEYSTR
+Commodities billentyûleírás, amely billentyûzetes módba lép,\npéldául 'rcommand space'.
+; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
+;
+MSG_HELP_WHICHPEN
+Kiválasztja, melyik menüszín szerkesztendõ. Ezeket a tollakat\ncsak a Többszínû 3D megjelenés használja. A Szöveg és a\nKijelölt szöveg a sorokat színezi, a Háttér és a Kijelölt\nháttér a mögöttük levõt, a két élszín pedig minden 3D élt,\nkeretet, a széles vonalat és a nyilat.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+;
+MSG_HELP_COLORADJUST
+A kiválasztott menüszínt állítja.
+; Adjusts the selected menu color.
+;
+MSG_HELP_SAMPLE
+A Többszínû 3D megjelenés elõnézete a jelenlegi színekkel.
+; Preview of the Multicolor 3D menu look with the current colors.
+;
+MSG_HELP_PRECISION
+Mekkora színhibát tûrünk el a képernyõ tollainak\nlefoglalásakor. A Pontos semekkorát, a GUI a legnagyobbat.\nCsak palettás képernyõn, mert a truecolor képernyõ minden\nszínt pontosan ad vissza.
+; How much color error is tolerated when allocating screen\npens. Exact allows none, GUI the most. Palette screens\nonly, because a truecolor screen reproduces every color\nexactly.
+;
+MSG_HELP_PREFERSCREEN
+Hagyja figyelmen kívül a fenti tollakat, és vegye a\nmenüszíneket a képernyõ saját felülettollaiból.
+; Ignore all the pens above and take the menu colors from the\nscreen's own user-interface pens instead.
+;
+MSG_HELP_SAVE
+Beállítások végleges mentése (ENVARC:) és alkalmazása.
+; Save the settings permanently (ENVARC:) and apply them.
+;
+MSG_HELP_USE
+Beállítások alkalmazása újraindításig (csak ENV:).
+; Apply the settings until reboot (ENV: only).
+;
+MSG_HELP_TEST
+A beállítások elküldése a futó MagicMenunak mentés nélkül.
+; Send the settings to the running MagicMenu without storing them.
+;
+MSG_HELP_CANCEL
+Kilépés a szerkesztõbõl a változtatások eldobásával;\negy kipróbált beállítás visszavonódik.
+; Leave the editor and discard the changes;\na tested configuration is withdrawn.
+;
+MSG_SHADOW_TXT
+Árnyék
+; Shadow
+;
+MSG_SHADOW_DISTANCE_GAD
+Árnyék távolsága:
+; Shadow distance:
+;
+MSG_SHADOW_INTENSITY_GAD
+Árnyék erõssége:
+; Shadow intensity:
+;
+MSG_HELP_SHADOWDISTANCE
+Milyen messzire ér az árnyék, képpontban. Minden\nképernyõtípuson érvényes. Színe palettás képernyõn az Árnyék\ntoll, truecolor képernyõn az alábbi erõsségcsúszka.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+;
+MSG_HELP_SHADOWINTENSITY
+Mennyire sötétíti az árnyék az alatta levõt. Csak truecolor\nképernyõn érvényes; palettás képernyõn az árnyék az Árnyék\ntollal rajzolódik. Hogy melyik, az attól függ, milyen\nképernyõn nyílnak a menük, ezért itt mindkét beállítás\nszerkeszthetõ marad.
+; How much the shadow darkens what is under it. Applies on\ntruecolor screens only; on a palette screen the shadow is\ndrawn with the 'Shadow' pen instead. Which one you get\ndepends on the screen the menus open on, so both settings\nstay editable here.
+;
+MSG_HELP_SHADOWPEN
+Az árnyék színe palettás képernyõn.\nTruecolor képernyõn az árnyék a valódi képpontokat sötétíti,\nés ez a szín nincs használatban.
+; Color of the drop shadow on palette screens.\nOn truecolor screens the shadow darkens the real\npixels instead and this color is not used.
+;
+MSG_DELAY_GAD
+Nyitási késleltetés:
+; Opening delay:
+;
+MSG_DELAY_OFF_TXT
+Ki
+; Off
+;
+MSG_HELP_PDENABLE
+A menügomb lehúzható menüt nyisson a képernyõ címsoránál. Ha\na felugró menük is be vannak kapcsolva, a mutató helye dönt:\ncímsor lehúzhatót jelent, máshol felugrót. Egy menütípus\nmindig bekapcsolva marad.
+; Let the menu button open a pull-down menu at the\nscreen title bar. With pop-up menus also enabled, the\npointer position picks: title bar means pull-down, anywhere\nelse pop-up. One menu type always stays on.
+;
+MSG_HELP_PUENABLE
+A menügomb felugró menüt nyisson az egérmutatónál. Ha a\nlehúzható menük is be vannak kapcsolva, a mutató helye dönt:\ncímsor lehúzhatót jelent, máshol felugrót. Egy menütípus\nmindig bekapcsolva marad.
+; Let the menu button open a pop-up menu at the mouse\npointer. With pull-down menus also enabled, the pointer\nposition picks: title bar means pull-down, anywhere else\npop-up. One menu type always stays on.
+;
+MSG_CENTER_GAD
+Almenük középre:
+; Center submenus:
+;
+MSG_NO_TXT
+Nem
+; No
+;
+MSG_YES_TXT
+Igen
+; Yes
+;
+MSG_HELP_PDCENTER
+Az almenü kereteit az õket megnyitó sorra igazítja, vagy a\nbennük legutóbb használt sorra. Maga a menükeret mindig a\nmenüsorról lóg.
+; Center submenu boxes on the item that opened them, or on\nthe entry last used in them. The menu box itself always\nhangs from the menu bar.
+;
+MSG_PAGELABEL4_TXT
+Háttér
+; Backdrop
+;
+MSG_MARKER_TEXT_TXT
+Szöveg
+; Text
+;
+MSG_MARKER_REAL_TXT
+Nyíl
+; Arrow
+;
+MSG_BACKGROUND_GAD
+Menü háttere:
+; Menu background:
+;
+MSG_BG_COLOUR_TXT
+Tömör szín
+; Solid Color
+;
+MSG_BG_SEE_TXT
+Átlátszó
+; Transparent
+;
+MSG_BG_IMAGE_TXT
+Kép
+; Image
+;
+MSG_BG_SEEIMAGE_TXT
+Átlátszó kép
+; Transparent Image
+;
+MSG_SELCOLOUR_GAD
+Kijelölés színe:
+; Color for selection:
+;
+MSG_HELP_BACKGROUND
+Mivel van a menü kitöltve. A Tömör szín átlátszatlan. Az\nÁtlátszó a mögötte levõ elmosott képernyõt mutatja. A Kép a\nháttérfájlt ismétli a menün, az Átlátszó kép pedig a kettõt\nvegyíti. A kitöltés és az árnyalás a Háttér tollat használja.\nTöbbszínû 3D kell hozzá; az átlátszósághoz ezen felül high\nvagy truecolor képernyõ.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+;
+MSG_HELP_SELCOLOUR
+Hogyan jelöljük a mutató alatti sort átlátszó háttéren. A\nKiemelt világosítja azt, ami átlátszik. A másik lehetõség\nfelesben keveri a Kijelölt háttér tollal, amely akkor is\nkitölti a kijelölést, ha a menü nem átlátszó.
+; How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.
+;
+MSG_PAGELABEL5_TXT
+Háttér és színek
+; Background & Colors
+;
+MSG_PREVIEW_TXT
+Elõnézet
+; Preview
+;
+MSG_SEL_HIGHLIGHTED_TXT
+Kiemelt
+; Highlighted
+;
+MSG_SEL_FILLPEN_TXT
+'Kijelölt háttér' toll
+; 'Selected background' pen
+;
+MSG_PEN_FOR_GAD
+Toll ehhez:
+; Pen for:
+;
+MSG_HINT_TXT
+TIPP: Súgóért tartsa az egérmutatót bármelyik vezérlõ fölé.
+; HINT: For help, hover the mouse pointer over any gadget on any tab.
+;

@@ -2,8 +2,6 @@
 Enhanced Intuition menus - pop-up, sticky, transparent - for AmigaOS 2.04
 and newer.
 
-<img src="graphics/screenshots/MagicMenuPrefsB.png" alt="The Background &amp; Colors tab, with the menu background cycle and the pen editor" width="590">
-
 MagicMenu 3 is a new and improved version of the utility that has been
 replacing Intuition's menus since 1993. Every setting that decides how a menu
 looks can now be different for pull-down and pop-up menus. The preferences
@@ -14,6 +12,69 @@ leaving holes in transparent menus since 1999, along with many others. The
 transparency and backdrop rendering also got measurably faster. Some thirty
 more crashes, hangs and leaks were found and fixed. The full changelog is in
 `ChangeLog`.
+
+<img src="images/MagicMenuPrefsB.png" alt="The Background &amp; Colors tab, with the menu background cycle and the pen editor" width="590">
+
+## Download
+
+**[MagicMenu_3.2.lha](../../releases/latest)**
+
+## What is new in 3.2
+
+### ENHANCEMENTS
+- Sped up transparent menus. They open about three times as fast, and
+  moving the pointer over their items is about twice as fast.
+- Sped up the menu bar in the Multicolor 3D style on Amigas without a
+  graphics card. In 256 colors on an A1200, it opens about three times
+  as fast.
+- Sped up the start of the editor when it shows the built-in banner.
+  Its window opens about 1.5 seconds sooner on a 14 MHz 68020.
+- MagicMenu now takes about 38 KB less memory. It is built with a newer
+  compiler, GCC 16. While no menu is open, it needs no chip memory.
+
+### FIXES IN MAGICMENU
+- Fixed complete freezes of the mouse and keyboard. One came when
+  another commodity brought a window to the front while a menu was
+  open. Another came when you switched screens just as a menu closed
+  or a program opened a screen.
+- Fixed random crashes on AmigaOS 2.x. Each time you opened a menu in a
+  3D style, MagicMenu wrote into memory that is not its own.
+- Fixed rare crashes when you quit MagicMenu, in blocking mode, and with
+  programs that have their own symbols in their menus.
+- Fixed MagicMenu not starting with the Amiga on a plain AmigaOS. The
+  system could not read its DualPNG icon, so the installer now uses the
+  MagicWB one there. In Greek, it no longer stops with an error.
+- Fixed MagicMenu doing nothing when you quit it and started it again.
+  It happened when another program had patched the same system functions
+  in the meantime.
+- Fixed a loss of memory on AmigaOS 3.2 when a window closed.
+- Fixed menus that stayed open after a quick click of the menu button
+  on a busy Amiga.
+- Fixed items under the pointer. In transparent menus the old text
+  showed through, pictures disappeared in the Multicolor 3D style, and
+  smooth text got bolder each time in the other two styles.
+- Fixed wrong colors in menus. The backdrop image was only colored
+  stripes on AmigaOS 3.1, the shadow was wrong before AmigaOS 3.2, and a
+  black background came up gray in the Multicolor 3D style.
+- Fixed shortcuts and submenu markers on AmigaOS 3.2. An arrow now
+  stands for Shift, and the marker no longer disappears when you set it
+  to Text.
+- Fixed titles that were cut off in pop-up menus with a large font.
+- Fixed choosing a menu item by letters such as Á or Ö.
+
+### FIXES IN MAGICMENUPREFS
+- Fixed two crashes. One took the whole Amiga down with MUI 5, when you
+  chose Hide Interface in Exchange while the editor was still starting.
+  The other came when you opened About after you had iconified the
+  editor.
+- Fixed saving the preferences to a full disk. It could cost you your
+  old settings.
+- Fixed the hotkey, the Test button and presets. The hotkey now brings
+  an iconified editor back, the first click on Test works when MagicMenu
+  is not running, and a double-click on a saved preset works while the
+  editor is open.
+- Fixed the editor switching MagicMenu on when you had switched it off
+  in Exchange.
 
 ## What is new in 3.1 (15th August 2026)
 
@@ -54,7 +115,7 @@ that does not use the configurable pens and the colour settings grey out.
 Turn drop shadows off and the distance and intensity sliders follow. You are
 never left wondering whether the setting you just changed is doing anything.
 
-<img src="graphics/screenshots/MagicMenuPrefsA.png" alt="The Look &amp; Feel tab: one row per setting, one column per menu type, and everything that cannot apply greyed out" width="590">
+<img src="images/MagicMenuPrefsA.png" alt="The Look &amp; Feel tab: one row per setting, one column per menu type, and everything that cannot apply greyed out" width="590">
 
 MUI 3.8 is enough: on real hardware it is much lighter than MUI 5, so that is
 what most people run there, and MagicMenu respects it.
@@ -136,40 +197,42 @@ These are the fixes that matter:
 - A dozen controls were greyed out while still in use, or editable while
   having no effect.
 
-<img src="graphics/screenshots/MagicMenuPrefsC.png" alt="The Keyboard tab, with the bubble help hint at the foot" width="590">
+<img src="images/MagicMenuPrefsC.png" alt="The Keyboard tab, with the bubble help hint at the foot" width="590">
 
 ## Requirements
 
 - **AmigaOS 2.04** or newer. The multicolor 3D look and the editor's color
   controls need 3.0.
-- **MUI 3.8** or newer for the preferences editor (muimaster.library 19+;
-  MUI 5 is a free download from https://muidev.de).
-- **64 colours** on the editor's screen, or its colour half is simply absent.
+- **MUI 3.8** or newer (muimaster.library 19+) for the preferences editor.
+  MUI 5 is a free download: https://muidev.de
+- **Free colors** for the editor's color controls. If the Workbench screen
+  has too few, the editor opens its own screen with 32 colors.
 
 Tested on AmiKit: AmigaOS 3.x, 68020, 32-bit truecolor RTG, no crashes.
 
-AGA, OCS/ECS, plain 68000 and AmigaOS 2.x are untested - reports welcome:
+Also tested in emulators: AmigaOS 2.04 on a 68000 with ECS, AmigaOS 3.1,
+3.9 and 3.2.2 on a 68020 with AGA. Reports from real machines are welcome:
 https://github.com/AmiKit/MagicMenu/issues
 
 ## Building
 
-Cross-build on Linux or WSL: `make` (vbcc, NDK 3.9, MUI 5 SDK; see the header
-of the `Makefile` for the expected toolchain layout). The commodity alone -
+Cross-build on Linux or WSL: run `make` in `source`. The compiler is GCC 16
+for AmigaOS 3. It runs from a Docker image, see `source/tools/gcc16.sh`. The
+assembler parts need vasm, and the editor needs the MUI 5 SDK. The header of
+the `Makefile` lists the expected layout. The commodity alone -
 `make MagicMenu` - needs no MUI SDK.
 
 The rest of the release is built on the host, and each step wants a tool of
-its own: `make catalogs` needs awk and a host C compiler, `make readme` needs
-python3, and `make archive` needs `jlha` from jlha-utils. The `lha` in most
-distributions today is Lhasa, which only extracts, and which drops non-ASCII
-file names when it does. `make checkcatalogs` verifies the built catalogs
-against the generated header and needs python3.
+its own: `make` itself needs awk, `make catalogs` a host C compiler,
+`make readme` python3 and `make archive` `jlha` from jlha-utils. The `lha` in
+most distributions today is Lhasa, which only extracts, and which drops
+non-ASCII file names when it does. `make checkcatalogs` verifies the built
+catalogs against the generated header and the installer, and needs python3.
 
-`make gccwarn` runs a
-`-Wall -Wextra` pass with Bebbo's amiga-gcc as a second opinion - it compiles,
-never links, and writes no object. GCC is deliberately not the build compiler:
-a GCC/libnix build of the commodity crashed at boot every time, inside the
-libnix startup before `main()`, while the identical source built with vbcc
-runs.
+`make checkbuild` checks the binaries for what a compiler change could break
+without anyone noticing: the patch offsets and the program start. `make dist`
+runs both checks and `make readme` first. Until November 2026 MagicMenu was
+built with vbcc.
 
 ## Thanks
 
@@ -185,7 +248,7 @@ Stephan Rupprecht and Jens Langner. Their work, its full history and the
 original release archives are at https://github.com/jens-maus/magicmenu -
 this repository begins at 3.0.
 
-MagicMenu 3 (2026) by Jan Zahurancik / AmiKit,
+MagicMenu 3 (2026) by Ján Zahurančík / AmiKit,
 https://www.amikit.amiga.sk
 
 The DualPNG icons are by Ken E. Lester, Jr. (the original icons are kept
@@ -195,3 +258,9 @@ Released under the GNU General Public License, version 2 or later. See
 `LICENSE`. The complete source for this release is at
 https://github.com/AmiKit/MagicMenu - you are entitled to the source of any
 binary you receive.
+
+## Disclaimer
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. YOU USE IT AT YOUR OWN RISK. THE AUTHORS ARE NOT LIABLE FOR ANY
+DAMAGE OR LOSS OF DATA THAT ITS USE MAY CAUSE.

@@ -2,6 +2,64 @@
 MagicMenu - ChangeLog
 ---------------------
 
+2026-12-23  Jan Zahurancik / AmiKit  (version 3.2)
+
+  ENHANCEMENTS
+  * Sped up transparent menus. They open about three times as fast, and
+    moving the pointer over their items is about twice as fast.
+  * Sped up the menu bar in the Multicolor 3D style on Amigas without a
+    graphics card. In 256 colors on an A1200, it opens about three times
+    as fast.
+  * Sped up the start of the editor when it shows the built-in banner.
+    Its window opens about 1.5 seconds sooner on a 14 MHz 68020.
+  * MagicMenu now takes about 38 KB less memory. It is built with a
+    newer compiler, GCC 16. While no menu is open, it needs no chip
+    memory.
+
+  FIXES IN MAGICMENU
+  * Fixed complete freezes of the mouse and keyboard. One came when
+    another commodity brought a window to the front while a menu was
+    open. Another came when you switched screens just as a menu closed
+    or a program opened a screen.
+  * Fixed random crashes on AmigaOS 2.x. Each time you opened a menu in
+    a 3D style, MagicMenu wrote into memory that is not its own.
+  * Fixed rare crashes when you quit MagicMenu, in blocking mode, and
+    with programs that have their own symbols in their menus.
+  * Fixed MagicMenu not starting with the Amiga on a plain AmigaOS. The
+    system could not read its DualPNG icon, so the installer now uses
+    the MagicWB one there. In Greek, it no longer stops with an error.
+  * Fixed MagicMenu doing nothing when you quit it and started it again.
+    It happened when another program had patched the same system
+    functions in the meantime.
+  * Fixed a loss of memory on AmigaOS 3.2 when a window closed.
+  * Fixed menus that stayed open after a quick click of the menu button
+    on a busy Amiga.
+  * Fixed items under the pointer. In transparent menus the old text
+    showed through, pictures disappeared in the Multicolor 3D style, and
+    smooth text got bolder each time in the other two styles.
+  * Fixed wrong colors in menus. The backdrop image was only colored
+    stripes on AmigaOS 3.1, the shadow was wrong before AmigaOS 3.2, and
+    a black background came up gray in the Multicolor 3D style.
+  * Fixed shortcuts and submenu markers on AmigaOS 3.2. An arrow now
+    stands for Shift, and the marker no longer disappears when you set
+    it to Text.
+  * Fixed titles that were cut off in pop-up menus with a large font.
+  * Fixed choosing a menu item by letters such as Á or Ö.
+
+  FIXES IN MAGICMENUPREFS
+  * Fixed two crashes. One took the whole Amiga down with MUI 5, when
+    you chose Hide Interface in Exchange while the editor was still
+    starting. The other came when you opened About after you had
+    iconified the editor.
+  * Fixed saving the preferences to a full disk. It could cost you your
+    old settings.
+  * Fixed the hotkey, the Test button and presets. The hotkey now brings
+    an iconified editor back, the first click on Test works when
+    MagicMenu is not running, and a double-click on a saved preset works
+    while the editor is open.
+  * Fixed the editor switching MagicMenu on when you had switched it off
+    in Exchange.
+
 2026-08-15  Jan Zahurancik / AmiKit  (version 3.1)
 
   * MagicMenuPrefs now fits itself to the screen. On screens smaller
