@@ -37,22 +37,25 @@ extern struct Library	*SysBase;
 extern struct Library	*DOSBase;
 extern struct Library	*UtilityBase;
 
+/* Written is the length that the file should have by now, -1 after
+   an error. */
 STATIC LONG
-LPrintf(LONG Error,BPTR FileHandle,STRPTR FormatString,...)
+LPrintf(LONG Written,BPTR FileHandle,STRPTR FormatString,...)
 {
-	if(Error == 0)
+	if(Written >= 0)
 	{
 		va_list VarArgs;
+		LONG Count;
 
 		va_start(VarArgs,FormatString);
 
-		if(VFPrintf(FileHandle,FormatString,VarArgs) < 0)
-			Error = IoErr();
+		Count = VFPrintf(FileHandle,FormatString,VarArgs);
+		Written = Count < 0 ? -1 : Written + Count;
 
 		va_end(VarArgs);
 	}
 
-	return(Error);
+	return(Written);
 }
 
 /* Written beside Name and renamed over it only when complete: a failed
@@ -83,39 +86,39 @@ StoreData(STRPTR Name,STRPTR Type,LONG Version,struct StorageItem *Items,LONG Nu
 		else
 		{
 			APTR That;
-			LONG i,j,k,Len;
+			LONG i,j,k,Len,Written;
 			STRPTR String;
 
 			SetVBuf(FileHandle,NULL,BUF_FULL,1024);
 
-			Error = LPrintf(0,FileHandle,"%s/%ld:\n",Type,Version);
+			Written = LPrintf(0,FileHandle,"%s/%ld:\n",Type,Version);
 
 			for(i = 0 ; i < NumItems ; i++)
 			{
 				That = (APTR)(((ULONG)DataPtr) + Items[i].si_Offset);
 
-				Error = LPrintf(Error,FileHandle,"\t%s=",Items[i].si_Name);
+				Written = LPrintf(Written,FileHandle,"\t%s=",Items[i].si_Name);
 
 				switch(Items[i].si_Type)
 				{
 					case SIT_UBYTE:
 
-						Error = LPrintf(Error,FileHandle,"0x%02lx\n",*(UBYTE *)That);
+						Written = LPrintf(Written,FileHandle,"0x%02lx\n",*(UBYTE *)That);
 						break;
 
 					case SIT_WORD:
 
-						Error = LPrintf(Error,FileHandle,"%ld\n",*(WORD *)That);
+						Written = LPrintf(Written,FileHandle,"%ld\n",*(WORD *)That);
 						break;
 
 					case SIT_BOOLEAN:
 
-						Error = LPrintf(Error,FileHandle,"%s\n",*(UBYTE *)That ? "Yes" : "No");
+						Written = LPrintf(Written,FileHandle,"%s\n",*(UBYTE *)That ? "Yes" : "No");
 						break;
 
 					case SIT_ULONG:
 
-						Error = LPrintf(Error,FileHandle,"0x%08lx\n",*(ULONG *)That);
+						Written = LPrintf(Written,FileHandle,"0x%08lx\n",*(ULONG *)That);
 						break;
 
 					case SIT_TEXT:
@@ -147,16 +150,26 @@ StoreData(STRPTR Name,STRPTR Type,LONG Version,struct StorageItem *Items,LONG Nu
 
 						LocalBuffer[k] = 0;
 
-						Error = LPrintf(Error,FileHandle,"\"%s\"\n",LocalBuffer);
+						Written = LPrintf(Written,FileHandle,"\"%s\"\n",LocalBuffer);
 
 						break;
 				}
 			}
 
-			Error = LPrintf(Error,FileHandle,"#\n");
+			Written = LPrintf(Written,FileHandle,"#\n");
 
-			if(!Close(FileHandle))
-				Error = IoErr();
+			/* Flush() and Close() do not tell that the disk is
+			   full, only Seek() does: another length, or an
+			   error. Some handlers do not know Seek(). */
+			Flush(FileHandle);
+
+			if(Seek(FileHandle,0,OFFSET_CURRENT) != Written && IoErr() != ERROR_ACTION_NOT_KNOWN)
+				Written = -1;
+
+			Error = Close(FileHandle) ? 0 : IoErr();
+
+			if(Error == 0 && Written < 0)
+				Error = ERROR_DISK_FULL;
 
 			/* Rename() fails on an existing name, so the old
 			   file goes first. Open() tells it from an empty

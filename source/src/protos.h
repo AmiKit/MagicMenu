@@ -32,30 +32,17 @@
 /* main.c */
 /* The built-in text goes along, so only the texts in use are linked. */
 #define GetString(id) GetCatalogText(id, (STRPTR)id##_STR)
-VOID Activate(VOID);
-VOID Deactivate(VOID);
 VOID ClearRemember(struct Window *Win);
+struct BoxSize;
+VOID MeasureBox(struct BoxSize *Box, struct MenuItem *Item);
 BOOL UpdateRemember(struct Window *Window);
 VOID ResetMenu(struct Menu *Menu, BOOL MenNull);
 VOID CleanUpMenu(VOID);
-BOOL MenuSelected(BOOL LastSelect);
-BOOL CheckCxMsgAct(CxMsg *Msg, BOOL *Cancel);
 VOID ProcessIntuiMenu(VOID);
 VOID EndIntuiMenu(BOOL ReleaseMenuAct);
-BOOL CheckCxMsg(CxMsg *Msg);
-BOOL CheckMMMsgPort(struct MMMessage *MMMsg);
 BOOL RealWindow(struct Window *ThisWindow);
 BOOL RealWindowLocked(struct Window *ThisWindow);
-VOID ProcessCommodity(VOID);
-VOID StopPrefs(VOID);
-VOID CheckArguments(struct WBStartup *startupMsg);
-BOOL LoadPrefs(char *Name, BOOL Report);
-VOID ResetBrokerSetup(VOID);
 VOID ChangeBrokerSetup(VOID);
-BOOL SetupMenuActiveData(VOID);
-VOID CloseAll(VOID);
-VOID Complain(char *ErrTxt);
-VOID ErrorPrc(char *ErrTxt);
 int main(int argc, char **argv);
 
 /* misc.c */
@@ -92,7 +79,6 @@ void FreeRPort(struct BitMap *BitMap, struct Layer_Info *LayerInfo, struct Layer
 extern struct Hook NoFillHook;
 BOOL InstallRPort(LONG Left, LONG Top, LONG Width, LONG Height, struct RastPort **RastPortPtr, struct BitMap **BitMapPtr, struct Layer_Info **LayerInfoPtr, struct Layer **LayerPtr, struct ClipRect **ClipRectPtr, struct BackgroundCover **BackgroundCoverPtr, LONG Level);
 void SwapRPortClipRect(struct RastPort *RPort, struct ClipRect *ClipRect);
-struct ClipRect *GetClipRect(struct BitMap *BitMap, LONG x1, LONG y1, LONG x2, LONG y2);
 void CheckDispClipVisible(WORD MinX, WORD MinY, WORD Width, WORD Height);
 void Draw3DRect(struct RastPort *rp, LONG x, LONG y, LONG Width, LONG Height, BOOL Upward, BOOL DoubleBorder);
 void DrawSmooth3DRect(struct RastPort *rp, LONG x, LONG y, LONG Width, LONG Height);
@@ -115,7 +101,6 @@ VOID DrawLine(struct RastPort *rp, LONG x0, LONG y0, LONG x1, LONG y1);
 VOID DrawLinePairs(struct RastPort *rp, LONG totalPairs, LONG left, LONG top, ...);
 VOID PlaceText(struct RastPort *RPort, LONG Left, LONG Top, STRPTR String);
 LONG AllocateColour(struct ColorMap *ColorMap, ULONG Red, ULONG Green, ULONG Blue);
-BOOL AllocateShadowBuffer(LONG width, LONG height);
 VOID FillBackground(struct RastPort *rp, LONG minX, LONG minY, LONG maxX, LONG maxY, struct BackgroundCover *bgc);
 VOID DeleteBackgroundCover(struct BackgroundCover *bgc);
 struct BackgroundCover *CreateBackgroundCover(struct BitMap *friend, LONG left, LONG top, LONG width, LONG height,BOOL strip);
@@ -123,7 +108,6 @@ LONG AddShadowSize(LONG Left, LONG Top, LONG *Width, LONG *Height);
 VOID DrawBoxShadow(struct BitMap *Under, LONG Left, LONG Top, struct RastPort *RPort, LONG BoxWidth, LONG BoxHeight, LONG Width, LONG Height, LONG ShadowSize);
 VOID FreeShadowBuffer(VOID);
 VOID RestartSettling(VOID);
-BOOL SelectionColourOn(BOOL PopUp);
 VOID FlushVacatedWindows(VOID);
 ULONG ElapsedMillis(ULONG FromSecs,ULONG FromMicros,ULONG ToSecs,ULONG ToMicros);
 BOOL CenterOn(BOOL PopUp);
@@ -131,8 +115,6 @@ BOOL SeparatorGap(BOOL PopUp);
 BOOL MarkSubOn(BOOL PopUp);
 BOOL DblBorderOn(BOOL PopUp);
 BOOL DrawFramesOn(BOOL PopUp);
-BOOL CastShadowsOn(BOOL PopUp);
-VOID HighlightBackground(struct RastPort *rp, LONG minX, LONG minY, LONG maxX, LONG maxY, struct BackgroundCover *bgc);
 
 /* wedge.c */
 VOID RemovePatches(VOID);
@@ -155,32 +137,22 @@ VOID MemoryExit(VOID);
 BOOL MemoryInit(VOID);
 
 /* menuboxes.c */
-VOID LocalPrintIText(struct RastPort *rp, struct IntuiText *itext, WORD left, WORD top);
-VOID DrawMenuItem(struct RastPort *rp, struct MenuItem *Item, LONG x, LONG y, UWORD CmdOffs, BOOL GhostIt, BOOL Highlighted, WORD Left, WORD Width);
 VOID RedrawItem(struct MenuItem *Item, BOOL Sub);
 BOOL DrawHiItem(struct MenuItem *Item, BOOL Sub);
 VOID DrawNormItem(struct MenuItem *Item, BOOL Sub);
 VOID CleanUpMenuSubBox(VOID);
-VOID DrawMenuSubBoxContents(struct MenuItem *Item, struct RastPort *RPort, UWORD Left, UWORD Top);
 VOID DrawMenuSubBox(struct MenuItem *Item, BOOL ActivateItem);
 VOID CleanUpMenuBox(VOID);
-VOID DrawMenuBoxContents(struct RastPort *RPort, UWORD Left, UWORD Top);
 VOID DrawMenuBox(struct Menu *Menu, BOOL ActivateItem);
 VOID DrawHiMenu(struct Menu *Menu);
-VOID DrawNormMenu(struct Menu *Menu);
 VOID CleanUpMenuStrip(VOID);
-VOID ChangeAktSubItem(struct MenuItem *NewItem, UWORD NewSubItemNum);
-VOID ChangeAktItem(struct MenuItem *NewItem, UWORD NewItemNum);
 BOOL FindItemChar(UBYTE Search, BOOL *Single, BOOL Sub);
 UWORD SelectNextItem(WORD NeuItemNum, BOOL Sub);
 UWORD SelectPrevItem(WORD NeuItemNum, BOOL Sub);
-VOID ChangeAktMenu(struct Menu *NewMenu, UWORD NewMenuNum);
 BOOL FindMenuChar(UBYTE Search, BOOL *Single);
 UWORD SelectNextMenu(WORD NeuMenuNum);
 UWORD SelectPrevMenu(WORD NeuMenuNum);
 BOOL LookMouse(BOOL NewSelect);
-VOID DrawMenuStripContents(struct RastPort *RPort, UWORD Left, UWORD Top);
-VOID SetMCPens(BOOL Vanilla);
 BOOL DrawMenuStrip(BOOL PopUp, UBYTE NewLook, BOOL ActivateMenu);
 VOID Shoot(VOID);
 

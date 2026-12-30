@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)  Translated by Francesco Mancuso & Vincenzo Gervasi
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)  Translated by Francesco Mancuso & Vincenzo Gervasi
 ## language italiano
 ## codeset 0
 ;
@@ -445,8 +445,8 @@ Il file immagine usato dai due sfondi a immagine. Viene\nripetuto se il menu è p
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Come viene marcata una voce che apre un sottomenu. Testo\nlascia ciò che il programma ha disegnato, di solito una\nvirgoletta. Freccia lo sostituisce con la freccia di\nMagicMenu, disegnata con le penne Bordi chiari, Bordi scuri e\nSfondo selezionato.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Come viene marcata una voce che apre un sottomenu. Testo\nlascia ciò che il programma ha disegnato, di solito una\nvirgoletta. Freccia lo sostituisce con la freccia di\nMagicMenu.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Sì fa sembrare il riquadro del menu premuto verso l'interno e\ninverte l'evidenziazione delle voci. No lo lascia in rilievo,\ncome un tasto non premuto. Disegnato con le penne Bordi\nchiari e Bordi scuri.
@@ -462,7 +462,7 @@ Quanto a lungo il puntatore deve restare fermo prima che un\nmenu a comparsa si 
 ;
 MSG_HELP_DRAWFRAMES
 Circondare la voce sotto il puntatore con una cornice 3D\nincassata oltre a colorarla, il che rende la selezione più\nvisibile. Disegnata con le penne Bordi chiari e Bordi scuri.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Disegnare un'ombra sotto i menu. Solo negli aspetti 3D. Su\nuno schermo a palette viene riempita con la penna Ombra. Su\nuno schermo truecolor scurisce i pixel reali e non si usa\nalcuna penna.
@@ -485,8 +485,8 @@ Descrizione di tasto Commodities che entra in modo tastiera,\nper esempio 'rcomm
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Sceglie quale colore del menu modificare. Queste penne sono\nusate solo dall'aspetto 3D Multicolor. Testo e Testo\nselezionato colorano le voci, Sfondo e Sfondo selezionato ciò\nche sta dietro, e le due penne dei bordi ogni rilievo 3D, ogni\ncornice, la barra Piena e la freccia.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Sceglie quale colore del menu modificare. Queste penne sono\nusate solo dall'aspetto 3D Multicolor. Testo e Testo\nselezionato colorano le voci, Sfondo e Sfondo selezionato ciò\nche sta dietro, e le due penne dei bordi ogni rilievo 3D, ogni\ncornice e la barra Piena.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Regola il colore di menu selezionato.
@@ -534,7 +534,7 @@ Intensità ombra:
 ;
 MSG_HELP_SHADOWDISTANCE
 Quanto si estende l'ombra, in pixel. Vale su ogni tipo di\nschermo. Il suo colore è la penna Ombra sugli schermi a\npalette, o il cursore dell'intensità qui sotto sugli schermi\ntruecolor.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Quanto l'ombra scurisce ciò che le sta sotto. Vale solo sugli\nschermi truecolor; su uno schermo a palette l'ombra viene\ndisegnata con la penna Ombra. Quale dei due dipende dallo\nschermo su cui si aprono i menu, perciò qui restano\nmodificabili entrambe.
@@ -581,10 +581,14 @@ Sfondo
 ; Backdrop
 ;
 MSG_HELP_BACKGROUND
-Con che cosa è riempito il menu. Tinta unita è opaco.\nTrasparente mostra lo schermo sfocato dietro. Immagine ripete\nil file di sfondo sul menu, e Immagine trasparente li fonde.\nIl riempimento e la tinta usano la penna Sfondo. Richiede 3D\nMulticolor; la trasparenza richiede anche uno schermo high o\ntruecolor.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Con che cosa è riempito il menu. Tinta unita è opaco.\nTrasparente mostra lo schermo sfocato dietro. Immagine ripete\nil file di sfondo sul menu, e Immagine trasparente li fonde.\nIl riempimento e la tinta usano la penna Sfondo. Richiede 3D\nMulticolor; tutto tranne Tinta unita richiede anche uno\nschermo high o truecolor.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Come viene marcata la voce sotto il puntatore su uno sfondo\ntrasparente. Evidenziato schiarisce ciò che traspare.\nL'altra scelta lo mescola a metà con la penna Sfondo\nselezionato, che riempie la selezione anche quando il menu\nnon è trasparente.
 ; How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.
+;
+MSG_SWITCHED_OFF_TXT
+Un altro programma ha modificato le stesse funzioni di sistema,\nperciò MagicMenu si è disattivato.\nPer usarlo di nuovo, chiudi MagicMenu e riavvialo.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

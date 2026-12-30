@@ -62,7 +62,7 @@ CATALOG := src/locale/magicmenu.h
 MAIN_C  := main.c misc.c data.c wedge.c windowglyphs.c memory.c menuboxes.c \
            dointuimenu.c sendintuimessage.c storage.c common.c
 PREFS_C := edit.c prefsgui.c demoimagedata.c storage.c common.c storedata.c banner.c bannerdata.c
-# NOT built: src/Assert.c, only for DEBUG (see src/Assert.h).
+# Not built: src/Assert.c, only for DEBUG (see src/Assert.h).
 
 # There is no -MMD here: every object depends on every header, or objects with
 # the old and the new size of struct MMPrefs would link together.
@@ -110,7 +110,7 @@ $(RELEASE)/MagicMenu: $(MAIN_OBJ) | $(RELEASE)
 $(RELEASE)/MagicMenuPrefs: $(PREFS_OBJ) | $(RELEASE)
 	$(CC) $(LDFLAGS) -Wl,-Map,$(BUILD)/$(@F).map -o $@ $(PREFS_OBJ) $(LIBS)
 
-# src/bannerdata.c is generated and COMMITTED: the build needs neither python3
+# src/bannerdata.c is generated and committed: the build needs neither python3
 # nor the PNG.
 BANNER_PNG := graphics/banner/magicmenuprefs.png
 
@@ -135,7 +135,7 @@ storetest: | $(BUILD)
 clean:
 	rm -rf $(BUILD) $(RELEASE) $(dir $(CATALOG)) $(STAGE)
 
-# The output drawer is named after the .ct FILE: the archivers mangle or drop
+# The output drawer is named after the .ct file: the archivers mangle or drop
 # a name that is not ASCII. install/Install copies each drawer to its real
 # name, so a new language needs a line there.
 #
@@ -188,7 +188,7 @@ dist: all checkcatalogs checkbuild readme
 	@cp -rp graphics/icons/original $(DIST)/Icons/MagicWB
 	@rm -f $(DIST)/Icons/DualPNG/MagicMenuDrawer.info \
 	       $(DIST)/Icons/MagicWB/MagicMenuDrawer.info
-# The drawer icon belongs BESIDE the drawer and is named after it.
+# The drawer icon belongs beside the drawer and is named after it.
 	@cp -p graphics/icons/original/MagicMenuDrawer.info $(STAGE)/MagicMenu.info
 	@echo "staged in $(DIST)"
 

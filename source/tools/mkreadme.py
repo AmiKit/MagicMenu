@@ -13,7 +13,7 @@ import io, os, re, sys, textwrap
 
 R = os.environ.get('MAGICMENU', os.getcwd().rstrip('/') + '/')
 SRC = R + '../README.md'
-# Every header field sits on ONE line: Aminet's parser glues a wrapped
+# Every header field sits on one line: Aminet's parser glues a wrapped
 # continuation line to the wrong field.
 HEAD = R + 'install/aminet-header.txt'
 OUT = R + 'install/MagicMenu.readme'
@@ -31,23 +31,35 @@ def inline(t):
 
 def render(md):
     out, para, bullet = [], [], []
+    last = ['']
     drop = [False]     # the tagline under the title belongs on the web page
+
+    def put(kind, text):
+        """Two empty lines before a heading, one between two headings, none
+        between the items of a list, else one."""
+        if kind == last[0] == 'item':
+            gap = 0
+        elif kind == 'heading' and last[0] != 'heading':
+            gap = 2
+        else:
+            gap = 1
+        out.extend([''] * gap)
+        out.append(text)
+        last[0] = kind
 
     def flush_para():
         if para:
             if drop[0]:
                 drop[0] = False
             else:
-                out.append(textwrap.fill(' '.join(para), WIDTH))
-                out.append('')
+                put('para', textwrap.fill(' '.join(para), WIDTH))
             del para[:]
 
     def flush_bullet():
         if bullet:
-            out.append(textwrap.fill(' '.join(bullet), WIDTH,
-                                     initial_indent='- ',
-                                     subsequent_indent='  '))
-            out.append('')      # or a heading follows with no blank line
+            put('item', textwrap.fill(' '.join(bullet), WIDTH,
+                                      initial_indent='- ',
+                                      subsequent_indent='  '))
             del bullet[:]
 
     for raw in md.split('\n'):
@@ -63,12 +75,11 @@ def render(md):
             flush_bullet(); flush_para()
             title = inline(line.lstrip('#').strip())
             if line.startswith('## '):
-                # A date in brackets keeps its case.
+                # A date in brackets keeps its case and loses the day.
                 head, sep, rest = title.partition(' (')
-                title = head.upper() + sep + rest
-            out.append(title)
-            out.append(('=' if line.startswith('## ') else '-') * len(title))
-            out.append('')
+                title = head.upper() + sep + re.sub(r'^\d+[a-z]+ ', '', rest)
+            put('heading', title + '\n' +
+                ('=' if line.startswith('## ') else '-') * len(title))
             continue
 
         if line.startswith('- '):
@@ -90,9 +101,7 @@ def render(md):
 
     flush_bullet(); flush_para()
 
-    text = '\n'.join(out)
-    text = re.sub(r'\n{3,}', '\n\n', text)
-    return text.strip() + '\n'
+    return '\n'.join(out).strip() + '\n'
 
 
 md = io.open(SRC, encoding='utf-8', newline='').read()
@@ -103,7 +112,7 @@ head = io.open(HEAD, encoding='latin-1', newline='').read()
 body = render(md).replace('Ján Zahurančík', 'Jan Zahurancik')
 
 # The text starts with the description, without the heading and the tagline.
-text = head.rstrip('\n') + '\n\n' + body
+text = head.rstrip('\n') + '\n\n\n' + body
 data = text.encode('latin-1')
 # Unchanged: the file keeps its date.
 if not os.path.exists(OUT) or io.open(OUT, 'rb').read() != data:

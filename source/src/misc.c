@@ -29,6 +29,9 @@
 #include "global.h"
 #endif /* _GLOBAL_H */
 
+STATIC struct ClipRect *GetClipRect(struct BitMap *BitMap, LONG x1, LONG y1, LONG x2, LONG y2);
+STATIC VOID HighlightBackground(struct RastPort *rp, LONG minX, LONG minY, LONG maxX, LONG maxY, struct BackgroundCover *bgc);
+
 #ifndef max
 #define max(a,b)	((a)>(b)?(a):(b))
 #endif
@@ -338,20 +341,15 @@ struct RastPort *__ASM SAVEDS
 MMObtainGIRPort (REG(a0, struct GadgetInfo *GInfo))
 {
 	D(("|%s| in ObtainGIRPort patch", FindTask (NULL)->tc_Node.ln_Name));
-	/* GInfo kann tatsächlich (!) NULL sein. */
-	if (!AktPrefs.mmp_NonBlocking && GInfo && MenScr == GInfo->gi_Screen)
-	{
-		struct RastPort *Result = NULL;
 
-		if (AttemptSemaphore (MenuActSemaphore))
-		{
-			Result = CallObtainGIRPort (GInfo, IntuitionBase);
-
-			ReleaseSemaphore (MenuActSemaphore);
-		}
-
-		return (Result);
-	}
+	/* A blocking menu holds the layers until it closes: the input.device
+	   would wait for ever. Only while it does, and with V47 nobody else:
+	   that Intuition itself draws gadgets without a look at the result,
+	   and NULL is address 0.
+	   GInfo kann tatsächlich (!) NULL sein. */
+	if (LayersLocked && GInfo && MenScr == GInfo->gi_Screen &&
+	    (IntuitionBase->LibNode.lib_Version < 47 || FindTask (NULL) == InputTask))
+		return (NULL);
 
 	return (CallObtainGIRPort (GInfo, IntuitionBase));
 }
@@ -572,7 +570,7 @@ MakeRemappedImage(
 				/* A clear mask draws nothing if RecolourBitMap refuses the source. */
 				memset(mask->ImageData, 0, Dst.BytesPerRow * Dst.Rows);
 
-				/* Indexed with the FULL pixel value.
+				/* Indexed with the full pixel value.
 				   Opaque (1) except pen 8. */
 				STATIC UBYTE MaskRemapArray[256] =
 				{
@@ -921,7 +919,7 @@ SwapRPortClipRect(struct RastPort *RPort,struct ClipRect *ClipRect)
 	}
 }
 
-struct ClipRect *
+STATIC struct ClipRect *
 GetClipRect (
 	struct BitMap *BitMap,
 	LONG x1,
@@ -1428,7 +1426,7 @@ AllocateColour(struct ColorMap *ColorMap,ULONG Red,ULONG Green,ULONG Blue)
 STATIC APTR ShadowBuffer = NULL;
 STATIC LONG ShadowBufferSize = 0;
 
-BOOL
+STATIC BOOL
 AllocateShadowBuffer(LONG width,LONG height)
 {
 	LONG bytesNeeded = 3 * width * height;
@@ -1585,7 +1583,7 @@ TintPixelBuffer2(UBYTE * pix,LONG width,LONG height,struct BitMap *bm, LONG bwid
 	InitRastPort( &rp );
 	rp.BitMap = bm;
 
-	/* The whole tile is read ONCE; without the memory for it a line at
+	/* The whole tile is read once; without the memory for it a line at
 	   a time. */
 	tile = AllocVecPooled( tilemod*rows, MEMF_PUBLIC );
 	All = (BOOL)(tile != NULL);
@@ -1757,7 +1755,7 @@ DarkenPixelBufferRect(UBYTE * pix,LONG left,LONG top,LONG width,LONG height,LONG
 
 /* Whether the entry under the pointer is tinted with the Selected
    background colour instead of brightened. Only with a cover. */
-BOOL
+STATIC BOOL
 SelectionColourOn(BOOL PopUp)
 {
 	return(SplitBool(PopUp ? AktPrefs.mmp_PUSelColour : AktPrefs.mmp_PDSelColour,
@@ -1852,7 +1850,7 @@ DrawFramesOn(BOOL PopUp)
 		AktPrefs.mmp_DrawFrames));
 }
 
-BOOL
+STATIC BOOL
 CastShadowsOn(BOOL PopUp)
 {
 	return(SplitBool(PopUp ? AktPrefs.mmp_PUCastShadows : AktPrefs.mmp_PDCastShadows,
@@ -1948,7 +1946,7 @@ DrawBoxShadow(struct BitMap *Under,LONG Left,LONG Top,struct RastPort *RPort,LON
 	SetAfPt(RPort, NULL, 0);
 }
 
-VOID
+STATIC VOID
 HighlightBackground(struct RastPort * rp,LONG minX,LONG minY,LONG maxX,LONG maxY,struct BackgroundCover * bgc)
 {
 	BOOL done = FALSE;

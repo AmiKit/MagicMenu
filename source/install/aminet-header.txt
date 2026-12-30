@@ -2,7 +2,7 @@ Short:        Pop-up, sticky and transparent menus
 Uploader:     amikit@amiga.sk (Jan Zahurancik)
 Author:       M.Korndoerfer, O.Barthel, S.Rupprecht, J.Langner, J.Zahurancik
 Type:         util/wb
-Version:      3.2
+Version:      3.3
 Architecture: m68k-amigaos >= 2.0.4
-Replaces:     util/wb/MagicMenu_3.1.lha
+Replaces:     util/wb/MagicMenu_3.2.lha
 Requires:     muimaster.library 19 (MUI 3.8) or newer, editor only

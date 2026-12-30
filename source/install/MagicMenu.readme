@@ -2,9 +2,9 @@ Short:        Pop-up, sticky and transparent menus
 Uploader:     amikit@amiga.sk (Jan Zahurancik)
 Author:       M.Korndoerfer, O.Barthel, S.Rupprecht, J.Langner, J.Zahurancik
 Type:         util/wb
-Version:      3.2
+Version:      3.3
 Architecture: m68k-amigaos >= 2.0.4
-Replaces:     util/wb/MagicMenu_3.1.lha
+Replaces:     util/wb/MagicMenu_3.2.lha
 Requires:     muimaster.library 19 (MUI 3.8) or newer, editor only
 
 
@@ -20,8 +20,47 @@ faster. Some thirty more crashes, hangs and leaks were found and fixed. The
 full changelog is in ChangeLog.
 
 
+WHAT IS NEW IN 3.3 (December 2026)
+==================================
+
+- Sped up the first menu of programs with many menu items. On a 14 MHz
+  68020, the menu bar opens almost twice as fast. The more items the program
+  has, the bigger the gain.
+- Menus larger than the screen now open on AmigaOS 3.0 and newer. They are
+  cut off at the edge, as the system does it. Before, they did not open at
+  all.
+- Fixed two complete freezes. One came when you also clicked the left mouse
+  button on a title bar while the menu was still opening. The other came in
+  blocking mode, while another commodity was waiting for the screen.
+- Fixed damaged memory and crashes on AmigaOS 3.2 in blocking mode. It
+  happened when a menu opened while you held a button in a window, or while
+  a program was moving a slider.
+- Fixed saving the preferences to an almost full disk. The file was cut
+  short without a word. Now a window tells you, and your old settings stay.
+- Fixed MagicMenu seeming to vanish, with the plain system menu in its
+  place. It happened when Ctrl, Alt, an Amiga key or the middle mouse button
+  stayed "pressed" after you let it go, as can happen in an emulator. Now
+  MagicMenu opens its menu anyway. Holding Alt or Ctrl therefore no longer
+  calls the system menu.
+- Fixed two faults with MUI 5. The system menu opened in the windows of MUI
+  5 programs instead of MagicMenu's, and the preferences editor could start
+  with a warning about its stack.
+- Fixed a menu choice going to the wrong program. It happened when another
+  program activated its window while the menu was open.
+- Fixed MagicMenu quitting by itself when memory ran out. Now only that one
+  menu does not open.
+- Fixed MagicMenu switching itself off without a word. It happened with
+  Verify patches on and Fix patches off, when another program patched the
+  same system functions. Now it stays on, or tells you why not.
+- Fixed two faults with the keyboard. Right Amiga + Right Alt opened the
+  system menu when Caps Lock was on, and a middle click chose an item in a
+  menu opened with the keyboard.
+- Fixed the hotkey of the preferences editor doing nothing without MUI. Now
+  a window tells you what is missing.
+
+
 WHAT IS NEW IN 3.2 (December 2026)
-=======================================
+==================================
 
 ENHANCEMENTS
 ------------
@@ -86,7 +125,7 @@ FIXES IN MAGICMENUPREFS
 
 
 WHAT IS NEW IN 3.1 (August 2026)
-=====================================
+================================
 
 MagicMenuPrefs now fits itself to the screen. On screens smaller than
 800x600 it drops the built-in banner and puts the pages behind scrollbars
@@ -102,7 +141,7 @@ themselves have been updated too. Thanks to Philipp Lonke for testing.
 
 
 WHAT IS NEW IN 3.0 (July 2026)
-===================================
+==============================
 
 EACH MENU TYPE HAS ITS OWN SETTINGS
 -----------------------------------
@@ -234,6 +273,11 @@ REQUIREMENTS
   is a free download: https://muidev.de
 - Free colors for the editor's color controls. If the Workbench screen has
   too few, the editor opens its own screen with 32 colors.
+
+If another program needs the right mouse button, too, such as DepthMenu, and
+MagicMenu opens its menu instead, add the tooltype CX_PRIORITY=-1 to the
+icon of MagicMenu. The installer replaces the icon, so add it again after an
+update.
 
 Tested on AmiKit: AmigaOS 3.x, 68020, 32-bit truecolor RTG, no crashes.
 

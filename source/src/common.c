@@ -206,15 +206,19 @@ AttachCLI (struct WBStartup * Startup)
 }
 
 /* Starts another program without waiting for it. Started from an icon we
-   have no command path, so it gets a copy of Workbench's. */
+   have no command path, so it gets a copy of Workbench's. When the user has
+   Asked for it, a window opens for what it prints: why it did not start. */
 VOID
-StartProgram (STRPTR Name, struct WBStartup * Startup)
+StartProgram (STRPTR Name, struct WBStartup * Startup, BOOL Asked)
 {
 	BPTR In, Out;
 
 	if (In = Open ("NIL:", MODE_NEWFILE))
 	{
-		if (Out = Open ("NIL:", MODE_NEWFILE))
+		if (!Asked || !(Out = Open ("CON:////MagicMenu/AUTO/CLOSE/WAIT", MODE_NEWFILE)))
+			Out = Open ("NIL:", MODE_NEWFILE);
+
+		if (Out)
 		{
 			if (Startup && !Cli ())
 				AttachCLI (Startup);
@@ -274,8 +278,8 @@ RecolourBitMap (struct BitMap *Src, struct BitMap *Dst, UBYTE * Mapping, LONG Wi
 
 	/* remap.a checks nothing: a depth of 0 or over 8 leaves its jump
 	   tables, zero columns or rows loop 65536 times, and the images
-	   are foreign. The glyph stays undrawn; *good = FALSE would end in
-	   DoGlobalQuit. */
+	   are foreign. The glyph stays undrawn; *good = FALSE would keep the
+	   whole menu closed. */
 	if (Src->Depth < 1 || Src->Depth > 8 || Dst->Depth < 1 || Dst->Depth > 8)
 		return;
 

@@ -208,6 +208,7 @@ extern struct InputXpression MouseIX;
 extern struct InputXpression MouseUpIX;
 
 extern struct InputXpression ActiveMouseIX;
+extern struct InputEvent LeftRelease;
 
 extern struct InputXpression ActiveMouseMoveIX;
 
@@ -298,8 +299,6 @@ extern LONG Cx_Pri;
 extern BOOL Cx_Popup;
 extern char Cx_Popkey[LONGANSWER_LEN + 1];
 
-extern BOOL DoGlobalQuit;
-
 extern char TitleText[41];
 
 extern UBYTE StdRemapArray[256];
@@ -307,7 +306,8 @@ extern UBYTE DreiDRemapArray[256];
 extern UBYTE DreiDGhostedRemapArray[256];
 extern UBYTE DreiDActiveRemapArray[256];
 
-extern struct MMPrefs AktPrefs;
+/* The settings in use: the defaults themselves, changed by the ones loaded. */
+#define AktPrefs DefaultPrefs
 
 extern UBYTE MenuMode;
 /* Opened with the key. A click changes MenuMode, not this. */
@@ -317,7 +317,9 @@ extern BOOL SelectSpecial;
 
 extern ULONG CxSignalMask;
 
-extern BOOL IsBlocking;
+/* The menu holds the layers of its screen. The settings change only between two
+   menus. */
+#define IsBlocking (!AktPrefs.mmp_NonBlocking)
 extern struct Window *MenWin;
 extern struct Screen *MenScr;
 extern struct Menu *MenStrip;

@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)
 ## language türkçe
 ## codeset 0
 ;
@@ -304,8 +304,8 @@ MSG_HELP_BACKDROP
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Alt menü açan bir satýrýn nasýl iþaretlendiði. Metin,\nprogramýn kendi çizdiðini býrakýr, genellikle bir týrnak\niþareti. Ok onu MagicMenu'nun kendi okuyla deðiþtirir; Açýk\nkenarlar, Koyu kenarlar ve Seçili arka plan kalemleriyle\nçizilir.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Alt menü açan bir satýrýn nasýl iþaretlendiði. Metin,\nprogramýn kendi çizdiðini býrakýr, genellikle bir týrnak\niþareti. Ok onu MagicMenu'nun kendi okuyla deðiþtirir.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Evet menü çerçevesini içeri basýlmýþ gösterir ve satýr\nvurgusunu buna göre tersine çevirir. Hayýr onu basýlmamýþ bir\ndüðme gibi dýþarý çýkýk býrakýr. Açýk kenarlar ve Koyu\nkenarlar kalemleriyle çizilir.
@@ -321,7 +321,7 @@ Beliren menü açýlmadan önce imlecin ne kadar durmasý\ngerektiði. En soldaki konu
 ;
 MSG_HELP_DRAWFRAMES
 Ýmlecin altýndaki satýrý renklendirmenin yaný sýra girintili\nbir 3B çerçeveyle çevreler; bu, seçimi daha görünür kýlar.\nAçýk kenarlar ve Koyu kenarlar kalemleriyle çizilir.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Menülerin altýna gölge çizer. Yalnýzca 3B görünümlerde.\nPaletli ekranda Gölge kalemiyle doldurulur. Truecolor ekranda\ngerçek pikselleri koyulaþtýrýr ve hiçbir kalem kullanýlmaz.
@@ -344,8 +344,8 @@ Klavye kipine giren Commodities tuþ tanýmý, örneðin\n'rcommand space'.
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Hangi menü renginin düzenleneceðini seçer. Bu kalemleri\nyalnýzca Çok renkli 3B görünümü kullanýr. Metin ve Seçili\nmetin satýrlarý, Arka plan ve Seçili arka plan arkalarýndakini\nrenklendirir; iki kenar kalemi ise her 3B kenarý, her\nçerçeveyi, geniþ çizgiyi ve oku.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Hangi menü renginin düzenleneceðini seçer. Bu kalemleri\nyalnýzca Çok renkli 3B görünümü kullanýr. Metin ve Seçili\nmetin satýrlarý, Arka plan ve Seçili arka plan arkalarýndakini\nrenklendirir; iki kenar kalemi ise her 3B kenarý, her\nçerçeveyi ve geniþ çizgiyi.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Seçili menü rengini ayarlar.
@@ -393,7 +393,7 @@ Gölge yoðunluðu:
 ;
 MSG_HELP_SHADOWDISTANCE
 Gölgenin piksel olarak ne kadar uzandýðý. Her ekran türünde\ngeçerlidir. Rengi paletli ekranlarda Gölge kalemi, truecolor\nekranlarda aþaðýdaki yoðunluk sürgüsüdür.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Gölgenin altýndakini ne kadar koyulaþtýrdýðý. Yalnýzca\ntruecolor ekranlarda geçerlidir; paletli ekranda gölge Gölge\nkalemiyle çizilir. Hangisinin geçerli olduðu menülerin\naçýldýðý ekrana baðlýdýr, bu yüzden her iki ayar da burada\ndüzenlenebilir kalýr.
@@ -472,8 +472,8 @@ Seçim rengi:
 ; Color for selection:
 ;
 MSG_HELP_BACKGROUND
-Menünün neyle doldurulduðu. Düz renk saydam deðildir. Saydam\narkasýndaki bulanýk ekraný gösterir. Resim arka plan\ndosyasýný menü üzerinde yineler, Saydam resim ise ikisini\nkarýþtýrýr. Dolgu da ton da Arka plan kalemini kullanýr. Çok\nrenkli 3B gerektirir; saydamlýk ayrýca high ya da truecolor\nekran gerektirir.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Menünün neyle doldurulduðu. Düz renk saydam deðildir. Saydam\narkasýndaki bulanýk ekraný gösterir. Resim arka plan dosyasýný\nmenü üzerinde yineler, Saydam resim ise ikisini karýþtýrýr.\nDolgu da ton da Arka plan kalemini kullanýr. Çok renkli 3B\ngerektirir; Düz renk dýþýnda her þey ayrýca high ya da\ntruecolor ekran gerektirir.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Ýmlecin altýndaki satýrýn saydam arka planda nasýl\niþaretlendiði. Vurgulanmýþ, arkasýndan görüneni açar. Öteki\nseçenek onu Seçili arka plan kalemiyle yarý yarýya karýþtýrýr;\nbu kalem menü saydam deðilken de seçimi doldurur.
@@ -502,4 +502,8 @@ MSG_PEN_FOR_GAD
 MSG_HINT_TXT
 ÝPUCU: Yardým için imleci herhangi bir öðenin üzerinde tutun.
 ; HINT: For help, hover the mouse pointer over any gadget on any tab.
+;
+MSG_SWITCHED_OFF_TXT
+Baþka bir program ayný sistem iþlevlerini deðiþtirdi,\nbu yüzden MagicMenu kendini devre dýþý býraktý.\nYeniden kullanmak için MagicMenu'dan çýkýp tekrar baþlatýn.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

@@ -4,7 +4,7 @@
 
     tools/png2banner.py graphics/banner/magicmenuprefs.png src/bannerdata.c
 
-The image is emitted CHUNKY, one byte per pixel, see src/banner.c.
+The image is emitted chunky, one byte per pixel, see src/banner.c.
 
 Only 8-bit palettised, non-interlaced PNGs are accepted.
 """

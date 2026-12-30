@@ -2,6 +2,46 @@
 MagicMenu - ChangeLog
 ---------------------
 
+2026-12-30  Jan Zahurancik / AmiKit  (version 3.3)
+
+  * Sped up the first menu of programs with many menu items. On a 14 MHz
+    68020, the menu bar opens almost twice as fast. The more items the
+    program has, the bigger the gain.
+  * Menus larger than the screen now open on AmigaOS 3.0 and newer. They
+    are cut off at the edge, as the system does it. Before, they did not
+    open at all.
+  * Fixed two complete freezes. One came when you also clicked the left
+    mouse button on a title bar while the menu was still opening. The
+    other came in blocking mode, while another commodity was waiting for
+    the screen.
+  * Fixed damaged memory and crashes on AmigaOS 3.2 in blocking mode. It
+    happened when a menu opened while you held a button in a window, or
+    while a program was moving a slider.
+  * Fixed saving the preferences to an almost full disk. The file was
+    cut short without a word. Now a window tells you, and your old
+    settings stay.
+  * Fixed MagicMenu seeming to vanish, with the plain system menu in its
+    place. It happened when Ctrl, Alt, an Amiga key or the middle mouse
+    button stayed "pressed" after you let it go, as can happen in an
+    emulator. Now MagicMenu opens its menu anyway. Holding Alt or Ctrl
+    therefore no longer calls the system menu.
+  * Fixed two faults with MUI 5. The system menu opened in the windows
+    of MUI 5 programs instead of MagicMenu's, and the preferences editor
+    could start with a warning about its stack.
+  * Fixed a menu choice going to the wrong program. It happened when
+    another program activated its window while the menu was open.
+  * Fixed MagicMenu quitting by itself when memory ran out. Now only
+    that one menu does not open.
+  * Fixed MagicMenu switching itself off without a word. It happened
+    with Verify patches on and Fix patches off, when another program
+    patched the same system functions. Now it stays on, or tells you why
+    not.
+  * Fixed two faults with the keyboard. Right Amiga + Right Alt opened
+    the system menu when Caps Lock was on, and a middle click chose an
+    item in a menu opened with the keyboard.
+  * Fixed the hotkey of the preferences editor doing nothing without
+    MUI. Now a window tells you what is missing.
+
 2026-12-23  Jan Zahurancik / AmiKit  (version 3.2)
 
   ENHANCEMENTS

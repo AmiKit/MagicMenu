@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026) Pantelis Kopelias
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026) Pantelis Kopelias
 ## codeset 0
 ; NOTE: the text below is ISO-8859-7. The codeset number above is 0
 ; because that is what locale.library documents ("always 0"); it does
@@ -439,8 +439,8 @@ MSG_HELP_BACKDROP
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Πώς σημειώνεται μια γραμμή που ανοίγει υπομενού. Το Κείμενο\nαφήνει ό,τι σχεδίασε το ίδιο το πρόγραμμα, συνήθως ένα\nεισαγωγικό. Το Βέλος το αντικαθιστά με το βέλος του MagicMenu,\nσχεδιασμένο με τις πένες Φωτεινές γωνίες, Σκοτεινές γωνίες και\nΕπιλεγμένο φόντο.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Πώς σημειώνεται μια γραμμή που ανοίγει υπομενού. Το Κείμενο\nαφήνει ό,τι σχεδίασε το ίδιο το πρόγραμμα, συνήθως ένα\nεισαγωγικό. Το Βέλος το αντικαθιστά με το βέλος του MagicMenu.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Το Ναι κάνει το πλαίσιο του μενού να φαίνεται πατημένο και\nαντιστρέφει ανάλογα την επισήμανση των γραμμών. Το Όχι το\nαφήνει ανάγλυφο, σαν κουμπί που δεν έχει πατηθεί. Σχεδιάζεται\nμε τις πένες Φωτεινές γωνίες και Σκοτεινές γωνίες.
@@ -456,7 +456,7 @@ MSG_HELP_PUOPENDELAY
 ;
 MSG_HELP_DRAWFRAMES
 Περιβάλλει τη γραμμή κάτω από τον δείκτη με βυθισμένο πλαίσιο\n3D εκτός από τον χρωματισμό της, κάτι που κάνει την επιλογή\nπιο ευδιάκριτη. Σχεδιάζεται με τις πένες Φωτεινές γωνίες και\nΣκοτεινές γωνίες.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Σχεδίαση σκιάς κάτω από τα μενού. Μόνο στις εμφανίσεις 3D. Σε\nοθόνη με παλέτα γεμίζει με την πένα Σκιά. Σε οθόνη truecolor\nσκουραίνει τα πραγματικά εικονοστοιχεία και δεν\nχρησιμοποιείται πένα.
@@ -479,8 +479,8 @@ MSG_HELP_KCKEYSTR
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Επιλέγει ποιο χρώμα μενού θα αλλάξει. Αυτές οι πένες\nχρησιμοποιούνται μόνο από την εμφάνιση Πολύχρωμη 3D. Το\nΚείμενο και το Επιλεγμένο κείμενο χρωματίζουν τις γραμμές, το\nΦόντο και το Επιλεγμένο φόντο ό,τι βρίσκεται πίσω τους, και οι\nδύο πένες γωνιών κάθε ανάγλυφο 3D, κάθε πλαίσιο, την πλήρη\nγραμμή και το βέλος.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Επιλέγει ποιο χρώμα μενού θα αλλάξει. Αυτές οι πένες\nχρησιμοποιούνται μόνο από την εμφάνιση Πολύχρωμη 3D. Το\nΚείμενο και το Επιλεγμένο κείμενο χρωματίζουν τις γραμμές, το\nΦόντο και το Επιλεγμένο φόντο ό,τι βρίσκεται πίσω τους, και οι\nδύο πένες γωνιών κάθε ανάγλυφο 3D, κάθε πλαίσιο και την πλήρη\nγραμμή.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Ρυθμίζει το επιλεγμένο χρώμα μενού.
@@ -528,7 +528,7 @@ MSG_SHADOW_INTENSITY_GAD
 ;
 MSG_HELP_SHADOWDISTANCE
 Πόσο εκτείνεται η σκιά, σε εικονοστοιχεία. Ισχύει σε κάθε\nτύπο οθόνης. Το χρώμα της είναι η πένα Σκιά σε οθόνες με\nπαλέτα, ή ο ρυθμιστής έντασης παρακάτω σε οθόνες truecolor.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Πόσο σκουραίνει η σκιά ό,τι βρίσκεται από κάτω. Ισχύει μόνο\nσε οθόνες truecolor· σε οθόνη με παλέτα η σκιά σχεδιάζεται με\nτην πένα Σκιά. Ποιο από τα δύο ισχύει εξαρτάται από την οθόνη\nόπου ανοίγουν τα μενού, γι' αυτό και οι δύο ρυθμίσεις μένουν\nεδώ ενεργές.
@@ -575,10 +575,14 @@ MSG_PAGELABEL4_TXT
 ; Backdrop
 ;
 MSG_HELP_BACKGROUND
-Με τι γεμίζει το μενού. Το Συμπαγές χρώμα είναι αδιαφανές. Το\nΔιαφανές δείχνει τη θολή οθόνη από πίσω. Η Εικόνα\nεπαναλαμβάνει το αρχείο φόντου πάνω στο μενού, και η Διαφανής\nεικόνα τα αναμειγνύει. Το γέμισμα και ο τόνος χρησιμοποιούν\nτην πένα Φόντο. Απαιτεί Πολύχρωμη 3D· η διαφάνεια απαιτεί\nεπιπλέον οθόνη high ή truecolor.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Με τι γεμίζει το μενού. Το Συμπαγές χρώμα είναι αδιαφανές. Το\nΔιαφανές δείχνει τη θολή οθόνη από πίσω. Η Εικόνα\nεπαναλαμβάνει το αρχείο φόντου πάνω στο μενού, και η Διαφανής\nεικόνα τα αναμειγνύει. Το γέμισμα και ο τόνος χρησιμοποιούν\nτην πένα Φόντο. Απαιτεί Πολύχρωμη 3D· όλα εκτός από το\nΣυμπαγές χρώμα απαιτούν επιπλέον οθόνη high ή truecolor.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Πώς σημειώνεται η γραμμή κάτω από τον δείκτη σε διαφανές\nφόντο. Το Τονισμένο φωτίζει ό,τι φαίνεται από πίσω. Η άλλη\nεπιλογή το αναμειγνύει μισό-μισό με την πένα Επιλεγμένο\nφόντο, που γεμίζει την επιλογή και όταν το μενού δεν είναι\nδιαφανές.
 ; How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.
+;
+MSG_SWITCHED_OFF_TXT
+Ένα άλλο πρόγραμμα άλλαξε τις ίδιες λειτουργίες του συστήματος,\nγι' αυτό το MagicMenu απενεργοποιήθηκε.\nΓια να το χρησιμοποιήσετε ξανά, κλείστε το και ξεκινήστε το πάλι.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

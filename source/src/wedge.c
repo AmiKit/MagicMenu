@@ -159,6 +159,7 @@ typedef struct PatchSemaphore
 } PatchSemaphore;
 
 STATIC PatchSemaphore *Patches;
+STATIC BOOL PatchesBelow;
 
 APTR __ASM CallSetFunction(REG(a1, struct Library * library),REG(a0, LONG funcOffset),REG(d0,APTR newFunction),REG(a6,struct Library * SysBase));
 
@@ -170,8 +171,8 @@ LocalSetFunction(
 	REG(a6, struct Library * SysBase))
 {
 	LibraryVector * lv = (LibraryVector *)(((ULONG)library) + funcOffset);
-	Wedge * w = (Wedge *)lv->Location;
-	BOOL useEnable;
+	Wedge * w;
+	BOOL ours, useEnable;
 	APTR result;
 
 	if(library == SysBase && (funcOffset == (LONG)&LVOForbid || funcOffset == (LONG)&LVOPermit))
@@ -185,23 +186,39 @@ LocalSetFunction(
 		Forbid();
 	}
 
+	w = (Wedge *)lv->Location;
+	ours = lv->Command == JMP_ABS && w->Magic == WEDGE_MAGIC && w->PointBack == w;
+
 	D(("library |%s| offset %ld",library->lib_Node.ln_Name,funcOffset));
 	SHOWVALUE(w);
 	SHOWVALUE(w->Magic);
 	SHOWVALUE(w->PointBack);
 
-	if(AktPrefs.mmp_FixPatches && lv->Command == JMP_ABS && w->Magic == WEDGE_MAGIC && w->PointBack == w)
+	/* With "Verify patches", too: a patch on top of ours would switch
+	   MagicMenu off. And with neither, once one has gone below: there its
+	   program has to find it when it takes it back. */
+	if(ours && (AktPrefs.mmp_FixPatches || AktPrefs.mmp_VerifyPatches || PatchesBelow))
 	{
+		PatchesBelow = TRUE;
+
 		SHOWMSG("one of our patches");
 
 		result = w->OldLocation;
 
 		w->OldLocation = (APTR)newFunction;
 		(*w->Patch->OldRoutine) = (ULONG)newFunction;
+
+		/* As SetFunction() does: the code may have just been written. */
+		CacheClearU();
 	}
 	else
 	{
 		SHOWMSG("none of our patches");
+
+		/* This program calls our patch from now on: with it, or one
+		   that calls it, below ours a call would never end. */
+		if(ours)
+			w->Magic = 0;
 
 		result = CallSetFunction(library,funcOffset,newFunction,SysBase);
 	}

@@ -8,7 +8,7 @@
 #
 # The id of a string is its position from 0, so `(//)` is the only id spec.
 # locale.library matches a compiled .catalog by id alone, so a shifted id
-# silently mistranslates every string after it: APPEND new strings.
+# silently mistranslates every string after it: append new strings.
 
 BEGIN { n = 0; want = 0 }
 

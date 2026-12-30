@@ -5,7 +5,7 @@
 ; Expert-only. A Novice is asked nothing and gets the defaults.
 
 ; The version, quoted by every text below.
-(set vers "3.2")
+(set vers "3.3")
 
 (set #welcome
 	(cat "MagicMenu " vers "\n\n"
@@ -1045,7 +1045,7 @@
 
 (if (askbool (prompt #copy-commodity) (help #copy-commodity) (default 1))
 	(
-		; Retire a running MagicMenu: its OLD code would stay in
+		; Retire a running MagicMenu: its old code would stay in
 		; memory with its patches, and starting the new file would
 		; only open its preferences window. The copy in this archive
 		; sends MMC_REMOVE, which every MagicMenu since 2.x answers by

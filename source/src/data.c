@@ -238,20 +238,20 @@ struct InputXpression StdKbdIX =
   IECLASS_RAWKEY,
   0, IECODE_UP_PREFIX,
   (IEQUALIFIER_RALT | IEQUALIFIER_RCOMMAND),
-  0xffff & ~(IEQUALIFIER_RELATIVEMOUSE),
+  0xffff & ~(IEQUALIFIER_RELATIVEMOUSE | IEQUALIFIER_CAPSLOCK),
   0
 };
 
-/* The press of the menu button, and below its release. Not those that we write
-   ourselves: they are marked with IEQUALIFIER_INTERRUPT, which nothing uses. */
+/* The press of the menu button, and below its release, but not those that we
+   write ourselves: until ClearMark() they carry IEQUALIFIER_INTERRUPT, which
+   nothing uses. A held key or middle button does not count: one whose release
+   got lost would leave every press to the system's own menu. */
 struct InputXpression MouseIX =
 {
   IX_VERSION,
   IECLASS_RAWMOUSE,
   IECODE_RBUTTON, 0xff,
-  0, (IEQUALIFIER_CONTROL | IEQUALIFIER_LALT | IEQUALIFIER_RALT |
-      IEQUALIFIER_LCOMMAND | IEQUALIFIER_RCOMMAND | IEQUALIFIER_LEFTBUTTON | IEQUALIFIER_MIDBUTTON |
-      IEQUALIFIER_INTERRUPT),
+  0, (IEQUALIFIER_LEFTBUTTON | IEQUALIFIER_INTERRUPT),
   0
 };
 
@@ -263,12 +263,22 @@ struct InputXpression MouseUpIX =
   0, IEQUALIFIER_INTERRUPT, 0
 };
 
+/* While a menu is open. The middle button is for the program, as with
+   Intuition's own menus. LeftRelease passes. */
 struct InputXpression ActiveMouseIX =
 {
   IX_VERSION,
   IECLASS_RAWMOUSE,
-  0, 0xff & ~(IECODE_RBUTTON | IECODE_LBUTTON | IECODE_MBUTTON | IECODE_UP_PREFIX),
-  0, 0, 0
+  0, 0xff & ~(IECODE_RBUTTON | IECODE_LBUTTON | IECODE_UP_PREFIX),
+  0, IEQUALIFIER_INTERRUPT, 0
+};
+
+struct InputEvent LeftRelease =
+{
+  NULL,
+  IECLASS_RAWMOUSE, 0,
+  IECODE_LBUTTON | IECODE_UP_PREFIX,
+  IEQUALIFIER_RELATIVEMOUSE | IEQUALIFIER_INTERRUPT
 };
 
 struct InputXpression ActiveMouseMoveIX =
@@ -1054,16 +1064,12 @@ LONG Cx_Pri;
 BOOL Cx_Popup;
 char Cx_Popkey[LONGANSWER_LEN + 1];
 
-BOOL DoGlobalQuit;
-
 char TitleText[41];
 
 UBYTE __aligned StdRemapArray[256];
 UBYTE __aligned DreiDRemapArray[256];
 UBYTE __aligned DreiDGhostedRemapArray[256];
 UBYTE __aligned DreiDActiveRemapArray[256];
-
-struct MMPrefs AktPrefs;
 
 UBYTE MenuMode;
 BOOL KeyboardMenu;
@@ -1072,7 +1078,6 @@ BOOL SelectSpecial;
 
 ULONG CxSignalMask;
 
-BOOL IsBlocking;
 struct Window *MenWin;
 struct Screen *MenScr;
 struct Menu *MenStrip;

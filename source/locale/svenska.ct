@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)
 ## codeset 0
 ## language svenska
 ;
@@ -435,8 +435,8 @@ Bildfilen som de två bildbakgrunderna använder. Den upprepas\nom menyn är större
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Hur en rad som öppnar en undermeny märks ut. Text lämnar det\nprogrammet självt ritade, oftast ett citattecken. Pil ersätter\ndet med MagicMenus egen pil, ritad med pennorna Ljusa kanter,\nMörka kanter och Vald bakgrund.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Hur en rad som öppnar en undermeny märks ut. Text lämnar det\nprogrammet självt ritade, oftast ett citattecken. Pil ersätter\ndet med MagicMenus egen pil.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Ja får menyrutan att se intryckt ut och vänder radernas\nmarkering därefter. Nej låter den skjuta ut, som en\nointryckt knapp. Ritad med pennorna Ljusa kanter och Mörka\nkanter.
@@ -452,7 +452,7 @@ Hur länge pekaren måste stå stilla innan en popupmeny fälls\nut. Läget längst ti
 ;
 MSG_HELP_DRAWFRAMES
 Omge raden under pekaren med en nedsänkt 3D-ram utöver att\nfärga den, vilket gör valet tydligare. Ritad med pennorna\nLjusa kanter och Mörka kanter.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Rita en skugga under menyerna. Bara i 3D-utseendena. På en\npalettskärm fylls den med pennan Skugga. På en truecolorskärm\nmörkar den de verkliga bildpunkterna och ingen penna används.
@@ -475,8 +475,8 @@ Commodities-tangentbeskrivning som går in i tangentbordsläge,\ntill exempel 'rco
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Väljer vilken menyfärg som ska ändras. Dessa pennor används\nbara av utseendet Full 3D. Text och Vald text färgar raderna,\nBakgrund och Vald bakgrund det som ligger bakom, och de två\nkantpennorna varje 3D-kant, varje ram, det breda strecket och\npilen.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Väljer vilken menyfärg som ska ändras. Dessa pennor används\nbara av utseendet Full 3D. Text och Vald text färgar raderna,\nBakgrund och Vald bakgrund det som ligger bakom, och de två\nkantpennorna varje 3D-kant, varje ram och det breda strecket.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Ändrar den valda menyfärgen.
@@ -524,7 +524,7 @@ Skuggstyrka:
 ;
 MSG_HELP_SHADOWDISTANCE
 Hur långt skuggan sträcker sig, i bildpunkter. Gäller på alla\nskärmtyper. Färgen är pennan Skugga på palettskärmar, eller\nstyrkereglaget nedan på truecolorskärmar.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Hur mycket skuggan mörkar det som ligger under. Gäller bara\npå truecolorskärmar; på en palettskärm ritas skuggan med\npennan Skugga i stället. Vilket som gäller beror på skärmen\ndär menyerna öppnas, så båda inställningarna går att ändra\nhär.
@@ -571,10 +571,14 @@ Bakgrund
 ; Backdrop
 ;
 MSG_HELP_BACKGROUND
-Vad menyn fylls med. Enfärgad är ogenomskinlig. Genomskinlig\nvisar den suddade skärmen bakom. Bild upprepar bakgrundsfilen\növer menyn, och Genomskinlig bild blandar de två. Fyllningen\noch tonen använder pennan Bakgrund. Kräver Full 3D;\ngenomsikten kräver dessutom en high- eller truecolorskärm.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Vad menyn fylls med. Enfärgad är ogenomskinlig. Genomskinlig\nvisar den suddade skärmen bakom. Bild upprepar bakgrundsfilen\növer menyn, och Genomskinlig bild blandar de två. Fyllningen\noch tonen använder pennan Bakgrund. Kräver Full 3D; allt utom\nEnfärgad kräver dessutom en high- eller truecolorskärm.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Hur raden under pekaren märks ut mot en genomskinlig bakgrund.\nFramhävd ljusar upp det som syns igenom. Det andra valet\nblandar det till hälften med pennan Vald bakgrund, som också\nfyller valet när menyn inte är genomskinlig.
 ; How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.
+;
+MSG_SWITCHED_OFF_TXT
+Ett annat program har ändrat samma systemfunktioner,\nså MagicMenu har stängt av sig självt.\nAvsluta MagicMenu och starta det igen för att använda det.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

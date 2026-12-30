@@ -6,7 +6,7 @@
 struct FsFile Fs[8];
 struct FsHandle Fh[4];
 long FsIoErr, FsLimit;
-int FsNoMem, FsCloseFail, FsRenameFail;
+int FsNoMem, FsCloseFail, FsRenameFail, FsNoSeek;
 
 struct StorageItem PrefsStorage[] =
 {
@@ -21,7 +21,7 @@ static void reset(void)
 	int i;
 	memset(Fs, 0, sizeof(Fs));
 	for(i = 0; i < 4; i++) Fh[i].file = -1;
-	FsIoErr = 0; FsLimit = -1; FsNoMem = FsCloseFail = FsRenameFail = 0;
+	FsIoErr = 0; FsLimit = -1; FsNoMem = FsCloseFail = FsRenameFail = FsNoSeek = 0;
 }
 
 static void put(const char *n, const char *d, int noDelete)
@@ -56,18 +56,31 @@ static void expect(const char *what, long err, long want, const char *n1, const 
 
 int main(void)
 {
-	long err; char f[256];
+	long err, len; char f[256];
 
 	setvbuf(stdout, NULL, _IOLBF, 0);	/* the lines before an ASan abort must reach the pipe */
 
 	reset(); err = SAVE(E);
 	expect("first save, no old file", err, 0, E, "NEW", T, "-", 1);
+	len = Fs[FsFind(E)].len;
 
 	reset(); put(E, "OLD", 0); err = SAVE(E);
 	expect("save over the old file", err, 0, E, "NEW", T, "-", 1);
 
 	reset(); put(E, "OLD", 0); FsLimit = 200; err = SAVE(E);
 	expect("disk full while writing", err, ERROR_DISK_FULL, E, "OLD", T, "-", 1);
+
+	reset(); put(E, "OLD", 0); FsLimit = 3 + len - 1; err = SAVE(E);
+	expect("disk full at the last byte", err, ERROR_DISK_FULL, E, "OLD", T, "-", 1);
+
+	reset(); put(E, "OLD", 0); FsNoSeek = 1; err = SAVE(E);
+	expect("a handler that cannot Seek()", err, 0, E, "NEW", T, "-", 1);
+
+	reset(); put(E, "OLD", 0); FsNoSeek = 1; FsLimit = 200; err = SAVE(E);
+	expect("... and the disk is full while writing", err, ERROR_DISK_FULL, E, "OLD", T, "-", 1);
+
+	reset(); put(E, "OLD", 0); FsNoSeek = 2; FsLimit = 3 + len - 1; err = SAVE(E);
+	expect("Seek() fails, as on a full FAT disk", err, ERROR_DISK_FULL, E, "OLD", T, "-", 1);
 
 	reset(); put(E, "OLD", 0); FsCloseFail = 1; err = SAVE(E);
 	expect("Close() fails", err, ERROR_SEEK_ERROR, E, "OLD", T, "-", 1);
@@ -96,14 +109,19 @@ int main(void)
 	reset(); FsNoMem = 1; err = SAVE(E);
 	expect("no memory", err, ERROR_NO_FREE_STORE, E, "-", T, "-", 0);
 
-	/* the round trip: what StoreData writes RestoreData reads back */
-	reset(); memset(&P, 0, sizeof(P)); P.mmp_Enabled = 1; strcpy(P.mmp_KCKeyStr, "lcommand \"x\" \\ \xe9"); SAVE(E);
+	/* the round trip: what StoreData writes RestoreData reads back, with a value of its own in every item */
+	reset(); memset(&P, 0, sizeof(P));
+	{ int i; for(i = 0; i < ITEM_TABLE_SIZE(PrefsStorage); i++) {
+	  struct StorageItem *it = &PrefsStorage[i]; UBYTE *p = (UBYTE *)&P + it->si_Offset;
+	  if(*p) { printf("FAIL  %s has the field of another item\n", it->si_Name); bad++; }
+	  memset(p, it->si_Type == SIT_BOOLEAN ? 1 : 'A' + i % 26, it->si_Type == SIT_TEXT ? 5 : it->si_Size); } }
+	P.mmp_Enabled = 1; strcpy(P.mmp_KCKeyStr, "lcommand \"x\" \\ \xe9"); SAVE(E);
 	{ struct MMPrefs Q; memset(&Q, 0, sizeof(Q));
 	  err = LOAD(&Q);
 	  int ok = err == 0 && !memcmp(&P, &Q, sizeof(Q));
 	  printf("%s  round trip: error %ld, KCKeyStr |%s|\n", ok ? "PASS" : "FAIL", err, Q.mmp_KCKeyStr); if(!ok) bad++; }
 
-	/* an older file ends after Transparency; one item less is a broken one */
+	/* the oldest file ends before Transparency; one item less is a broken one */
 	{ int n; for(n = MMPREFS_MIN_ITEMS ; n >= MMPREFS_MIN_ITEMS - 1 ; n--) {
 	  long want = n == MMPREFS_MIN_ITEMS ? 0 : ERROR_REQUIRED_ARG_MISSING;
 	  reset(); StoreData((STRPTR)E, (STRPTR)"MagicMenu", MMPREFS_VERSION, PrefsStorage, n, &P); err = LOAD(&P);

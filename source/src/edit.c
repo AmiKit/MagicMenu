@@ -37,7 +37,8 @@ STRPTR VersTag = VERSTAG;
 
 #include "locale/magicmenu.h"
 
-long __stack = 16000;
+/* With less, MUI 5 shows a warning at every start. */
+long __stack = 32000;
 
 #if defined(__GNUC__)
 /* libnix honours __stack only with __stkinit linked, "used" keeps it.
@@ -245,7 +246,7 @@ AddIcon(STRPTR Name)
 	}
 }
 
-VOID
+STATIC VOID
 InitMMMessage(struct MMMessage *Message)
 {
 	memset(Message,0,sizeof(*Message));
@@ -446,7 +447,7 @@ CreateBitMap(LONG Depth,LONG Width,LONG Height)
 	return(BitMap);
 }
 
-VOID
+STATIC VOID
 ReleasePens(struct ColorMap *ColorMap)
 {
 	LONG i;
@@ -462,7 +463,7 @@ ReleasePens(struct ColorMap *ColorMap)
 
 }
 
-BOOL
+STATIC BOOL
 AllocatePens(struct ColorMap *ColorMap)
 {
 	STATIC Tag Tags[] =
@@ -499,7 +500,7 @@ AllocatePens(struct ColorMap *ColorMap)
 	return(GotPens);
 }
 
-VOID
+STATIC VOID
 CloseAll(VOID)
 {
 	DeleteMsgPort(ReplyPort);
@@ -546,7 +547,7 @@ CloseAll(VOID)
 	CloseLibrary(IntuitionBase);
 }
 
-STRPTR
+STATIC STRPTR
 OpenAll(struct WBStartup *StartupMsg)
 {
 	LONG i,Error;
@@ -702,7 +703,7 @@ OpenAll(struct WBStartup *StartupMsg)
 
 	CopyMem(&DefaultPrefs,&CurrentPrefs,sizeof(CurrentPrefs));
 
-	if(NewFileName)
+	if(NewFileName || !AskPrefs(&CurrentPrefs,CX_PopKey))
 	{
 		Error = ReadPrefs(FileName,&CurrentPrefs);
 
@@ -714,11 +715,6 @@ OpenAll(struct WBStartup *StartupMsg)
 
 			ProgramMode = MODE_Edit;
 		}
-	}
-	else
-	{
-		if(!AskPrefs(&CurrentPrefs,CX_PopKey))
-			ReadPrefs(FileName,&CurrentPrefs);
 	}
 
 	/* Save and Use do their work beside an open editor. */

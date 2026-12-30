@@ -11,12 +11,13 @@
 ;   MSG_TYPE_GAD, MSG_RED_TXT, MSG_GREEN_TXT, MSG_BLUE_TXT, MSG_HUE_TXT,
 ;   MSG_SATURATION_TXT, MSG_BRIGHTNESS_TXT, MSG_SAMPLE_MENU_TXT,
 ;   MSG_CREATE_ICONS_MEN, MSG_SLIDER_COLOR_MODEL_MEN, MSG_MODEL_RGB_MEN,
-;   MSG_MODEL_HSB_MEN, MSG_COULD_NOT_OPEN_TXT, MSG_MENUS_OPEN_DELAYED_GAD,
+;   MSG_MODEL_HSB_MEN, MSG_COULD_NOT_OPEN_TXT,
+;   MSG_ERROR_IN_CONFIGURATION_FILE_TXT, MSG_MENUS_OPEN_DELAYED_GAD,
 ;   MSG_HIGHLIGHT_DISABLED_GAD, MSG_TRANSPARENCY_GAD,
 ;   MSG_PD_TRANSPARENT_GAD, MSG_BACKFILL_TRANSPARENT_GAD,
 ;   MSG_HIGHLIGHT_TRANSPARENT_GAD, MSG_HELP_PDTRANSPARENT,
-;   MSG_HELP_HIGHLIGHTDISABLED, MSG_HELP_VERIFYPATCHES,
-;   MSG_HELP_FIXPATCHES, MSG_HELP_TRANSPARENCY, MSG_HELP_TRANSHIGHLIGHT,
+;   MSG_HELP_HIGHLIGHTDISABLED, MSG_HELP_FIXPATCHES,
+;   MSG_HELP_TRANSPARENCY, MSG_HELP_TRANSHIGHLIGHT,
 ;   MSG_HELP_TRANSBACKFILL, MSG_BACKDROP_ON_GAD, MSG_HELP_BACKDROPON.
 ;
 ; $VER: magicmenu.cd 1.18 (09.11.26)
@@ -325,7 +326,7 @@ MSG_HELP_BACKDROP (//)
 The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB (//)
-How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER (//)
 Yes makes the menu box look pressed in, and reverses the\nitem highlighting to match. No leaves it standing out like a\nbutton that has not been pressed. Drawn with the 'Bright\nedges' and 'Dark edges' pens.
@@ -333,8 +334,8 @@ Yes makes the menu box look pressed in, and reverses the\nitem highlighting to m
 MSG_HELP_HIGHLIGHTDISABLED (//)
 Also highlight disabled items under the mouse,\nfor visual consistency.
 ;
-MSG_HELP_VERIFYPATCHES (//)
-Regularly check that MagicMenu is still first in the OS patch\nchain; if it no longer is, MagicMenu shuts down to avoid crashes.
+MSG_SWITCHED_OFF_TXT (//)
+Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;
 MSG_HELP_FIXPATCHES (//)
 Examine every new OS patch being planted and keep\nMagicMenu's patches first in the chain.
@@ -346,7 +347,7 @@ MSG_HELP_PUOPENDELAY (//)
 How long the pointer has to hold still before a pop-up menu\nunfolds. The leftmost position, Off, opens it immediately.\nOnly vertical travel counts here, because a pop-up strip is\na vertical list.
 ;
 MSG_HELP_DRAWFRAMES (//)
-Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS (//)
 Draw a drop shadow under the menus. 3D looks only. On a\npalette screen it is filled with the 'Shadow' pen. On a\ntruecolor screen it darkens the real pixels instead and no\npen is used.
@@ -373,7 +374,7 @@ MSG_HELP_KCKEYSTR (//)
 Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN (//)
-Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST (//)
 Adjusts the selected menu color.
@@ -409,7 +410,7 @@ MSG_SHADOW_INTENSITY_GAD (//)
 Shadow intensity:
 ;
 MSG_HELP_SHADOWDISTANCE (//)
-How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY (//)
 How much the shadow darkens what is under it. Applies on\ntruecolor screens only; on a palette screen the shadow is\ndrawn with the 'Shadow' pen instead. Which one you get\ndepends on the screen the menus open on, so both settings\nstay editable here.
@@ -475,7 +476,7 @@ MSG_SELCOLOUR_GAD (//)
 Color for selection:
 ;
 MSG_HELP_BACKGROUND (//)
-What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR (//)
 How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.

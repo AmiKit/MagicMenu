@@ -1,6 +1,7 @@
 /* Host shim for src/storage.c and src/storedata.c with a small simulated AmigaDOS volume: the calls
    StoreData and RestoreData make, with the autodoc semantics (Rename fails on an existing name,
-   DeleteFile on a missing or delete-protected one; FGets: NULL at EOF with IoErr() 0). */
+   DeleteFile on a missing or delete-protected one; FGets: NULL at EOF with IoErr() 0). What is written goes
+   through a buffer as in the real one: of a full disk only VFPrintf() tells, when it had to empty the buffer. */
 #ifndef FSSHIM_H
 #define FSSHIM_H
 #define _SYSTEM_HEADERS_H 1
@@ -30,6 +31,7 @@ struct Message { char pad[20]; };
 #define MEMF_ANY 0
 #define MODE_OLDFILE 1005
 #define MODE_NEWFILE 1006
+#define OFFSET_CURRENT 0
 #define BUF_FULL 1
 #define ERROR_NO_FREE_STORE 103
 #define ERROR_REQUIRED_ARG_MISSING 116
@@ -38,16 +40,17 @@ struct Message { char pad[20]; };
 #define ERROR_OBJECT_EXISTS 203
 #define ERROR_OBJECT_NOT_FOUND 205
 #define ERROR_OBJECT_WRONG_TYPE 212
+#define ERROR_ACTION_NOT_KNOWN 209
 #define ERROR_DISK_FULL 221
 #define ERROR_DELETE_PROTECTED 222
 #define ERROR_SEEK_ERROR 219
 
 struct FsFile { char name[128]; char data[16384]; long len; int used, noDelete; };
-struct FsHandle { int file; long pos; };
+struct FsHandle { int file; long pos, pend; };	/* pend: bytes in the buffer */
 extern struct FsFile Fs[8];
 extern struct FsHandle Fh[4];
 extern long FsIoErr, FsLimit;	/* FsLimit: bytes the volume takes in all, -1 = unlimited */
-extern int FsNoMem, FsCloseFail, FsRenameFail;
+extern int FsNoMem, FsCloseFail, FsRenameFail, FsNoSeek;	/* FsNoSeek 1: the handler does not know Seek(), 2: Seek() fails */
 
 static inline int FsFind(const char *n) { int i; for(i = 0; i < 8; i++) if(Fs[i].used && !strcasecmp(Fs[i].name, n)) return i; return -1; }
 static inline long FsUsed(void) { long t = 0; int i; for(i = 0; i < 8; i++) if(Fs[i].used) t += Fs[i].len; return t; }
@@ -65,10 +68,23 @@ static inline BPTR Open(STRPTR n, LONG m)
 		Fs[f].len = 0;
 	}
 	for(h = 0; h < 4 && Fh[h].file >= 0; h++); if(h == 4) abort();
-	Fh[h].file = f; Fh[h].pos = 0;
+	Fh[h].file = f; Fh[h].pos = Fh[h].pend = 0;
 	return h + 1;
 }
-static inline LONG Close(BPTR fh) { Fh[fh - 1].file = -1; if(FsCloseFail) { FsIoErr = ERROR_SEEK_ERROR; return 0; } return 1; }
+static inline LONG Flush(BPTR fh)
+{
+	struct FsHandle *H = &Fh[fh - 1]; long room = FsLimit < 0 ? H->pend : FsLimit - FsUsed();
+	if(room > H->pend) room = H->pend;
+	if(room > 0) Fs[H->file].len += room;
+	H->pend = 0; return 1;
+}
+static inline LONG Seek(BPTR fh, LONG o, LONG m)
+{
+	(void)o; (void)m;
+	FsIoErr = FsNoSeek == 1 ? ERROR_ACTION_NOT_KNOWN : FsNoSeek ? ERROR_SEEK_ERROR : 0;
+	return FsNoSeek == 1 ? 0 : FsNoSeek ? -1 : Fs[Fh[fh - 1].file].len;
+}
+static inline LONG Close(BPTR fh) { Flush(fh); Fh[fh - 1].file = -1; if(FsCloseFail) { FsIoErr = ERROR_SEEK_ERROR; return 0; } return 1; }
 static inline LONG DeleteFile(STRPTR n)
 {
 	int f = FsFind((char *)n);
@@ -87,10 +103,10 @@ static inline LONG Rename(STRPTR o, STRPTR n)
 static inline LONG SetVBuf(BPTR f, STRPTR b, LONG t, LONG s) { (void)f; (void)b; (void)t; (void)s; return 0; }
 static inline LONG VFPrintf(BPTR fh, STRPTR fmt, va_list a)
 {
-	char tmp[2048]; struct FsFile *F = &Fs[Fh[fh - 1].file];
-	long n = vsnprintf(tmp, sizeof(tmp), (char *)fmt, a), room = FsLimit < 0 ? n : FsLimit - FsUsed();
-	if(room < n) { memcpy(F->data + F->len, tmp, room > 0 ? room : 0); F->len += room > 0 ? room : 0; FsIoErr = ERROR_DISK_FULL; return -1; }
-	memcpy(F->data + F->len, tmp, n); F->len += n; return n;
+	struct FsHandle *H = &Fh[fh - 1]; struct FsFile *F = &Fs[H->file];
+	long n = vsnprintf(F->data + F->len + H->pend, 2048, (char *)fmt, a), want = F->len + (H->pend += n);
+	if(H->pend < 1024) return n;
+	Flush(fh); FsIoErr = 0; return F->len < want ? -1 : n;
 }
 static inline STRPTR FGets(BPTR fh, STRPTR buf, ULONG len)
 {

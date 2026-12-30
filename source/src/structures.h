@@ -39,7 +39,6 @@ struct MenuRemember
   ULONG AktMenuNum;
 };
 
-/* Size and offsets of one menu box. */
 struct BoxSize
 {
   WORD Width, Height, TopOffs, LeftOffs, ZwLeft, ZwTop;

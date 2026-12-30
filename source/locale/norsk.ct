@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)
 ## language norsk
 ## codeset 0
 ;
@@ -304,8 +304,8 @@ Bildefilen som de to bildebakgrunnene bruker. Den gjentas\nhvis menyen er større
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Hvordan en linje som åpner en undermeny merkes. Tekst lar det\nstå som programmet selv tegnet, oftest et anførselstegn. Pil\nerstatter det med MagicMenus egen pil, tegnet med pennene\nLyse kanter, Mørke kanter og Valgt bakgrunn.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Hvordan en linje som åpner en undermeny merkes. Tekst lar det\nstå som programmet selv tegnet, oftest et anførselstegn. Pil\nerstatter det med MagicMenus egen pil.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Ja får menyrammen til å se nedtrykt ut og snur linjenes\nutheving tilsvarende. Nei lar den stå fram som en ikke\nnedtrykt knapp. Tegnet med pennene Lyse kanter og Mørke\nkanter.
@@ -321,7 +321,7 @@ Hvor lenge pekeren må stå stille før en sprettoppmeny folder\nseg ut. Ytterste v
 ;
 MSG_HELP_DRAWFRAMES
 Omgi linjen under pekeren med en nedsenket 3D-ramme i tillegg\ntil å farge den, noe som gjør valget tydeligere. Tegnet med\npennene Lyse kanter og Mørke kanter.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Tegn en skygge under menyene. Bare i 3D-utseendene. På en\npalettskjerm fylles den med pennen Skygge. På en\ntruecolorskjerm mørkner den de virkelige bildepunktene, og\ningen penn brukes.
@@ -344,8 +344,8 @@ Commodities-tastebeskrivelse som går inn i tastaturmodus,\nfor eksempel 'rcomman
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Velger hvilken menyfarge som skal endres. Disse pennene\nbrukes bare av utseendet Flerfarget 3D. Tekst og Valgt tekst\nfarger linjene, Bakgrunn og Valgt bakgrunn det som ligger\nbak, og de to kantpennene hver 3D-kant, hver ramme, den brede\nstreken og pilen.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Velger hvilken menyfarge som skal endres. Disse pennene brukes\nbare av utseendet Flerfarget 3D. Tekst og Valgt tekst farger\nlinjene, Bakgrunn og Valgt bakgrunn det som ligger bak, og de\nto kantpennene hver 3D-kant, hver ramme og den brede streken.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Endrer den valgte menyfargen.
@@ -393,7 +393,7 @@ Skyggestyrke:
 ;
 MSG_HELP_SHADOWDISTANCE
 Hvor langt skyggen rekker, i bildepunkter. Gjelder på alle\nskjermtyper. Fargen er pennen Skygge på palettskjermer, eller\nstyrkeglideren nedenfor på truecolorskjermer.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Hvor mye skyggen mørkner det som ligger under. Gjelder bare\npå truecolorskjermer; på en palettskjerm tegnes skyggen med\npennen Skygge i stedet. Hvilken som gjelder avhenger av\nskjermen menyene åpnes på, så begge innstillingene kan endres\nher.
@@ -472,8 +472,8 @@ Farge for valg:
 ; Color for selection:
 ;
 MSG_HELP_BACKGROUND
-Hva menyen fylles med. Ensfarget er ugjennomsiktig.\nGjennomsiktig viser den uskarpe skjermen bak. Bilde gjentar\nbakgrunnsfilen over menyen, og Gjennomsiktig bilde blander de\nto. Fyllet og tonen bruker pennen Bakgrunn. Krever Flerfarget\n3D; gjennomsikten krever i tillegg en high- eller\ntruecolorskjerm.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Hva menyen fylles med. Ensfarget er ugjennomsiktig.\nGjennomsiktig viser den uskarpe skjermen bak. Bilde gjentar\nbakgrunnsfilen over menyen, og Gjennomsiktig bilde blander de\nto. Fyllet og tonen bruker pennen Bakgrunn. Krever Flerfarget\n3D; alt annet enn Ensfarget krever i tillegg en high- eller\ntruecolorskjerm.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Hvordan linjen under pekeren merkes mot en gjennomsiktig\nbakgrunn. Uthevet lysner det som skinner igjennom. Det andre\nvalget blander det halvt om halvt med pennen Valgt bakgrunn,\nsom også fyller valget når menyen ikke er gjennomsiktig.
@@ -502,4 +502,8 @@ Penn for:
 MSG_HINT_TXT
 TIPS: Hold musepekeren over et element for å få hjelp.
 ; HINT: For help, hover the mouse pointer over any gadget on any tab.
+;
+MSG_SWITCHED_OFF_TXT
+Et annet program har endret de samme systemfunksjonene,\nså MagicMenu har slått seg av.\nAvslutt MagicMenu og start det på nytt for å bruke det igjen.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

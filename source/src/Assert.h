@@ -1,7 +1,7 @@
 /***************************************************************************
 
  MagicMenu - The Intuition Menus Enhancer
- Copyright (C) 1993-1997 by Martin KorndÃ¶rfer
+ Copyright (C) 1993-1997 by Martin Korndörfer
  Copyright (C) 1997-2001 by Olaf 'Olsen' Barthel
  Copyright (C) 2001-2009 by Stephan Rupprecht, Jens Langner
  Copyright (C) 2009      by MagicMenu Open Source Team
@@ -24,7 +24,7 @@
 
 ***************************************************************************/
 
-/* IMPORTANT: DEBUG may be defined only here: every object depends on every
+/* DEBUG may be defined only here: every object depends on every
  * header (Makefile HDRS). Assert.c must then be added to the Makefile's
  * source lists.
  */

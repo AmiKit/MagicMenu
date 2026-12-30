@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)
 ## codeset 0
 ## language nederlands
 ;
@@ -436,8 +436,8 @@ Het afbeeldingsbestand voor de twee afbeeldingsachtergronden.\nHet wordt herhaal
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Hoe een regel die een submenu opent gemarkeerd wordt. Tekst\nlaat staan wat het programma zelf tekende, meestal een\naanhalingsteken. Pijl vervangt het door MagicMenu's eigen\npijl, getekend met de pennen Heldere randen, Donkere randen en\nGeselecteerde achtergrond.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Hoe een regel die een submenu opent gemarkeerd wordt. Tekst\nlaat staan wat het programma zelf tekende, meestal een\naanhalingsteken. Pijl vervangt het door MagicMenu's eigen\npijl.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Ja laat het menukader ingedrukt lijken en keert de markering\nvan de regels om. Nee laat het uitsteken, als een niet\ningedrukte knop. Getekend met de pennen Heldere randen en\nDonkere randen.
@@ -453,7 +453,7 @@ Hoe lang de aanwijzer stil moet staan voordat een snelmenu\nopengaat. De linkers
 ;
 MSG_HELP_DRAWFRAMES
 De regel onder de aanwijzer behalve inkleuren ook omgeven met\neen verdiept 3D-kader, wat de selectie beter zichtbaar maakt.\nGetekend met de pennen Heldere randen en Donkere randen.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Een slagschaduw onder de menu's tekenen. Alleen in de\n3D-vormgevingen. Op een paletscherm wordt hij gevuld met de\npen Schaduw. Op een truecolorscherm verdonkert hij de echte\npixels en wordt geen pen gebruikt.
@@ -476,8 +476,8 @@ Commodities-toetsbeschrijving die de toetsenbordmodus start,\nbijvoorbeeld 'rcom
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Kiest welke menukleur bewerkt wordt. Deze pennen gebruikt\nalleen de vormgeving Meerkleuren 3D. Tekst en Geselecteerde\ntekst kleuren de regels, Achtergrond en Geselecteerde\nachtergrond wat erachter zit, en de twee randpennen elke\n3D-rand, elk kader, de brede balk en de pijl.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Kiest welke menukleur bewerkt wordt. Deze pennen gebruikt\nalleen de vormgeving Meerkleuren 3D. Tekst en Geselecteerde\ntekst kleuren de regels, Achtergrond en Geselecteerde\nachtergrond wat erachter zit, en de twee randpennen elke\n3D-rand, elk kader en de brede balk.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Past de geselecteerde menukleur aan.
@@ -525,7 +525,7 @@ Schaduwsterkte:
 ;
 MSG_HELP_SHADOWDISTANCE
 Hoe ver de slagschaduw reikt, in pixels. Geldt op elk soort\nscherm. De kleur is de pen Schaduw op paletschermen, of de\nsterkteschuif hieronder op truecolorschermen.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Hoeveel de schaduw verdonkert wat eronder ligt. Geldt alleen\nop truecolorschermen; op een paletscherm wordt de schaduw met\nde pen Schaduw getekend. Welke van de twee geldt hangt af van\nhet scherm waarop de menu's opengaan, dus beide instellingen\nblijven hier bruikbaar.
@@ -572,10 +572,14 @@ Achtergrond
 ; Backdrop
 ;
 MSG_HELP_BACKGROUND
-Waarmee het menu gevuld wordt. Effen kleur is ondoorzichtig.\nTransparant toont het vervaagde scherm erachter. Afbeelding\nherhaalt het achtergrondbestand over het menu, en Transparante\nafbeelding mengt beide. De vulling en de tint gebruiken de pen\nAchtergrond. Vereist Meerkleuren 3D; doorkijken vereist\nbovendien een high- of truecolorscherm.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Waarmee het menu gevuld wordt. Effen kleur is ondoorzichtig.\nTransparant toont het vervaagde scherm erachter. Afbeelding\nherhaalt het achtergrondbestand over het menu, en Transparante\nafbeelding mengt beide. De vulling en de tint gebruiken de pen\nAchtergrond. Vereist Meerkleuren 3D; alles behalve Effen kleur\nvereist bovendien een high- of truecolorscherm.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Hoe de regel onder de aanwijzer op een transparante\nachtergrond gemarkeerd wordt. Gemarkeerd maakt lichter wat\nerdoorheen schijnt. De andere keuze mengt het half om half\nmet de pen Geselecteerde achtergrond, die de selectie ook\nvult als het menu niet transparant is.
 ; How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.
+;
+MSG_SWITCHED_OFF_TXT
+Een ander programma heeft dezelfde systeemfuncties gewijzigd,\ndaarom heeft MagicMenu zichzelf uitgeschakeld.\nSluit MagicMenu af en start het opnieuw om het weer te gebruiken.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

@@ -29,6 +29,10 @@
 #include "global.h"
 #endif /* _GLOBAL_H */
 
+STATIC VOID Complain(char *ErrTxt);
+STATIC VOID ResetBrokerSetup(VOID);
+STATIC VOID StopPrefs(VOID);
+
 STRPTR VersTag = "\0$VER: " VERS " (" DATE ") Generic 68k version\r\n";
 
 long __stack = 8192;
@@ -195,20 +199,26 @@ void LoadBackFill( STRPTR backfill )
 	}
 }
 
-VOID
+/* "Verify patches" has switched MagicMenu off, the user does not know yet. */
+STATIC BOOL SwitchedOff;
+
+/* Intuition has the left button down, or its substitute on the keyboard: left
+   Alt with either Amiga key, held until left Alt comes up. Written on the
+   input.device task. */
+STATIC volatile BOOL LeftDown, KeysDown;
+
+STATIC VOID
 Activate (VOID)
 {
 	if (!CxChanged)
 	{
-		if(NOT AktPrefs.mmp_VerifyPatches || AllPatchesOnTop())
-		{
-			ActivateCxObj (Broker, TRUE);
-			MagicActive = TRUE;
-		}
+		MagicActive = (NOT AktPrefs.mmp_VerifyPatches || AllPatchesOnTop());
+		SwitchedOff = NOT MagicActive;
+		ActivateCxObj (Broker, MagicActive);
 	}
 }
 
-VOID
+STATIC VOID
 Deactivate (VOID)
 {
 	if (!CxChanged)
@@ -251,7 +261,7 @@ FreeMenuRemember (struct MenuRemember *Remember)
 
 /* Enlarges NW and NH to the right and lower edge of what an item draws. */
 STATIC VOID
-MeasureFill (APTR Fill, struct MenuItem *Item, struct TextAttr *Font, LONG *NW, LONG *NH)
+MeasureFill (APTR Fill, struct MenuItem *Item, LONG *NW, LONG *NH)
 {
 	struct IntuiText *IntTxt;
 	struct Image *IntImg;
@@ -263,7 +273,7 @@ MeasureFill (APTR Fill, struct MenuItem *Item, struct TextAttr *Font, LONG *NW, 
 		{
 			if (IntTxt->ITextFont == NULL)
 			{
-				IntTxt->ITextFont = Font;
+				IntTxt->ITextFont = &MenTextAttr;
 				N1 = IntTxt->LeftEdge + IntuiTextLength (IntTxt) + Item->LeftEdge;
 				N2 = IntTxt->TopEdge + IntTxt->ITextFont->ta_YSize + Item->TopEdge;
 				IntTxt->ITextFont = NULL;
@@ -297,12 +307,20 @@ MeasureFill (APTR Fill, struct MenuItem *Item, struct TextAttr *Font, LONG *NW, 
 	}
 }
 
-/* The box around a list of items or sub-items; Box arrives zeroed. */
-STATIC VOID
-MeasureBox (struct BoxSize *Box, struct MenuItem *Item, struct TextAttr *Font, BOOL HiRes)
+/* The box around a list of items or sub-items, measured when it opens for the
+   first time: all of them at once would hold up the menu bar. Box arrives
+   zeroed. What does not fit on the screen is cut off, but not before V39: there
+   nothing keeps the blocking mode from drawing past the screen, and such a box
+   does not open. */
+VOID
+MeasureBox (struct BoxSize *Box, struct MenuItem *Item)
 {
 	LONG NW, NH, Length;
 
+	if (Box->TopBorder || !Item)
+		return;
+
+	Box->TopBorder = 3;
 	Box->ZwTop = 0x7fff;
 	Box->ZwLeft = 0x7fff;
 
@@ -314,10 +332,10 @@ MeasureBox (struct BoxSize *Box, struct MenuItem *Item, struct TextAttr *Font, B
 		/* Drawn while the entry is highlighted. Intuition makes room
 		   for it as well. */
 		if ((Item->Flags & HIGHFLAGS) == HIGHIMAGE)
-			MeasureFill (Item->SelectFill, Item, Font, &NW, &NH);
+			MeasureFill (Item->SelectFill, Item, &NW, &NH);
 
-		CommandText.ITextFont = Font;
-		MeasureFill (Item->ItemFill, Item, Font, &NW, &NH);
+		CommandText.ITextFont = &MenTextAttr;
+		MeasureFill (Item->ItemFill, Item, &NW, &NH);
 
 		if (NW > Box->Width)
 			Box->Width = NW;
@@ -345,11 +363,18 @@ MeasureBox (struct BoxSize *Box, struct MenuItem *Item, struct TextAttr *Font, B
 
 	if (Box->Height != 0 && Box->Width != 0)
 	{
-		Box->LeftBorder = HiRes ? 5 : 3;
-		Box->TopBorder = 3;
+		Box->LeftBorder = (MenScr->Flags & SCREENHIRES) ? 5 : 3;
 
 		Box->Width += 2 * Box->LeftBorder;
 		Box->Height += 2 * Box->TopBorder;
+
+		if (V39)
+		{
+			if (Box->Width > MenScr->Width)
+				Box->Width = MenScr->Width;
+			if (Box->Height > MenScr->Height)
+				Box->Height = MenScr->Height - MenScr->BarHeight - 1;
+		}
 
 		Box->TopOffs = Box->TopBorder - Box->ZwTop;
 		Box->LeftOffs = Box->LeftBorder - Box->ZwLeft;
@@ -364,21 +389,12 @@ MakeMenuRemember (struct Window *Win)
 	struct ItemRmb *NewItemRmb;
 	struct Menu *LookMenu;
 	struct MenuItem *LookItem;
-	struct TextAttr MenTextAttr;
-	struct Screen *MenScr;
-	BOOL ScrHiRes;
 
 	if (Win->MenuStrip == NULL)
 		return (NULL);
 
 	if (!(NewRemember = AllocVecPooled (sizeof (struct MenuRemember), MEMF_CLEAR)))
 		return (NULL);
-
-	MenScr = Win->WScreen;
-
-	AskFont (MenScr->BarLayer->rp, &MenTextAttr);
-
-	ScrHiRes = (MenScr->Flags & SCREENHIRES) != NULL;
 
 	NewRemember->MenWindow = Win;
 	NewRemember->MenuStrip = Win->MenuStrip;
@@ -393,16 +409,15 @@ MakeMenuRemember (struct Window *Win)
 		}
 
 		NewMenRmb->Menu = LookMenu;
-		MeasureBox (&NewMenRmb->Size, LookMenu->FirstItem, &MenTextAttr, ScrHiRes);
 
 		NewMenRmb->NextMenu = NewRemember->FirstMenu;
 		NewRemember->FirstMenu = NewMenRmb;
 
-		if (NewMenRmb->Size.Height == 0 || NewMenRmb->Size.Width == 0)
-			continue;
-
 		for (LookItem = LookMenu->FirstItem; LookItem; LookItem = LookItem->NextItem)
 		{
+			if (!LookItem->SubItem)
+				continue;
+
 			if (!(NewItemRmb = AllocVecPooled (sizeof (struct ItemRmb), MEMF_CLEAR)))
 			{
 				FreeMenuRemember (NewRemember);
@@ -410,7 +425,6 @@ MakeMenuRemember (struct Window *Win)
 			}
 
 			NewItemRmb->Item = LookItem;
-			MeasureBox (&NewItemRmb->Size, LookItem->SubItem, &MenTextAttr, ScrHiRes);
 
 			NewItemRmb->NextItem = NewMenRmb->FirstItem;
 			NewMenRmb->FirstItem = NewItemRmb;
@@ -467,14 +481,16 @@ UpdateRemember (struct Window *Window)
 
 	ObtainSemaphore (RememberSemaphore);
 
-	ClearRemember (Window);
-
+	/* The old one goes last: without the memory for a new one, the open
+	   menu still needs it. */
 	if (!(NewRemember = MakeMenuRemember (Window)))
 	{
 		ReleaseSemaphore (RememberSemaphore);
 		LEAVE();
 		return (FALSE);
 	}
+
+	ClearRemember (Window);
 
 	NewRemember->NextRemember = GlobalRemember;
 	GlobalRemember = NewRemember;
@@ -507,12 +523,6 @@ UpdateRemember (struct Window *Window)
 				if (LookItemRmb->Item == AktItem)
 					AktItemRmb = LookItemRmb;
 				LookItemRmb = LookItemRmb->NextItem;
-			}
-			if (!AktItemRmb)
-			{
-				ReleaseSemaphore (RememberSemaphore);
-				LEAVE();
-				return (FALSE);
 			}
 		}
 	}
@@ -568,9 +578,10 @@ CleanUpMenu (VOID)
 
 	if (LayersLocked)
 	{
+		/* First, see MMObtainGIRPort: who comes in now can draw. */
+		LayersLocked = FALSE;
 		UnlockLayers (&MenScr->LayerInfo);
 		UnlockLayerInfo (&MenScr->LayerInfo);
-		LayersLocked = FALSE;
 	}
 
 	MenWin->Flags &= ~WFLG_MENUSTATE;
@@ -580,7 +591,7 @@ CleanUpMenu (VOID)
 	LEAVE();
 }
 
-BOOL
+STATIC BOOL
 MenuSelected (BOOL LastSelect)
 {
 	struct MenuItem *SelItem, *ZwItem;
@@ -620,7 +631,6 @@ MenuSelected (BOOL LastSelect)
 
 	if (SelItem->Flags & CHECKIT)
 	{
-		/* With LastSelect an item chosen before keeps its state. */
 		if (LastSelect && (SelItem->Flags & MENUTOGGLED))
 			return (TRUE);
 
@@ -716,7 +726,7 @@ StepItem (BOOL Down, BOOL Shift, BOOL Sub)
 		SelectPrevItem (0x7f, Sub);
 }
 
-BOOL
+STATIC BOOL
 CheckCxMsgAct (CxMsg * Msg, BOOL * Cancel)
 {
 	ULONG MsgID, MsgType;
@@ -918,13 +928,13 @@ CheckCxMsgAct (CxMsg * Msg, BOOL * Cancel)
 			{
 				Ende = *Cancel = (Event.ie_Code == IECODE_RBUTTON);
 
-				if (!Ende && (Event.ie_Code & IECODE_LBUTTON))
+				if ((Event.ie_Code & ~IECODE_UP_PREFIX) == IECODE_LBUTTON)
 				{
 					MenuMode = MODE_SELECT;
 					if (Event.ie_Code == IECODE_LBUTTON)
 						Ende = LookMouse (TRUE);
 					else
-						Ende = (MenuSelected (!Shift) && (!Shift) && (Event.ie_Code == (IECODE_LBUTTON | IECODE_UP_PREFIX)));
+						Ende = (MenuSelected (!Shift) && (!Shift));
 				}
 			}
 			break;
@@ -1073,7 +1083,7 @@ ProcessIntuiMenu (VOID)
 
 				if(Quiet)
 				{
-					/* Still since the PREVIOUS sample: the
+					/* Still since the previous sample: the
 					   delay counts from that stamp, by the
 					   clock, because the timer events come
 					   irregularly. */
@@ -1187,7 +1197,7 @@ ButtonIsUp (VOID)
 	return (Up);
 }
 
-BOOL
+STATIC BOOL
 CheckCxMsg (CxMsg * Msg)
 {
 	BOOL Ende;
@@ -1246,13 +1256,18 @@ CheckCxMsg (CxMsg * Msg)
 
 	GlobalDMRequest = FALSE;
 
+	/* The menu button before the menu key has come round again with the
+	   pointer in the bar: the menu of the key. */
+	if (IgnoreMouse && MsgType == CXM_IEVENT && MsgID == EVT_MOUSEMENU && !(Event.ie_Code & IECODE_UP_PREFIX))
+		MsgID = EVT_KBDMENU;
+
 	switch (MsgType)
 	{
 	case CXM_IEVENT:
 		switch (MsgID)
 		{
 		case EVT_KBDMENU:
-			if (AktPrefs.mmp_KCEnabled && (Scr != NULL))
+			if (Scr != NULL)
 			{
 				if (!IgnoreMouse)
 				{
@@ -1318,58 +1333,48 @@ CheckCxMsg (CxMsg * Msg)
 
 			if (Scr != NULL)
 			{
-				if (!IgnoreMouse)
+				CurrentTime (&CurrSecs, &CurrMics);
+
+				if (GlobalLastWinDMREnable && DoubleClick (DMROldSecs, DMROldMics, CurrSecs, CurrMics))
 				{
-					CurrentTime (&CurrSecs, &CurrMics);
-
-					if (GlobalLastWinDMREnable && DoubleClick (DMROldSecs, DMROldMics, CurrSecs, CurrMics))
-					{
-						GlobalDMRequest = TRUE;
-					}
-					else
-					{
-						DMROldSecs = CurrSecs;
-						DMROldMics = CurrMics;
-
-						if ((AktPrefs.mmp_MenuType == MT_AUTO && Scr->MouseY <= Scr->BarHeight) || AktPrefs.mmp_MenuType == MT_PULLDOWN)
-							Ok = DoIntuiMenu (AktPrefs.mmp_PDMode, FALSE);
-						else
-							Ok = DoIntuiMenu (AktPrefs.mmp_PUMode, TRUE);
-					}
-
-					/* The press, or the double click for the requester, is
-					   for Intuition, marked for our own filters. Without a
-					   release behind it Intuition lets no window open. */
-					if (GlobalDMRequest || !Ok)
-					{
-						struct InputEvent Release = Event;
-
-						Release.ie_Code |= IECODE_UP_PREFIX;
-						Release.ie_Qualifier = PeekQualifier () | IEQUALIFIER_INTERRUPT;
-						Event.ie_Qualifier |= IEQUALIFIER_INTERRUPT;
-
-						if (GlobalDMRequest)
-						{
-							WriteEvent (&Event);
-							WriteEvent (&Release);
-						}
-						WriteEvent (&Event);
-
-						if (GlobalDMRequest || ButtonIsUp ())
-							WriteEvent (&Release);
-					}
+					GlobalDMRequest = TRUE;
 				}
 				else
 				{
-					OldMenScr = Scr;
-					DoIntuiMenu (MODE_KEYBOARD, FALSE);
-					IgnoreMouse = FALSE;
-					MoveScreenBack (OldMenScr, OrigLeftEdge, OrigTopEdge);
+					DMROldSecs = CurrSecs;
+					DMROldMics = CurrMics;
+
+					if ((AktPrefs.mmp_MenuType == MT_AUTO && Scr->MouseY <= Scr->BarHeight) || AktPrefs.mmp_MenuType == MT_PULLDOWN)
+						Ok = DoIntuiMenu (AktPrefs.mmp_PDMode, FALSE);
+					else
+						Ok = DoIntuiMenu (AktPrefs.mmp_PUMode, TRUE);
+				}
+
+				/* The press, or the double click for the requester, is
+				   for Intuition, marked for our own filters. Without a
+				   release behind it Intuition lets no window open. */
+				if (GlobalDMRequest || !Ok)
+				{
+					struct InputEvent Release = Event;
+
+					Release.ie_Code |= IECODE_UP_PREFIX;
+					Release.ie_Qualifier = PeekQualifier () | IEQUALIFIER_INTERRUPT;
+					Event.ie_Qualifier |= IEQUALIFIER_INTERRUPT;
+
+					if (GlobalDMRequest)
+					{
+						WriteEvent (&Event);
+						WriteEvent (&Release);
+					}
+					WriteEvent (&Event);
+
+					if (GlobalDMRequest || ButtonIsUp ())
+						WriteEvent (&Release);
 				}
 			}
 			break;
 		case EVT_POPPREFS:
-			StartProgram ("MagicMenuPrefs", WBMsg);
+			StartProgram ("MagicMenuPrefs", WBMsg, TRUE);
 			break;
 		default:
 			break;
@@ -1389,7 +1394,7 @@ CheckCxMsg (CxMsg * Msg)
 			break;
 		case CXCMD_UNIQUE:
 		case CXCMD_APPEAR:
-			StartProgram ("MagicMenuPrefs", WBMsg);
+			StartProgram ("MagicMenuPrefs", WBMsg, TRUE);
 			break;
 		case CXCMD_DISAPPEAR:
 			StopPrefs ();
@@ -1400,17 +1405,12 @@ CheckCxMsg (CxMsg * Msg)
 		break;
 	}
 
-	/* Only when every synthesized IntuiMessage is back: CloseAll
-	   deletes their port and pool. A later event quits. */
-	if (DoGlobalQuit && IMsgReplyCount == 0)
-		Ende = TRUE;
-
 	LEAVE();
 
 	return (Ende);
 }
 
-BOOL
+STATIC BOOL
 CheckMMMsgPort (struct MMMessage * MMMsg)
 {
 	BOOL Ende;
@@ -1441,8 +1441,11 @@ CheckMMMsgPort (struct MMMessage * MMMsg)
 			   invalid. HotKey() made three objects,
 			   DeleteCxObj() would free only the filter. */
 			DeleteCxObjAll (KbdFilter);
+			KbdFilter = NULL;
 
-			if (KbdFilter = HotKey (((struct MMPrefs *) MMMsg->Ptr1)->mmp_KCKeyStr, CxMsgPort, EVT_KBDMENU))
+			/* AmigaOS 2.04 takes an empty sequence for the first
+			   key of the keyboard. */
+			if (((struct MMPrefs *) MMMsg->Ptr1)->mmp_KCKeyStr[0] && (KbdFilter = HotKey (((struct MMPrefs *) MMMsg->Ptr1)->mmp_KCKeyStr, CxMsgPort, EVT_KBDMENU)))
 				AttachCxObj (Broker, KbdFilter);
 		}
 
@@ -1523,7 +1526,7 @@ RealWindow (struct Window * ThisWindow)
 	return (FALSE);
 }
 
-/* For the wedge bodies, on the CALLER's task. LockIBase is released before
+/* For the wedge bodies, on the caller's task. LockIBase is released before
    any MagicMenu semaphore is taken: DoIntuiMenu takes the semaphore first.
    The window can still close after the unlock. */
 BOOL
@@ -1539,7 +1542,7 @@ RealWindowLocked (struct Window * ThisWindow)
 	return (Result);
 }
 
-VOID
+STATIC VOID
 ProcessCommodity (VOID)
 {
 	ULONG SigMask, SigRec, MMMsgPortMask, IMsgReplyMask;
@@ -1561,10 +1564,9 @@ ProcessCommodity (VOID)
 
 		DoWait = TRUE;
 
-		if(AktPrefs.mmp_VerifyPatches && MagicActive && NOT AllPatchesOnTop())
-		{
-			Deactivate();
-		}
+		/* Another program may have put a patch on top meanwhile. */
+		if (MagicActive)
+			Activate ();
 
 		if (Msg = GetMsg (CxMsgPort))
 		{
@@ -1619,6 +1621,13 @@ ProcessCommodity (VOID)
 
 		if (DoWait)
 		{
+			/* Only now: the click that woke us still opens its menu. */
+			if (SwitchedOff)
+			{
+				SwitchedOff = FALSE;
+				ShowRequest (NULL, GetString (MSG_SWITCHED_OFF_TXT));
+			}
+
 			SigRec = Wait (SigMask);
 
 			if (SigRec & SIGBREAKF_CTRL_C)
@@ -1631,7 +1640,7 @@ ProcessCommodity (VOID)
 	LEAVE();
 }
 
-VOID
+STATIC VOID
 StopPrefs (VOID)
 {
 	struct MsgPort *SomePort;
@@ -1645,7 +1654,7 @@ StopPrefs (VOID)
 	Permit ();
 }
 
-VOID
+STATIC VOID
 CheckArguments (struct WBStartup * startupMsg)
 {
 	UBYTE FName[MAX_FILENAME_LENGTH];
@@ -1696,8 +1705,8 @@ CheckArguments (struct WBStartup * startupMsg)
 		CurrentDir(cd);
 }
 
-BOOL
-LoadPrefs (char *Name, BOOL Report)
+STATIC BOOL
+LoadPrefs (char *Name)
 {
 	STATIC struct StorageItem PrefsStorage[] =
 	{
@@ -1709,12 +1718,7 @@ LoadPrefs (char *Name, BOOL Report)
 	memset(&LocalPrefs,0,sizeof(LocalPrefs));
 
 	if(RestoreData(Name,"MagicMenu",MMPREFS_VERSION,PrefsStorage,ITEM_TABLE_SIZE(PrefsStorage),MMPREFS_MIN_ITEMS,&LocalPrefs) != 0)
-	{
-		if(Report)
-			ShowRequest(NULL, GetString(MSG_ERROR_IN_CONFIGURATION_FILE_TXT));
-
 		return(FALSE);
-	}
 
 	CopyMem(&LocalPrefs,&AktPrefs,sizeof(struct MMPrefs));
 	return(TRUE);
@@ -1729,7 +1733,7 @@ ReplyCxMsgs (VOID)
 		ReplyMsg (Msg);
 }
 
-VOID
+STATIC VOID
 ResetBrokerSetup ()
 {
 	ENTER();
@@ -1771,18 +1775,27 @@ ChangeBrokerSetup ()
 
 	if (!CxChanged)
 	{
+		/* For ClearMark(). */
+		CxChanged = TRUE;
+
 		/* The broker stays on and the port keeps its messages: the
 		   release of the button must not get lost. */
 		SetFilterIX (MouseFilter, &ActiveMouseIX);
-
 		AttachCxObj (Broker, ActKbdFilter);
+
+		/* Nothing presses the left button of Intuition any more, but
+		   its release is swallowed as well. Intuition would wait for
+		   it and hold back every window. Before the next filters,
+		   which would hear of this one. */
+		if (LeftDown || KeysDown)
+			WriteEvent (&LeftRelease);
+
 		AttachCxObj (Broker, MouseMoveFilter);
 		AttachCxObj (Broker, MousePositionFilter);
 		AttachCxObj (Broker, MouseNewPositionFilter);
 		AttachCxObj (Broker, TickFilter);
 
 		ActivateCxObj (Broker, TRUE);
-		CxChanged = TRUE;
 	}
 
 	LEAVE();
@@ -1814,7 +1827,33 @@ MakeFilter (IX *Ix, CxObj *Action)
 	return (Filter);
 }
 
-BOOL
+/* The mark in MouseIX is for our own mouse filters only, so this comes behind
+   them. MUI 5 sends the press that we give back a second time: still marked,
+   it would pass them as well. Runs on the input.device task, for every event
+   that they let through. */
+STATIC VOID
+ClearMark (CxMsg * Msg)
+{
+	struct InputEvent *Event = CxMsgData (Msg);
+
+	Event->ie_Qualifier &= ~IEQUALIFIER_INTERRUPT;
+
+	if (Event->ie_Class == IECLASS_RAWMOUSE && (Event->ie_Code & ~IECODE_UP_PREFIX) == IECODE_LBUTTON)
+		LeftDown = !(Event->ie_Code & IECODE_UP_PREFIX);
+	else if (Event->ie_Class == IECLASS_RAWKEY)
+	{
+		/* To Intuition any event of a key with an Alt and an Amiga key
+		   held is a press of a mouse button. Keys that go down do not
+		   get past an open menu, keys that come up do. */
+		if (CxChanged && (Event->ie_Code & IECODE_UP_PREFIX))
+			Event->ie_Qualifier &= ~(IEQUALIFIER_LALT | IEQUALIFIER_RALT);
+
+		KeysDown = (Event->ie_Qualifier & IEQUALIFIER_LALT) &&
+		           (KeysDown || (Event->ie_Qualifier & (IEQUALIFIER_LCOMMAND | IEQUALIFIER_RCOMMAND)));
+	}
+}
+
+STATIC BOOL
 SetupMenuActiveData ()
 {
 	if (!(ActKbdFilter = MakeFilter (&ActiveKbdIX, CxSender (CxMsgPort, EVT_KEYBOARD))))
@@ -1838,7 +1877,7 @@ SetupMenuActiveData ()
 	return ((BOOL) (NULL != (TickFilter = MakeFilter (&TickIX, CxSignal (FindTask (NULL), TickSigNum)))));
 }
 
-VOID
+STATIC VOID
 CloseAll (VOID)
 {
 	struct MMMessage *MMMsg;
@@ -1895,6 +1934,8 @@ CloseAll (VOID)
 
 	DeleteMsgPort (IMsgReplyPort);
 
+	LoadBackFill ("");	/* frees the loaded picture */
+
 	CloseLibrary (CyberGfxBase);
 	CloseLibrary (KeymapBase);
 	CloseLibrary (GadToolsBase);
@@ -1903,22 +1944,19 @@ CloseAll (VOID)
 	CloseLibrary (LayersBase);
 	CloseLibrary ((struct Library *) GfxBase);
 	CloseLibrary ((struct Library *) IntuitionBase);
-
-	LoadBackFill ("");	/* frees the loaded picture */
-
 	CloseLibrary (DataTypesBase);
 
 	MemoryExit ();
 }
 
-VOID
+STATIC VOID
 Complain (char *ErrTxt)
 {
 	if (IntuitionBase && ErrTxt[0])
 		ShowRequest (NULL, GetString (MSG_SETUP_FAILURE_TXT), ErrTxt);
 }
 
-VOID
+STATIC VOID
 ErrorPrc (char *ErrTxt)
 {
 	Complain (ErrTxt);
@@ -1960,7 +1998,7 @@ IsQuitArgument (const char *Arg)
 ** messages: after the reply, watch for its port to disappear.
 **
 ** Without a reply the receiver still owns the message. Message and port are
-** ONE block, left allocated then, and with PA_IGNORE a late ReplyMsg signals
+** one block, left allocated then, and with PA_IGNORE a late ReplyMsg signals
 ** nobody.
 */
 STATIC VOID
@@ -2076,18 +2114,28 @@ main (int argc, char **argv)
 		return (RETURN_OK);
 	}
 
+	if (!(MMMsgPort = CreateMsgPort ()))
+		return (RETURN_FAIL);
+
+	MMMsgPort->mp_Node.ln_Name = MMPORT_NAME;
+
+	/* In one step, or two started at the same time would both go on. */
 	Forbid();
 
 	if(FindPort(MMPORT_NAME))
 	{
 		Permit();
 
-		StartProgram ("MagicMenuPrefs", WBMsg);
+		DeleteMsgPort (MMMsgPort);
+
+		StartProgram ("MagicMenuPrefs", WBMsg, TRUE);
 
 		return(RETURN_OK);
 	}
-	else
-		Permit();
+
+	AddPort (MMMsgPort);
+
+	Permit();
 
 	SetProgramName("MagicMenu");
 
@@ -2179,16 +2227,8 @@ main (int argc, char **argv)
 
 	CheckArguments ((argc == 0) ? ((struct WBStartup *)argv) : NULL);
 
-	AktPrefs = DefaultPrefs;
-
-	if (!LoadPrefs ("ENV:MagicMenu.prefs", FALSE))
+	if (!LoadPrefs ("ENV:MagicMenu.prefs"))
 		Cx_Popup = TRUE;
-
-	if (!(MMMsgPort = CreateMsgPort ()))
-		ErrorPrc ("MagicMenu MsgPort");
-
-	MMMsgPort->mp_Node.ln_Name = MMPORT_NAME;
-	AddPort (MMMsgPort);
 
 	if (!(CxMsgPort = CreateMsgPort ()))
 		ErrorPrc ("CxMsgPort");
@@ -2228,6 +2268,7 @@ main (int argc, char **argv)
 	/* MagicMenu only hears of the release, Intuition gets it as well.
 	   Behind MouseFilter, which swallows it while a menu is open. */
 	AttachCxObj (Broker, MakeFilter (&MouseUpIX, CxSender (CxMsgPort, EVT_MOUSEMENU)));
+	AttachCxObj (Broker, CxCustom (ClearMark, 0));
 	if (CxObjError (Broker))
 		ErrorPrc ("mouse filter");
 
@@ -2267,7 +2308,7 @@ main (int argc, char **argv)
 	Activate ();
 
 	if (Cx_Popup)
-		StartProgram ("MagicMenuPrefs", WBMsg);
+		StartProgram ("MagicMenuPrefs", WBMsg, FALSE);
 
 	ProcessCommodity ();
 

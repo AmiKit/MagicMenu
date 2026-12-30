@@ -84,8 +84,8 @@ struct MMPrefs
   BOOLEAN mmp_TransHighlight;
   BOOLEAN mmp_TransBackfill;
 
-  /* Only APPEND from here on; the editor indexes the six pens above as an
-     array. MMPREFS_VERSION must NOT be bumped: RestoreData would reject
+  /* Only append from here on; the editor indexes the six pens above as an
+     array. MMPREFS_VERSION must not be bumped: RestoreData would reject
      every existing file. A missing or garbage value is clamped in
      common.c; mmp_ShadowCol relies on the MMPORT length guard
      (MMPREFS_SIZE_2X). */
@@ -127,7 +127,6 @@ struct MMPrefs
 #define MMP_BG_IMAGE      3	/* the backdrop image, tiled and opaque    */
 #define MMP_BG_SEEIMAGE   4	/* blurred screen, tinted with the image   */
 
-/* The intensity is in percent. */
 #define MMP_SHADOW_DIST_MIN     1
 #define MMP_SHADOW_DIST_MAX     10
 #define MMP_SHADOW_DIST_DEFAULT 2
@@ -201,7 +200,7 @@ enum
 #define MMPREFS_MAGIC 20041970
 #define MMPREFS_VERSION 2
 
-/* Up to Transparency, the last item in the oldest file of this version. */
+/* The oldest file of this version ends before Transparency. */
 #define MMPREFS_MIN_ITEMS 37
 
 /* Size of struct MMPrefs up to 2.35: the offset of the first field
@@ -212,7 +211,7 @@ enum
 extern struct MMPrefs DefaultPrefs;
 
 STRPTR GetCatalogText(ULONG ID, STRPTR Builtin);
-VOID StartProgram(STRPTR Name, struct WBStartup *Startup);
+VOID StartProgram(STRPTR Name, struct WBStartup *Startup, BOOL Asked);
 VOID CreateBitMapFromImage(struct Image *Image, struct BitMap *BitMap);
 VOID RecolourBitMap(struct BitMap *Src, struct BitMap *Dst, UBYTE *Mapping, LONG Width);
 VOID ShowRequest(struct Window *Window, STRPTR Text, ...);

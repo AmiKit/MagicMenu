@@ -43,7 +43,6 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
 {
   struct Window *Win, *ZwWin;
   UWORD Code, Err;
-  BOOL lending = FALSE;
   ENTER();
   /* Intuition anhalten. */
   IBaseLock = LockIBase (NULL);
@@ -61,7 +60,9 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
   {
     struct Window *OtherGuy;
 
-    if(OtherGuy = FindLending(Win))
+    /* The trap and the requesters of the window itself go first, as in
+       Intuition. */
+    if(!(Win->Flags & WFLG_RMBTRAP) && Win->ReqCount == 0 && (OtherGuy = FindLending(Win)))
     {
       SHOWMSG("menu lending active");
 
@@ -70,8 +71,6 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
       Win = OtherGuy;
 
       D(("Other window 0x%08lx |%s|",Win,Win->Title));
-
-      lending = TRUE;
     }
   }
 
@@ -88,10 +87,9 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
   MenWin = Win;
   MenScr = Win->WScreen;
 
-  MenuMode = NewMenuMode;
-  KeyboardMenu = (NewMenuMode == MODE_KEYBOARD);
+  MenuMode = NewMenuMode & 3;	/* a file written by hand can hold any number */
+  KeyboardMenu = (MenuMode == MODE_KEYBOARD);
 
-  DoGlobalQuit = FALSE;
   FirstSelectedMenu = NULL;
   LastSelectedMenu = NULL;
   FirstMenuNum = MENUNULL;
@@ -137,6 +135,8 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
     return (TRUE);
   }
 
+  /* A new window at the same address can be on another screen. */
+  MenScr = MenWin->WScreen;
   MenStrip = MenWin->MenuStrip;
 
   /* Jetzt werden alle inaktiven Fenster des Bildschirms
@@ -164,16 +164,20 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
 
   HelpPressed = FALSE;
 
-  if (!AktPrefs.mmp_NonBlocking)
+  /* Before the layers are locked: a commodity that waits for them inside the
+     input stream holds the semaphore this needs. */
+  ChangeBrokerSetup ();
+
+  if (IsBlocking)
   {
+    /* First, see MMObtainGIRPort: from here on nobody may wait for them
+       on the input.device. */
+    LayersLocked = TRUE;
     LockLayerInfo (&MenScr->LayerInfo);
     LockLayers (&MenScr->LayerInfo);
-    LayersLocked = TRUE;
   }
 
   ResetMenu (MenStrip, TRUE);
-
-  ChangeBrokerSetup ();
 
   if (DrawMenuStrip (PopUp, ((PopUp) ? AktPrefs.mmp_PULook : AktPrefs.mmp_PDLook), TRUE))
   {
@@ -185,12 +189,16 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
 
   ResetMenu (MenStrip, FALSE);
 
-  if(lending)
+  /* Intuition gives an IECLASS_MENULIST to the active window, whatever its
+     ie_EventAddress says. That is another one when the menu is lent, or when
+     a program has activated its own window while the menu was open. */
+  if(IntuitionBase->ActiveWindow != MenWin)
   {
     Code = FirstMenuNum;
 
     IBaseLock = LockIBase (NULL);
-    SendIntuiMessage ((HelpPressed) ? IDCMP_MENUHELP : IDCMP_MENUPICK, &Code, MenWin, MenWin, NULL, FALSE);
+    if (RealWindow (MenWin))
+      SendIntuiMessage ((HelpPressed) ? IDCMP_MENUHELP : IDCMP_MENUPICK, &Code, MenWin, MenWin, NULL, FALSE);
     UnlockIBase (IBaseLock);
   }
   /* Das hier ist der Knackpunkt. Das Fenster kann verschwinden (!) bevor
@@ -232,7 +240,7 @@ DoIntuiMenu (UWORD NewMenuMode, BOOL PopUp)
 
   UnlockIBase (IBaseLock);
 
-  /* BEFORE EndIntuiMenu releases MenuActSemaphore: then another task can
+  /* Before EndIntuiMenu releases MenuActSemaphore: then another task can
      already be reading them. */
   FlushVacatedWindows ();
   FreeShadowBuffer ();

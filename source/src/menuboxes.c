@@ -29,6 +29,9 @@
 #include "global.h"
 #endif /* _GLOBAL_H */
 
+STATIC VOID ChangeAktItem(struct MenuItem *NewItem, UWORD NewItemNum);
+STATIC VOID ChangeAktSubItem(struct MenuItem *NewItem, UWORD NewSubItemNum);
+
 #ifndef min
 #define min(a,b)	((a)<(b)?(a):(b))
 #endif
@@ -95,7 +98,7 @@ RecordVacatedWindow(struct VacatedWindow * v)
 
 	if(slot == NULL)
 	{
-		/* Full. The older records repair best: drop the NEWEST
+		/* Full. The older records repair best: drop the newest
 		   that is older than the arrival. */
 		for(i = 0 ; i < MAX_VACATED ; i++)
 		{
@@ -108,7 +111,7 @@ RecordVacatedWindow(struct VacatedWindow * v)
 
 		if(slot == NULL)
 		{
-			/* The arrival is older than all: drop the OLDEST,
+			/* The arrival is older than all: drop the oldest,
 			   most likely repainted by now. */
 			for(i = 0 ; i < MAX_VACATED ; i++)
 			{
@@ -123,7 +126,7 @@ RecordVacatedWindow(struct VacatedWindow * v)
 	(*slot) = (*v);
 }
 
-/* A record holds what was under a window BEFORE it opened, so the areas of
+/* A record holds what was under a window before it opened, so the areas of
    the open windows are copied from the screen again. They are
    SMART_REFRESH: what a window above them covered is already back. */
 STATIC VOID
@@ -417,10 +420,11 @@ AllocateMenuColours (struct ColorMap *cmap)
  * und außerdem brauche ich weiter unten TxBaseline. Man könnte noch ein paar
  * Optimierungen einbauen, aber das ist leider recht knifflig.
  */
-VOID
+STATIC LONG
 LocalPrintIText(struct RastPort *rp,struct IntuiText *itext,WORD left,WORD top)
 {
 	struct TextFont *font, *oldfont = rp->Font;
+	LONG Baseline;
 	UBYTE style;
 
 	do
@@ -440,7 +444,8 @@ LocalPrintIText(struct RastPort *rp,struct IntuiText *itext,WORD left,WORD top)
 		else
 			font = NULL;
 
-		Move(rp,left + itext->LeftEdge,top + itext->TopEdge + rp->TxBaseline);
+		Baseline = rp->TxBaseline;
+		Move(rp,left + itext->LeftEdge,top + itext->TopEdge + Baseline);
 		Text(rp,itext->IText,strlen(itext->IText));
 
 		if(font)
@@ -450,6 +455,8 @@ LocalPrintIText(struct RastPort *rp,struct IntuiText *itext,WORD left,WORD top)
 		}
 	}
 	while(itext = itext->NextText);
+
+	return(Baseline);
 }
 
 #define PrintIText LocalPrintIText
@@ -569,14 +576,14 @@ GlyphTop (LONG TopEdge, struct Image *Image, struct MenuItem *Item)
 /* What AmigaOS 3.2 shows with a shortcut that wants Shift as well: an arrow,
    here as high as a capital letter, left of x. */
 STATIC VOID
-DrawShift (struct RastPort *rp, LONG x, LONG y, LONG Pen)
+DrawShift (struct RastPort *rp, LONG x, LONG y, LONG Baseline, LONG Pen)
 {
-	LONG i, w, Half = rp->TxBaseline / 2;
+	LONG i, w, Half = Baseline / 2;
 
 	SetFgPen (rp, Pen);
 	x -= Half + 2;
 
-	for (i = 0; i <= rp->TxBaseline; i++)
+	for (i = 0; i <= Baseline; i++)
 	{
 		w = i <= Half ? i : Half / 2;
 		DrawLine (rp, x - w, y + i, x + w, y + i);
@@ -613,7 +620,7 @@ StateGlyph (LONG Glyph, struct Image *Image, BOOL Ghosted, BOOL Highlighted)
 	return (*Own ? *Own : &NoCheckImage2Pl);
 }
 
-VOID
+STATIC VOID
 DrawMenuItem (struct RastPort *rp, struct MenuItem *Item, LONG x, LONG y, UWORD CmdOffs, BOOL GhostIt, BOOL Highlighted, WORD Left,WORD Width)
 {
 	struct IntuiText *Text;
@@ -624,6 +631,7 @@ DrawMenuItem (struct RastPort *rp, struct MenuItem *Item, LONG x, LONG y, UWORD 
 	UWORD ZwWidth, NW;
 	LONG z1;
 	LONG KeyLeft = 0;	/* where the shortcut begins */
+	LONG Baseline = rp->TxBaseline;	/* of the text, which can have a font of its own */
 	BOOL DrawCheck, Ghosted;
 
 	/* Der Rest wird später initialisiert, wenn man ihn brauchen sollte. */
@@ -664,7 +672,7 @@ DrawMenuItem (struct RastPort *rp, struct MenuItem *Item, LONG x, LONG y, UWORD 
 
 						MyText.FrontPen = MenStdGrey0;
 
-						PrintIText (rp, &MyText, StartX, StartY);
+						Baseline = PrintIText (rp, &MyText, StartX, StartY);
 					}
 					else
 					{
@@ -694,7 +702,7 @@ DrawMenuItem (struct RastPort *rp, struct MenuItem *Item, LONG x, LONG y, UWORD 
 								MyText.DrawMode = JAM1;
 						}
 
-						PrintIText (rp, &MyText, StartX, StartY);
+						Baseline = PrintIText (rp, &MyText, StartX, StartY);
 					}
 
 					CommandText.ITextFont = MyText.ITextFont;
@@ -841,7 +849,7 @@ DrawMenuItem (struct RastPort *rp, struct MenuItem *Item, LONG x, LONG y, UWORD 
 		 * ausgerichtet.
 		 */
 
-		BaseOffset = rp->TxBaseline - (WhichImage->Height - 1);
+		BaseOffset = Baseline - (WhichImage->Height - 1);
 
 		if(!LookMC)
 		{
@@ -869,38 +877,55 @@ DrawMenuItem (struct RastPort *rp, struct MenuItem *Item, LONG x, LONG y, UWORD 
 			/* Der Pfeil wird an der Grundlinie des Zeichensatzes
 			 * ausgerichtet.
 			 */
-			if((TopEdge = CommandText.TopEdge + rp->TxBaseline - WhichImage->Height) < 0)
+			if((TopEdge = CommandText.TopEdge + Baseline - WhichImage->Height) < 0)
 				TopEdge = 0;
 
 			LocalDrawImage (rp, WhichImage, z1 - WhichImage->Width - 3, StartY + GlyphTop (TopEdge, WhichImage, Item));
 		}
 	}
 
-	if ((Item->Flags & MIF_SHIFTCOMMSEQ) && KeyLeft - rp->TxBaseline - 2 >= StartX)
+	if ((Item->Flags & MIF_SHIFTCOMMSEQ) && KeyLeft - Baseline - 2 >= StartX)
 	{
 		LONG Top = StartY + CommandText.TopEdge;
 
 		if (LookMC && Ghosted)
-			DrawShift (rp, KeyLeft + 1, Top + 1, MenStdGrey2);
+			DrawShift (rp, KeyLeft + 1, Top + 1, Baseline, MenStdGrey2);
 
-		DrawShift (rp, KeyLeft, Top, !LookMC ? MenTextCol : Ghosted ? MenStdGrey0 : Highlighted ? MenHiCol : MenTextCol);
+		DrawShift (rp, KeyLeft, Top, Baseline, !LookMC ? MenTextCol : Ghosted ? MenStdGrey0 : Highlighted ? MenHiCol : MenTextCol);
 	}
 
 	if (!LookMC && Ghosted)
 		GhostRect (rp, StartX, StartY, Item->Width, Item->Height);
 }
 
-/* Sub, here and below: the sub-item box instead of the item box. */
+/* What can be seen of an entry; FALSE: nothing. Sub, here and below: the
+   sub-item box instead of the item box. */
 STATIC BOOL
 GetItemContCoor (struct MenuItem *Item, BOOL Sub, LONG * t, LONG * l, LONG * w, LONG * h)
 {
+	LONG Right, Bottom;
+
 	*t = Item->TopEdge + (Sub ? SubBoxTopOffs : BoxTopOffs);
 	*l = Item->LeftEdge + (Sub ? SubBoxLeftOffs : BoxLeftOffs);
 	*h = Item->Height;
 	*w = Item->Width;
 
-	if (*t < 0 || *l < 0 || *t + *h > (Sub ? SubBoxHeight : BoxHeight) || *l + *w > (Sub ? SubBoxWidth : BoxWidth))
+	/* Not the frame of the box. */
+	Right = (Sub ? SubBoxWidth : BoxWidth) - *l - BoxLeftBorder + 1;
+	Bottom = (Sub ? SubBoxHeight : BoxHeight) - *t - BoxTopBorder + 1;
+
+	if (*t < 0 || *l < 0 || Right <= 0 || Bottom <= 0)
 		return (FALSE);
+
+	if (*w > Right || *h > Bottom)
+	{
+		/* See MeasureBox. */
+		if (!V39)
+			return (FALSE);
+
+		*w = min (*w, Right);
+		*h = min (*h, Bottom);
+	}
 
 	(*t) += Sub ? SubBoxDrawTop : BoxDrawTop;
 	(*l) += Sub ? SubBoxDrawLeft : BoxDrawLeft;
@@ -981,7 +1006,7 @@ DrawHiItem (struct MenuItem *Item, BOOL Sub)
 	else
 	{
 		if (HiFlags == HIGHBOX)
-			CompRect (RPort, l - 4, t - 2, w + 8, h + 4);
+			CompRect (RPort, l - BoxLeftBorder + 1, t - 2, w + 2 * BoxLeftBorder - 2, h + 4);
 
 		CompRect (RPort, l, t, w, h);
 	}
@@ -1006,7 +1031,7 @@ DrawNormItem (struct MenuItem *Item, BOOL Sub)
 		return;
 
 	if (!Look3D && HiFlags == HIGHBOX && GetItemContCoor (Item, Sub, &t, &l, &w, &h))
-		CompRect (Sub ? SubBoxDrawRPort : BoxDrawRPort, l - 4, t - 2, w + 8, h + 4);
+		CompRect (Sub ? SubBoxDrawRPort : BoxDrawRPort, l - BoxLeftBorder + 1, t - 2, w + 2 * BoxLeftBorder - 2, h + 4);
 
 	/* Anti-aliased text drawn over itself would get bolder. */
 	RedrawItem (Item, Sub);
@@ -1057,7 +1082,7 @@ CleanUpMenuSubBox (VOID)
 	LEAVE();
 }
 
-VOID
+STATIC VOID
 DrawMenuSubBoxContents (struct MenuItem *Item, struct RastPort *RPort, UWORD Left, UWORD Top)
 {
 	struct MenuItem *ZwItem;
@@ -1091,7 +1116,8 @@ DrawMenuSubBox (struct MenuItem *Item, BOOL ActivateItem)
 
 	Item->Flags |= ISDRAWN;
 
-	if (!(SubBoxItems = Item->SubItem))
+	/* AktMenRmb: NULL when the application took the menu out of its strip. */
+	if (!(SubBoxItems = Item->SubItem) || !AktMenRmb)
 		return;
 
 	ObtainSemaphore (RememberSemaphore);
@@ -1109,20 +1135,18 @@ DrawMenuSubBox (struct MenuItem *Item, BOOL ActivateItem)
 
 	if (AktItemRmb == NULL)
 	{
-		if (!UpdateRemember (MenWin))
+		if (!UpdateRemember (MenWin) || !AktItemRmb)
 		{
-			DoGlobalQuit = TRUE;
 			DisplayBeep (NULL);
 			return;
 		}
 	}
 
+	MeasureBox (&AktItemRmb->Size, SubBoxItems);
+
 	SubBoxHeight = AktItemRmb->Size.Height;
 	SubBoxWidth = AktItemRmb->Size.Width;
 	SubBoxCmdOffs = AktItemRmb->Size.CmdOffs;
-
-	if (SubBoxHeight == 0 || SubBoxWidth == 0)
-		return;
 
 	SubBoxTopOffs = AktItemRmb->Size.TopOffs;
 	SubBoxLeftOffs = AktItemRmb->Size.LeftOffs;
@@ -1134,6 +1158,10 @@ DrawMenuSubBox (struct MenuItem *Item, BOOL ActivateItem)
 		SubBoxLeftOffs -= 1;
 		SubBoxTopOffs -= 1;
 	}
+
+	/* See DrawMenuBox. */
+	if (SubBoxHeight == 0 || SubBoxWidth == 0)
+		return;
 
 	if (CenterOn(StripPopUp))
 	{
@@ -1172,7 +1200,10 @@ DrawMenuSubBox (struct MenuItem *Item, BOOL ActivateItem)
 	if (SubBoxTop < 0)
 		SubBoxTop = 0;
 
-	if (SubBoxHeight > MenScr->Height || SubBoxLeft < 0 || SubBoxLeft + SubBoxWidth > MenScr->Width)
+	if (SubBoxLeft < 0)
+		SubBoxLeft = 0;
+
+	if (SubBoxHeight > MenScr->Height || SubBoxLeft + SubBoxWidth > MenScr->Width)
 		return;
 
 	if (AktPrefs.mmp_NonBlocking)
@@ -1280,7 +1311,7 @@ CleanUpMenuBox (VOID)
 	ItemNum = NOITEM;
 }
 
-VOID
+STATIC VOID
 DrawMenuBoxContents (struct RastPort *RPort, UWORD Left, UWORD Top)
 {
 	struct MenuItem *ZwItem;
@@ -1333,18 +1364,16 @@ DrawMenuBox (struct Menu *Menu, BOOL ActivateItem)
 	{
 		if (!UpdateRemember (MenWin))
 		{
-			DoGlobalQuit = TRUE;
 			DisplayBeep (NULL);
 			return;
 		}
 	}
 
+	MeasureBox (&AktMenRmb->Size, BoxItems);
+
 	BoxHeight = AktMenRmb->Size.Height;
 	BoxWidth = AktMenRmb->Size.Width;
 	BoxCmdOffs = AktMenRmb->Size.CmdOffs;
-
-	if (BoxHeight == 0 || BoxWidth == 0)
-		return;
 
 	BoxLeftBorder = AktMenRmb->Size.LeftBorder;
 	BoxTopBorder = AktMenRmb->Size.TopBorder;
@@ -1359,6 +1388,10 @@ DrawMenuBox (struct Menu *Menu, BOOL ActivateItem)
 		BoxLeftOffs -= 1;
 		BoxTopOffs -= 1;
 	}
+
+	/* A size below 0 wraps to a huge UWORD, which the check below stops. */
+	if (BoxHeight == 0 || BoxWidth == 0)
+		return;
 
 	if (!StripPopUp)
 	{
@@ -1500,7 +1533,7 @@ GetMenuContCoor (struct Menu * Menu, LONG * t, LONG * l, LONG * w, LONG * h)
 	{
 		*t = StripTopOffs;
 		ZwMen = MenStrip;
-		while (ZwMen != Menu)
+		while (ZwMen && ZwMen != Menu)
 		{
 			(*t) += MenFont->tf_YSize + STRIP_YDIST;
 			ZwMen = ZwMen->NextMenu;
@@ -1612,7 +1645,7 @@ GhostMenu (struct Menu * Menu, struct RastPort * RPort, UWORD Left, UWORD Top)
 	GhostRect (RPort, Left + l, Top + t, w, h);
 }
 
-VOID
+STATIC VOID
 DrawNormMenu (struct Menu *Menu)
 {
 	LONG t, l, h, w, offset;
@@ -1645,7 +1678,7 @@ DrawNormMenu (struct Menu *Menu)
 
 			DrawTitle (StripDrawRPort, l + offset, t + 1 + StripDrawRPort->TxBaseline, Menu, MenTextCol);
 
-			if (!StripPopUp)
+			if (!StripPopUp && w > 0)
 			{
 				SetFgPen (StripDrawRPort, MenDarkEdge);
 
@@ -1755,7 +1788,7 @@ CleanUpMenuStrip (VOID)
 	LEAVE();
 }
 
-VOID
+STATIC VOID
 ChangeAktSubItem (struct MenuItem *NewItem, UWORD NewSubItemNum)
 {
 	if (AktSubItem)
@@ -1772,10 +1805,15 @@ ChangeAktSubItem (struct MenuItem *NewItem, UWORD NewSubItemNum)
 
 		if (DrawHiItem (AktSubItem = NewItem, TRUE))
 			AktSubItem->Flags |= HIGHITEM;
+		else
+		{
+			SubItemNum = NOSUB;
+			AktSubItem = NULL;
+		}
 	}
 }
 
-VOID
+STATIC VOID
 ChangeAktItem (struct MenuItem *NewItem, UWORD NewItemNum)
 {
 	if (AktItem)
@@ -1831,7 +1869,8 @@ FindItemChar (UBYTE Search, BOOL * Single, BOOL Sub)
 {
 	struct MenuItem *ZwItem, *OldAktItem;
 	UWORD ZwItemNum;
-	BOOL FirstFound, AnotherFound, Found;
+	BOOL FirstFound, AnotherFound, Found, Again = FALSE;
+	LONG t, l, h, w;
 	UBYTE LookChar;
 
 	Search = ToUpper (Search);
@@ -1852,6 +1891,12 @@ FindItemChar (UBYTE Search, BOOL * Single, BOOL Sub)
 
 		if (ZwItem == NULL)
 		{
+			/* A second time: the application took OldAktItem out of
+			   the list. */
+			if (Again)
+				break;
+
+			Again = TRUE;
 			ZwItem = Sub ? SubBoxItems : BoxItems;
 			ZwItemNum = 0;
 		}
@@ -1859,8 +1904,8 @@ FindItemChar (UBYTE Search, BOOL * Single, BOOL Sub)
 		if (ZwItem && (ZwItem->Flags & ITEMTEXT) != NULL && ZwItem->ItemFill && ((struct IntuiText *) ZwItem->ItemFill)->IText)
 		{
 			LookChar = ((struct IntuiText *) ZwItem->ItemFill)->IText[0];
-			Found = ToUpper (LookChar) == Search;
-
+			/* Not what the edge of the box hides, see SkipItem. */
+			Found = ToUpper (LookChar) == Search && GetItemContCoor (ZwItem, Sub, &t, &l, &w, &h);
 		}
 		else
 			Found = FALSE;
@@ -1876,10 +1921,20 @@ FindItemChar (UBYTE Search, BOOL * Single, BOOL Sub)
 				AnotherFound = TRUE;
 		}
 	}
-	while (ZwItem != OldAktItem && (!AnotherFound));
+	while (ZwItem && ZwItem != OldAktItem && (!AnotherFound));
 
 	*Single = (!AnotherFound);
 	return (FirstFound);
+}
+
+/* The cursor keys pass over it: HIGHNONE, or hidden by the edge of a box
+   that would be larger than the screen. */
+STATIC BOOL
+SkipItem (struct MenuItem *Item, BOOL Sub)
+{
+	LONG t, l, h, w;
+
+	return ((BOOL) ((Item->Flags & HIGHFLAGS) == HIGHNONE || !GetItemContCoor (Item, Sub, &t, &l, &w, &h)));
 }
 
 UWORD
@@ -1891,7 +1946,7 @@ SelectNextItem (WORD NeuItemNum, BOOL Sub)
 	ZwItem = Sub ? SubBoxItems : BoxItems;
 
 	z1 = 0;
-	while (ZwItem && (((ZwItem->Flags & HIGHNONE) == HIGHNONE) || z1 <= NeuItemNum))
+	while (ZwItem && (z1 <= NeuItemNum || SkipItem (ZwItem, Sub)))
 	{
 		ZwItem = ZwItem->NextItem;
 		z1++;
@@ -1915,9 +1970,9 @@ SelectPrevItem (WORD NeuItemNum, BOOL Sub)
 	PrevNum = Sub ? SubItemNum : ItemNum;
 
 	z1 = 0;
-	while (ZwItem && (((ZwItem->Flags & HIGHNONE) == HIGHNONE) || z1 < NeuItemNum))
+	while (ZwItem && z1 < NeuItemNum)
 	{
-		if ((ZwItem->Flags & HIGHNONE) != HIGHNONE)
+		if (!SkipItem (ZwItem, Sub))
 		{
 			PrevItem = ZwItem;
 			PrevNum = z1;
@@ -1934,7 +1989,7 @@ SelectPrevItem (WORD NeuItemNum, BOOL Sub)
 	return (Sub ? SubItemNum : ItemNum);
 }
 
-VOID
+STATIC VOID
 ChangeAktMenu (struct Menu *NewMenu, UWORD NewMenuNum)
 {
 	if (AktMenu)
@@ -1976,7 +2031,7 @@ FindMenuChar (UBYTE Search, BOOL * Single)
 {
 	struct Menu *ZwMenu, *OldAktMenu;
 	UWORD ZwMenuNum;
-	BOOL FirstFound, AnotherFound, Found;
+	BOOL FirstFound, AnotherFound, Found, Again = FALSE;
 
 	Search = ToUpper (Search);
 
@@ -1998,6 +2053,11 @@ FindMenuChar (UBYTE Search, BOOL * Single)
 
 		if (ZwMenu == NULL)
 		{
+			/* See FindItemChar. */
+			if (Again)
+				break;
+
+			Again = TRUE;
 			ZwMenu = MenStrip;
 			ZwMenuNum = 0;
 		}
@@ -2101,7 +2161,7 @@ MouseOnMenu (struct Menu *Menu)
 		return (MouseIn (Menu->LeftEdge + StripLeftOffs, 0, Menu->Width, StripMinHeight + StripTopOffs + 1));
 
 	Top = StripTop + StripTopOffs;
-	for (ZwMen = MenStrip; ZwMen != Menu; ZwMen = ZwMen->NextMenu)
+	for (ZwMen = MenStrip; ZwMen && ZwMen != Menu; ZwMen = ZwMen->NextMenu)
 		Top += MenFont->tf_YSize + STRIP_YDIST;
 
 	return (MouseIn (StripLeft + StripLeftOffs, Top, StripMinWidth + 1, StripMinHeight + 1));
@@ -2187,7 +2247,7 @@ LookMouse (BOOL NewSelect) /* True, wenn ausserhalb des Menüs */
 	return ((BOOL) !MouseInStrip ());
 }
 
-VOID
+STATIC VOID
 DrawMenuStripContents (struct RastPort *RPort, UWORD Left, UWORD Top)
 {
 	struct Menu *ZwMenu;
@@ -2261,7 +2321,7 @@ DrawMenuStripContents (struct RastPort *RPort, UWORD Left, UWORD Top)
 	}
 }
 
-VOID
+STATIC VOID
 SetMCPens(BOOL Vanilla)
 {
 	LONG i;
@@ -2338,7 +2398,6 @@ DrawMenuStrip (BOOL PopUp, UBYTE NewLook, BOOL ActivateMenu)
 	UWORD *Pens;
 	LONG MaxMapPen,MaxMapDepth;
 	ENTER();
-	IsBlocking = !AktPrefs.mmp_NonBlocking;
 	ThisTask = FindTask(NULL);
 
 	memset(StdRemapArray,0,sizeof(StdRemapArray));
@@ -2747,7 +2806,6 @@ DrawMenuStrip (BOOL PopUp, UBYTE NewLook, BOOL ActivateMenu)
 	if (!Ok)
 	{
 		CleanUpMenuStrip ();
-		DoGlobalQuit = TRUE;
 		DisplayBeep (NULL);
 		LEAVE();
 		return (FALSE);
@@ -2771,7 +2829,6 @@ DrawMenuStrip (BOOL PopUp, UBYTE NewLook, BOOL ActivateMenu)
 		if (!UpdateRemember (MenWin))
 		{
 			CleanUpMenuStrip ();
-			DoGlobalQuit = TRUE;
 			LEAVE();
 			DisplayBeep (NULL);
 			return (FALSE);
@@ -2939,16 +2996,6 @@ VOID
 Shoot()
 {
 	ENTER();
-
-	/* Keyboard sessions never defer: the flag is left from an
-	   abandoned mouse session. */
-	if(MenuMode == MODE_KEYBOARD)
-	{
-		MenuNotDrawn = SubNotDrawn = FALSE;
-
-		LEAVE();
-		return;
-	}
 
 	/* One box per call, or the sub-box would open without its delay. */
 	if(MenuNotDrawn)

@@ -20,9 +20,9 @@
 ** prefsgui.h.
 **
 ** Runs on MUI 3.8 or newer (MMPREFS_MUI_MINVER below). Compiled against
-** the MUI 5 SDK, but every symbol used here is V4..V11. Only Dtpic.mui,
-** for a banner file of the user, comes with MUI 4. Without it or the file
-** the built-in banner is shown.
+** the MUI 5 SDK, but only two things here are newer than V11: Dtpic.mui, for
+** a banner file of the user (without it or the file the built-in banner is
+** shown), and MUIA_Scrollgroup_AutoBars, which MUI 3.8 ignores.
 */
 
 #include "system_headers.h"
@@ -71,7 +71,6 @@ struct Library *MUIMasterBase;
 /* Open only inside FileHoldsAPicture(). Global for the library calls. */
 struct Library *DataTypesBase;
 
-/* Application/window object tree. */
 STATIC Object *App, *Win;
 
 /* Bitmap.mui reads it for as long as the object lives: MUIGUI_Close frees
@@ -96,7 +95,6 @@ STATIC Object *SampleObj, *WhichPenObj, *ColorAdj, *PrecisionObj;
 STATIC Object *PDShadowDist, *PUShadowDist, *PDShadowInt, *PUShadowInt;
 STATIC Object *PreferScreenColours;
 
-/* Buttons */
 STATIC Object *SaveBtn, *UseBtn, *TestBtn, *CancelBtn;
 
 /* Return ids for the NewInput loop. */
@@ -120,7 +118,6 @@ enum
 	RID_MenRestore
 };
 
-/* Menu item objects we need to read state back from. */
 STATIC Object *MenVerifyPatchesObj, *MenFixPatchesObj, *MenNonBlockingObj;
 
 /* The pen precisions ObtainBestPen knows, in the order of the cycle. */
@@ -394,7 +391,7 @@ DelaySlider(ULONG help)
 	TAG_DONE), help));
 }
 
-/* Checkmark FIRST, label after it: stacked in a column the marks align. */
+/* Checkmark first, label after it: stacked in a column the marks align. */
 #define CheckRow(var, msgid, help) \
 	Child, HGroup, \
 		MUIA_Group_HorizSpacing, 4, \
@@ -403,7 +400,6 @@ DelaySlider(ULONG help)
 		Child, HVSpace, \
 	End
 
-/* Index 0 of a Yes/No cycle is Yes. */
 #define YesNoIdx(state) ((state) ? 0 : 1)
 #define YesNoOn(idx)    ((idx) == 0)
 
@@ -814,14 +810,14 @@ HandleTest(struct WBStartup *StartupMsg)
 	   to load. */
 	if(!MagicMenuRuns())
 	{
-		StartProgram("MagicMenu", StartupMsg);
+		StartProgram("MagicMenu", StartupMsg, FALSE);
 
 		for(Tries = 0 ; Tries < 30 && !MagicMenuRuns() ; Tries++)
 			Delay(5);
 	}
 
 	PrefsFromGui(&CurrentPrefs);
-	/* Only the FIRST Test captures what Cancel restores; Use and Save
+	/* Only the first Test captures what Cancel restores; Use and Save
 	   clear the flag. */
 	if(!TestPrefsValid)
 		TestPrefsValid = AskPrefs(&TestPrefs, NULL);
@@ -1090,25 +1086,22 @@ UpdateDependencies(VOID)
 	   says. */
 	pdLive = (pdOn || kcOn);
 
-	/* Only looks that can actually appear on screen count. */
 	anyMC = ((pdLive && pdLook == LOOK_MC) || (puOn && puLook == LOOK_MC));
 	pdCover = (pdLive && pdLook == LOOK_MC && pdBg != MMP_BG_COLOUR);
 	puCover = (puOn && puLook == LOOK_MC && puBg != MMP_BG_COLOUR);
 	wantsImage = ((pdCover && pdBg >= MMP_BG_IMAGE) ||
 		(puCover && puBg >= MMP_BG_IMAGE));
 
-	/* A shadow needs a 3D look and Cast shadows on a type that can
-	   appear. */
 	pdShadows = (pdLive && pdLook != LOOK_2D && pdSh);
 	puShadows = (puOn && puLook != LOOK_2D && puSh);
 
-	/* The Shadow PEN needs the multicolour look as well (MenShadowCol
+	/* The Shadow pen needs the multicolour look as well (MenShadowCol
 	   in menuboxes.c). */
 	shadowPenLive = ((pdLive && pdLook == LOOK_MC && pdSh) ||
 		(puOn && puLook == LOOK_MC && puSh));
 
-	/* Only a multicolour look builds a cover. NOT gated on
-	   ScreenIsTrueColour: that is the screen of the EDITOR, not of the
+	/* Only a multicolour look builds a cover. Not gated on
+	   ScreenIsTrueColour: that is the screen of the editor, not of the
 	   menus. */
 	set(PDBackground, MUIA_Disabled, !pdLive || pdLook != LOOK_MC);
 	set(PUBackground, MUIA_Disabled, !puOn   || puLook != LOOK_MC);
@@ -1138,8 +1131,6 @@ UpdateDependencies(VOID)
 		set(SampleObj, MUIA_Disabled, !anyMC || preferScreen);
 		set(PreferScreenColours, MUIA_Disabled, !anyMC);
 
-		/* The Shadow pen works unlike the six others and has a
-		   bubble of its own. */
 		set(WhichPenObj, MUIA_ShortHelp,
 			(ULONG)GetString((whichPen == PEN_SHADOW) ?
 				MSG_HELP_SHADOWPEN : MSG_HELP_WHICHPEN));
@@ -1154,8 +1145,7 @@ UpdateDependencies(VOID)
 		set(PrecisionObj, MUIA_Disabled, !anyMC || ScreenIsTrueColour);
 	}
 
-	/* Keyboard menus use the pull-down column, but have neither usage
-	   nor delay. */
+	/* Keyboard menus have neither usage nor delay. */
 	set(PDMode,   MUIA_Disabled, !pdOn);
 	set(PUMode,   MUIA_Disabled, !puOn);
 	set(PDLook,   MUIA_Disabled, !pdLive);
@@ -1168,7 +1158,6 @@ UpdateDependencies(VOID)
 	set(PDDelaySl, MUIA_Disabled, !pdOn);
 	set(PUDelaySl, MUIA_Disabled, !puOn);
 
-	/* The 3D-only decorations die with a flat look. */
 	set(PDDbl,     MUIA_Disabled, !pdLive || pdLook == LOOK_2D);
 	set(PUDbl,     MUIA_Disabled, !puOn   || puLook == LOOK_2D);
 	set(PDFrames,  MUIA_Disabled, !pdLive || pdLook == LOOK_2D);
@@ -1176,11 +1165,9 @@ UpdateDependencies(VOID)
 	set(PDShadows, MUIA_Disabled, !pdLive || pdLook == LOOK_2D);
 	set(PUShadows, MUIA_Disabled, !puOn   || puLook == LOOK_2D);
 
-	/* The separator style is multicolour-only. */
 	set(PDSep, MUIA_Disabled, !pdLive || pdLook != LOOK_MC);
 	set(PUSep, MUIA_Disabled, !puOn   || puLook != LOOK_MC);
 
-	/* Keyboard page: three settings behind their master switch. */
 	set(KCGoTop,        MUIA_Disabled, !kcOn);
 	set(KCRAltRCommand, MUIA_Disabled, !kcOn);
 	set(KCKeyStr,       MUIA_Disabled, !kcOn);
@@ -1236,7 +1223,7 @@ char ScreenTooSmall[] = "The screen is too small for the preferences window.";
 ** window. AllowUserPic: magicmenuprefs.pic, AllowBuiltIn: the compiled-in
 ** banner, WithScroller: the pages behind scrollbars.
 **
-** ActualKind: the banner REALLY shown, 0 none, 1 the user's picture, 2 the
+** ActualKind: the banner really shown, 0 none, 1 the user's picture, 2 the
 ** built-in. MUIGUI_Open can only guess it: Dtpic.mui may be missing.
 */
 STATIC STRPTR
@@ -1358,7 +1345,6 @@ TryLayout(BOOL AllowUserPic, BOOL AllowBuiltIn, BOOL WithScroller,
 	if(!App)
 		return("MUI application");
 
-	/* Close box and the four buttons. */
 	NotifyID(Win, MUIA_Window_CloseRequest, TRUE, RID_Cancel);
 	NotifyID(SaveBtn, MUIA_Pressed, FALSE, RID_Save);
 	NotifyID(UseBtn, MUIA_Pressed, FALSE, RID_Use);
@@ -1366,15 +1352,13 @@ TryLayout(BOOL AllowUserPic, BOOL AllowBuiltIn, BOOL WithScroller,
 	NotifyID(CancelBtn, MUIA_Pressed, FALSE, RID_Cancel);
 	NotifyID(GetFile, MUIA_Pressed, FALSE, RID_GetFile);
 
-	/* Anything a dependency hangs on re-evaluates the ghosting. */
+	/* Everything UpdateDependencies reads, or the ghosting goes stale. */
 	NotifyID(PDLook, MUIA_Cycle_Active, MUIV_EveryTime, RID_DepsChanged);
 	NotifyID(PULook, MUIA_Cycle_Active, MUIV_EveryTime, RID_DepsChanged);
 	NotifyID(PDBackground, MUIA_Cycle_Active, MUIV_EveryTime, RID_DepsChanged);
 	NotifyID(PUBackground, MUIA_Cycle_Active, MUIV_EveryTime, RID_DepsChanged);
 	NotifyID(PDShadows, MUIA_Cycle_Active, MUIV_EveryTime, RID_DepsChanged);
 	NotifyID(PUShadows, MUIA_Cycle_Active, MUIV_EveryTime, RID_DepsChanged);
-	/* Everything else UpdateDependencies reads, or the ghosting goes
-	   stale. */
 	NotifyID(KCEnabled, MUIA_Selected, MUIV_EveryTime, RID_DepsChanged);
 	NotifyID(PDEnable, MUIA_Selected, MUIV_EveryTime, RID_PDEnable);
 	NotifyID(PUEnable, MUIA_Selected, MUIV_EveryTime, RID_PUEnable);
@@ -1652,7 +1636,6 @@ MUIGUI_Close(VOID)
 		Window = NULL;
 	}
 
-	/* Bitmap.mui reads it for as long as its object lives. */
 	FreeBannerBitMap(BannerBitMap);
 	BannerBitMap = NULL;
 

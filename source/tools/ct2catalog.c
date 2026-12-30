@@ -15,7 +15,7 @@
  *     CSET 32   big-endian codeset number, then 28 zero bytes
  *     STRS <n>  repeated: BE32 id, BE32 length, <length> bytes including the
  *               terminating NUL, then padding so that 8 + length is a
- *               multiple of FOUR
+ *               multiple of four
  *
  * IFF chunks are padded to even, the entries inside STRS to four. Both are
  * inside the enclosing length.
@@ -344,8 +344,6 @@ read_translation(const char *path)
 
 	fclose(f);
 }
-
-/* ------------------------------------------------------------------ IFF */
 
 static void
 put32(FILE *f, unsigned long v)

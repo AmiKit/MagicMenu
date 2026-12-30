@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)
 ## language polski
 ## codeset 5
 ## chunk AUTH Mariusz Danilewicz <mandi@interia.pl>
@@ -478,8 +478,8 @@ Plik obrazka u¿ywany przez oba t³a obrazkowe. Jest powtarzany,\ngdy menu jest wi
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Jak oznaczana jest pozycja otwieraj±ca podmenu. Tekst zostawia\nto, co narysowa³ sam program, zwykle cudzys³ów. Strza³ka\nzastêpuje to w³asn± strza³k± MagicMenu, rysowan± kolorami\nJasne krawêdzie, Ciemne krawêdzie i t³o wybranego elementu.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Jak oznaczana jest pozycja otwieraj±ca podmenu. Tekst zostawia\nto, co narysowa³ sam program, zwykle cudzys³ów. Strza³ka\nzastêpuje to w³asn± strza³k± MagicMenu.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Tak sprawia, ¿e ramka menu wygl±da na wci¶niêt± i odwraca\nwyró¿nienie pozycji. Nie zostawia j± wypuk³±, jak\nniewci¶niêty przycisk. Rysowana kolorami Jasne krawêdzie i\nCiemne krawêdzie.
@@ -495,7 +495,7 @@ Jak d³ugo wska¼nik musi staæ nieruchomo, zanim rozwinie siê\nmenu podrêczne. Skr
 ;
 MSG_HELP_DRAWFRAMES
 Otocz pozycjê pod wska¼nikiem wklês³± ramk± 3D oprócz jej\npokolorowania, co czyni wybór wyra¼niejszym. Rysowana\nkolorami Jasne krawêdzie i Ciemne krawêdzie.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Rysuj cieñ pod menu. Tylko w wygl±dach 3D. Na ekranie z\npalet± wype³niany jest kolorem Cieñ. Na ekranie truecolor\nprzyciemnia prawdziwe piksele i ¿aden kolor nie jest u¿ywany.
@@ -518,8 +518,8 @@ Opis klawisza Commodities wchodz±cy w tryb klawiatury,\nna przyk³ad 'rcommand sp
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Wybiera, który kolor menu jest zmieniany. Tych kolorów u¿ywa\ntylko wygl±d wielokolorowy 3D. Tekst i tekst wybranego\nelementu koloruj± pozycje, T³o i t³o wybranego elementu to, co\nza nimi, a dwa kolory krawêdzi ka¿d± krawêd¼ 3D, ka¿d± ramkê,\nszerok± belkê i strza³kê.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Wybiera, który kolor menu jest zmieniany. Tych kolorów u¿ywa\ntylko wygl±d wielokolorowy 3D. Tekst i tekst wybranego\nelementu koloruj± pozycje, T³o i t³o wybranego elementu to, co\nza nimi, a dwa kolory krawêdzi ka¿d± krawêd¼ 3D, ka¿d± ramkê i\nszerok± belkê.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Zmienia wybrany kolor menu.
@@ -567,7 +567,7 @@ Si³a cienia:
 ;
 MSG_HELP_SHADOWDISTANCE
 Jak daleko siêga cieñ, w pikselach. Dzia³a na ka¿dym rodzaju\nekranu. Jego kolor to Cieñ na ekranach z palet±, albo suwak\nsi³y poni¿ej na ekranach truecolor.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Jak bardzo cieñ przyciemnia to, co pod nim. Dzia³a tylko na\nekranach truecolor; na ekranie z palet± cieñ rysowany jest\nkolorem Cieñ. Które z nich zadzia³a, zale¿y od ekranu, na\nktórym otwieraj± siê menu, wiêc oba ustawienia pozostaj± tu\ndostêpne.
@@ -606,8 +606,8 @@ T³o
 ; Backdrop
 ;
 MSG_HELP_BACKGROUND
-Czym wype³nione jest menu. Jednolity kolor jest\nnieprzezroczysty. Przezroczyste pokazuje rozmyty ekran za nim.\nObrazek powtarza plik t³a na menu, a Przezroczysty obrazek\nmiesza oba. Wype³nienie i odcieñ u¿ywaj± koloru T³o. Wymaga\nwygl±du wielokolorowego 3D; przezroczysto¶æ wymaga dodatkowo\nekranu high lub truecolor.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Czym wype³nione jest menu. Jednolity kolor jest\nnieprzezroczysty. Przezroczyste pokazuje rozmyty ekran za nim.\nObrazek powtarza plik t³a na menu, a Przezroczysty obrazek\nmiesza oba. Wype³nienie i odcieñ u¿ywaj± koloru T³o. Wymaga\nwygl±du wielokolorowego 3D; wszystko oprócz Jednolitego koloru\nwymaga dodatkowo ekranu high lub truecolor.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Jak oznaczana jest pozycja pod wska¼nikiem na przezroczystym\ntle. Pod¶wietlone rozja¶nia to, co przez nie prze¶wituje.\nDruga mo¿liwo¶æ miesza to po po³owie z kolorem t³a wybranego\nelementu, który wype³nia wybór tak¿e wtedy, gdy menu nie jest\nprzezroczyste.
@@ -620,4 +620,8 @@ Nie
 MSG_YES_TXT
 Tak
 ; Yes
+;
+MSG_SWITCHED_OFF_TXT
+Inny program zmieni³ te same funkcje systemowe,\nwiêc MagicMenu samo siê wy³±czy³o.\nAby znów go u¿ywaæ, zakoñcz MagicMenu i uruchom je ponownie.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

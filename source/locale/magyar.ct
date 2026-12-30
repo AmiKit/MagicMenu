@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)
 ## language magyar
 ## codeset 5
 ;
@@ -304,8 +304,8 @@ A két képes háttér által használt képfájl. Ismétlõdik, ha a\nmenü nagyobb nála, 
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Hogyan jelöljük az almenüt nyitó sort. A Szöveg meghagyja,\namit a program maga rajzolt, rendszerint egy idézõjelet. A\nNyíl a MagicMenu saját nyilára cseréli, amelyet a Világos\nélek, Sötét élek és Kijelölt háttér tollak rajzolnak.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Hogyan jelöljük az almenüt nyitó sort. A Szöveg meghagyja,\namit a program maga rajzolt, rendszerint egy idézõjelet. A\nNyíl a MagicMenu saját nyilára cseréli.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Az Igen besüllyesztettnek mutatja a menükeretet, és ennek\nmegfelelõen megfordítja a sorok kiemelését. A Nem kiállni\nhagyja, mint egy be nem nyomott gombot. A Világos élek és\nSötét élek tollakkal rajzolódik.
@@ -321,7 +321,7 @@ Mennyi ideig kell a mutatónak megállnia, mielõtt a felugró\nmenü kinyílik. A bal
 ;
 MSG_HELP_DRAWFRAMES
 A mutató alatti sort a színezésen túl besüllyesztett 3D\nkerettel is körülveszi, amitõl a kijelölés jobban látszik. A\nVilágos élek és Sötét élek tollakkal rajzolódik.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Árnyékot rajzol a menük alá. Csak a 3D megjelenésekben.\nPalettás képernyõn az Árnyék toll tölti ki. Truecolor\nképernyõn a valódi képpontokat sötétíti, és nem használ\ntollat.
@@ -344,8 +344,8 @@ Commodities billentyûleírás, amely billentyûzetes módba lép,\npéldául 'rcommand 
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Kiválasztja, melyik menüszín szerkesztendõ. Ezeket a tollakat\ncsak a Többszínû 3D megjelenés használja. A Szöveg és a\nKijelölt szöveg a sorokat színezi, a Háttér és a Kijelölt\nháttér a mögöttük levõt, a két élszín pedig minden 3D élt,\nkeretet, a széles vonalat és a nyilat.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Kiválasztja, melyik menüszín szerkesztendõ. Ezeket a tollakat\ncsak a Többszínû 3D megjelenés használja. A Szöveg és a\nKijelölt szöveg a sorokat színezi, a Háttér és a Kijelölt\nháttér a mögöttük levõt, a két élszín pedig minden 3D élt,\nkeretet és a széles vonalat.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 A kiválasztott menüszínt állítja.
@@ -393,7 +393,7 @@ MSG_SHADOW_INTENSITY_GAD
 ;
 MSG_HELP_SHADOWDISTANCE
 Milyen messzire ér az árnyék, képpontban. Minden\nképernyõtípuson érvényes. Színe palettás képernyõn az Árnyék\ntoll, truecolor képernyõn az alábbi erõsségcsúszka.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Mennyire sötétíti az árnyék az alatta levõt. Csak truecolor\nképernyõn érvényes; palettás képernyõn az árnyék az Árnyék\ntollal rajzolódik. Hogy melyik, az attól függ, milyen\nképernyõn nyílnak a menük, ezért itt mindkét beállítás\nszerkeszthetõ marad.
@@ -472,8 +472,8 @@ Kijelölés színe:
 ; Color for selection:
 ;
 MSG_HELP_BACKGROUND
-Mivel van a menü kitöltve. A Tömör szín átlátszatlan. Az\nÁtlátszó a mögötte levõ elmosott képernyõt mutatja. A Kép a\nháttérfájlt ismétli a menün, az Átlátszó kép pedig a kettõt\nvegyíti. A kitöltés és az árnyalás a Háttér tollat használja.\nTöbbszínû 3D kell hozzá; az átlátszósághoz ezen felül high\nvagy truecolor képernyõ.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Mivel van a menü kitöltve. A Tömör szín átlátszatlan. Az\nÁtlátszó a mögötte levõ elmosott képernyõt mutatja. A Kép a\nháttérfájlt ismétli a menün, az Átlátszó kép pedig a kettõt\nvegyíti. A kitöltés és az árnyalás a Háttér tollat használja.\nTöbbszínû 3D kell hozzá; a Tömör szín kivételével mindenhez\nezen felül high vagy truecolor képernyõ.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Hogyan jelöljük a mutató alatti sort átlátszó háttéren. A\nKiemelt világosítja azt, ami átlátszik. A másik lehetõség\nfelesben keveri a Kijelölt háttér tollal, amely akkor is\nkitölti a kijelölést, ha a menü nem átlátszó.
@@ -502,4 +502,8 @@ Toll ehhez:
 MSG_HINT_TXT
 TIPP: Súgóért tartsa az egérmutatót bármelyik vezérlõ fölé.
 ; HINT: For help, hover the mouse pointer over any gadget on any tab.
+;
+MSG_SWITCHED_OFF_TXT
+Egy másik program is módosította ugyanezeket a rendszerfunkciókat,\nezért a MagicMenu kikapcsolta magát.\nHa újra használni szeretné, lépjen ki belõle, és indítsa el újra.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;

@@ -1,4 +1,4 @@
-## version $VER: MagicMenu.catalog 3.2 (23.12.2026)
+## version $VER: MagicMenu.catalog 3.3 (28.12.2026)
 ## codeset 0
 ## language português
 ;
@@ -382,8 +382,8 @@ O ficheiro de imagem usado pelos dois fundos com imagem. É\nrepetido se o menu f
 ; The image file used by the two image backgrounds. It is\ntiled if the menu is larger than it, and one image serves\nboth menu types.
 ;
 MSG_HELP_MARKSUB
-Como é marcada uma entrada que abre um submenu. Texto deixa o\nque o programa desenhou, normalmente uma aspa. Seta\nsubstitui-o pela seta do MagicMenu, desenhada com as canetas\nCantos claros, Cantos escuros e Fundo seleccionado.
-; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow, drawn in the\n'Bright edges', 'Dark edges' and 'Selected background' pens.
+Como é marcada uma entrada que abre um submenu. Texto deixa o\nque o programa desenhou, normalmente uma aspa. Seta\nsubstitui-o pela seta do MagicMenu.
+; How an entry that opens a submenu is marked. Text leaves\nwhatever the application drew itself, usually a guillemet.\nArrow replaces it with MagicMenu's own arrow.
 ;
 MSG_HELP_DBLBORDER
 Sim faz a caixa do menu parecer afundada e inverte o realce\ndas entradas. Não deixa-a em relevo, como um botão não\npremido. Desenhada com as canetas Cantos claros e Cantos\nescuros.
@@ -399,7 +399,7 @@ Quanto tempo o ponteiro tem de ficar parado antes de um menu\nde contexto abrir.
 ;
 MSG_HELP_DRAWFRAMES
 Rodear a entrada sob o ponteiro com uma moldura 3D afundada\nalém de a colorir, o que torna a selecção mais visível.\nDesenhada com as canetas Cantos claros e Cantos escuros.
-; Surround the entry under the pointer with a recessed 3D\nframe as well as colouring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
+; Surround the entry under the pointer with a recessed 3D\nframe as well as coloring it, which makes the selection\neasier to see. Drawn with the 'Bright edges' and 'Dark\nedges' pens.
 ;
 MSG_HELP_CASTSHADOWS
 Desenhar uma sombra por baixo dos menus. Só nos aspectos 3D.\nNum ecrã com paleta é preenchida com a caneta Sombra. Num\necrã truecolor escurece os píxeis reais e nenhuma caneta é\nusada.
@@ -422,8 +422,8 @@ Descrição de tecla do Commodities que entra em modo de\nteclado, por exemplo 'rc
 ; Commodities key description that enters keyboard control\nmode, for example 'rcommand space'.
 ;
 MSG_HELP_WHICHPEN
-Escolhe que cor de menu editar. Estas canetas só são usadas\npelo aspecto 3D Multi cor. Texto e Texto seleccionado colorem\nas entradas, Fundo e Fundo seleccionado o que está por trás, e\nas duas canetas de cantos todos os relevos 3D, as molduras, a\nbarra Larga e a seta.
-; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' colour\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border and\nframe, the Bold separator and the arrow marker.
+Escolhe que cor de menu editar. Estas canetas só são usadas\npelo aspecto 3D Multi cor. Texto e Texto seleccionado colorem\nas entradas, Fundo e Fundo seleccionado o que está por trás, e\nas duas canetas de cantos todos os relevos 3D, as molduras e a\nbarra Larga.
+; Selects which menu color to edit. These pens are used by the\nMulticolor 3D look only. 'Text' and 'Selected text' color\nthe entries, 'Background' and 'Selected background' what is\nbehind them, and the two edge pens every 3D border, every\nframe and the Bold separator.
 ;
 MSG_HELP_COLORADJUST
 Ajusta a cor de menu seleccionada.
@@ -471,7 +471,7 @@ Intensidade da sombra:
 ;
 MSG_HELP_SHADOWDISTANCE
 Até onde a sombra se estende, em píxeis. Vale em qualquer\ntipo de ecrã. A sua cor é a caneta Sombra em ecrãs com\npaleta, ou o cursor de intensidade abaixo em ecrãs truecolor.
-; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its colour is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
+; How far the drop shadow extends, in pixels. Applies on every\nscreen type. Its color is the 'Shadow' pen on palette\nscreens, or the intensity slider below on truecolor\nscreens.
 ;
 MSG_HELP_SHADOWINTENSITY
 Quanto a sombra escurece o que está por baixo. Vale só em\necrãs truecolor; num ecrã com paleta a sombra é desenhada com\na caneta Sombra. Qual dos dois se aplica depende do ecrã em\nque os menus abrem, por isso ambas as definições ficam aqui\neditáveis.
@@ -518,10 +518,14 @@ Fundo
 ; Backdrop
 ;
 MSG_HELP_BACKGROUND
-Com que o menu é preenchido. Cor sólida é opaco. Transparente\nmostra o ecrã desfocado por trás. Imagem repete o ficheiro de\nfundo sobre o menu, e Imagem transparente mistura os dois. O\npreenchimento e o tom usam a caneta Fundo. Requer 3D Multi\ncor; a transparência requer ainda um ecrã high ou truecolor.
-; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; seeing\nthrough also needs a high- or truecolor screen.
+Com que o menu é preenchido. Cor sólida é opaco. Transparente\nmostra o ecrã desfocado por trás. Imagem repete o ficheiro de\nfundo sobre o menu, e Imagem transparente mistura os dois. O\npreenchimento e o tom usam a caneta Fundo. Requer 3D Multi\ncor; tudo menos Cor sólida requer ainda um ecrã high ou\ntruecolor.
+; What the menu is filled with. Solid Color is opaque.\nTransparent shows the blurred screen behind it. Image tiles\nthe backdrop file over the menu, and Transparent Image\nblends the two. The flat fill and the tint both use the\n'Background' pen. Needs the Multicolor 3D look; everything\nbut Solid Color also needs a high- or truecolor screen.
 ;
 MSG_HELP_SELCOLOUR
 Como é marcada a entrada sob o ponteiro num fundo\ntransparente. Realçado clareia o que transparece. A outra\nopção mistura-o a meias com a caneta Fundo seleccionado, que\ntambém preenche a selecção quando o menu não é transparente.
 ; How the entry under the pointer is marked on a transparent\nbackground. Highlighted brightens what shows through it.\nThe other choice mixes it half and half with the 'Selected\nbackground' pen, which is also the pen that fills the\nselection outright when the menu is not transparent.
+;
+MSG_SWITCHED_OFF_TXT
+Outro programa alterou as mesmas funções do sistema,\npor isso o MagicMenu desligou-se.\nPara o voltar a usar, feche o MagicMenu e inicie-o de novo.
+; Another program has changed the same system functions,\nso MagicMenu has switched itself off.\nTo use it again, quit MagicMenu and start it again.
 ;
